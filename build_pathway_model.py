@@ -200,6 +200,10 @@ NODES = {
     "S-adenosylmethionine (SAM)": ("input", "nut", "Reports how much methyl-donor the cell has.",
                                    "Methionine-derived metabolite read by SAMTOR – the cell's methionine proxy.",
                                    "SAM binds SAMTOR (Kd ~7 µM); links one-carbon metabolism to mTORC1 independently of the leucine and arginine arms."),
+    # Doplneno 29. 11. 2026: hrana MALONYLCOA-MTORC1 (NIC2023), schvaleno Oliverem.
+    "Malonyl-CoA": ("input", "nut", "A fat-making building block that can slow mTORC1 down.",
+                    "Intermediate of fatty-acid synthesis; when FASN is blocked it accumulates and competes with ATP in the mTOR active site.",
+                    "ATP-competitive and direct (Ki about 770 µM for human mTORC1 in vitro, NIC2023); shown in yeast and cultured mammalian cells, not yet in an organism."),
     # Doplneno 20. 10. 2026 (externi audit: SANG2026 byl v korpusu a v H1, ale
     # ne v grafu). Volny methionin cte PKM2, metabolit SAM cte SAMTOR --
     # dva oddelene uzly, aby se cesty nepletly.

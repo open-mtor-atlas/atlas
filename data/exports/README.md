@@ -22,7 +22,7 @@ downloaded copy, check https://mtor-atlas.org/data/ for the current version.
   AI-assisted deep-extraction fields: intervention, target, species,
   effect, dose, sample size, effect size, and limitations. `atlas_url`
   links back to the full record page.
-- **relations.csv / relations.json** -- 139 signed pathway
+- **relations.csv / relations.json** -- 140 signed pathway
   links (source, effect, target) with mechanism, boundary conditions,
   supporting and conflicting study IDs (`sid`, semicolon-separated),
   `source_id` / `target_id` (the entity `id` from entities.csv),
