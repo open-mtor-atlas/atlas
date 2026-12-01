@@ -2041,23 +2041,6 @@ h3.ev-year span{font-weight:400;color:var(--soft)}
         url, [ld, bc], body, crumb, active_tab="lineage", extra_css=extra_css)
 
 
-# Oliverův věk se počítá při buildu z data narození (13. 11. 2010, pražský
-# čas), aby /about/ a role v bio nezastarávaly. Stejné pravidlo jako
-# oliverAge() v Atlas_v2/src/lib/data.ts.
-OLIVER_BIRTH = datetime.date(2010, 11, 13)
-
-
-def oliver_age(today=None):
-    if today is None:
-        try:
-            from zoneinfo import ZoneInfo
-            today = datetime.datetime.now(ZoneInfo("Europe/Prague")).date()
-        except Exception:
-            today = datetime.date.today()
-    b = OLIVER_BIRTH
-    return today.year - b.year - ((today.month, today.day) < (b.month, b.day))
-
-
 def about_page(studies, entities, bio=None):
     """Statická /about/ stránka -- přidáno 2026-08-23 v reakci na audit finding
     (SEO_GEO_AUDIT.md §14): AI systém nebo skeptický čtenář, co přistane na
@@ -2138,7 +2121,7 @@ name what has not been tested at all.</p>
 
 <h2>Who curates it</h2>
 <p><strong><a href="{SITE}/author/oliver-barton/">Oliver Barton</a></strong> -- Creator &amp; Curator, Prague, Czech
-Republic, age {oliver_age()}. I am a high school student with a self-directed
+Republic, age 15. I am a high school student with a self-directed
 research interest in mTOR signaling and evidence-based science curation.
 I am building the Atlas to be the structured resource I wished existed when
 I started reading primary literature on the pathway: studies, mechanisms
@@ -3478,8 +3461,6 @@ def main():
     oliver_bio = None
     if os.path.exists(oliver_bio_path):
         oliver_bio = json.load(open(oliver_bio_path, encoding="utf-8"))
-        if isinstance(oliver_bio.get("role"), str):
-            oliver_bio["role"] = re.sub(r"Age\s+\d+", f"Age {oliver_age()}", oliver_bio["role"])
         ourl, oslug, opage = oliver_page(oliver_bio)
         write(os.path.join(HERE, "author", oslug, "index.html"), opage)
         urls.append(("author", ourl))

@@ -34,17 +34,17 @@ per curated study, matched by PMID).
 
 We would like to link out from PubMed records to the corresponding
 record on our site wherever we hold a PMID match. Five example
-PMID -> URL pairs (of 355 currently mapped; full list in the attached
+PMID -> URL pairs (of 530 currently mapped; full list in the attached
 resources.csv):
   - PMID 26868506 -> https://mtor-atlas.org/study/DEM2016/
+  - PMID 25893604 -> https://mtor-atlas.org/study/POL2015/
+  - PMID 31444548 -> https://mtor-atlas.org/study/BAL2019/
   - PMID 12869586 -> https://mtor-atlas.org/study/INOK2003/
   - PMID 12172553 -> https://mtor-atlas.org/study/INO2002/
-  - PMID 21460634 -> https://mtor-atlas.org/study/LOF2011/
-  - PMID 12718876 -> https://mtor-atlas.org/study/KIM2003/
 
 Attached:
 - providerinfo.xml
-- resources.csv (355 rows)
+- resources.csv (530 rows)
 - icon-16x16.png / icon-100x20.png
 
 Please let us know if any field needs adjustment, and the ProviderId to
