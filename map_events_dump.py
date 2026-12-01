@@ -46,6 +46,20 @@ MAP = {
 }
 AUTHORS_FIELD = 'fldKtmZPlTdpxiWYU'  # Linked_Authors, multipleRecordLinks
 
+# Atlas_Topic (multipleSelects, 1. 12. 2026): témata pro filtr na /events/ a
+# tematické stránky /events/<slug>/. Každá akce musí mít aspoň jedno, jinak by
+# nová akce z čtvrtletní kontroly vypadla ze všech tematických stránek a nikdo
+# by si toho nevšiml -- proto bake skončí chybou (stejně jako u TIER níže).
+# Jména musí přesně odpovídat TOPICS v Atlas_v2/src/lib/eventTopics.ts.
+TOPIC_FIELD = 'fldWEkV3MUdNRGYAG'
+TOPICS = {
+    'Autophagy, lysosomes & proteostasis',
+    'Metabolism, mitochondria & nutrient sensing',
+    'Ageing & lifespan',
+    'Cancer & tumour metabolism',
+    'Clinic: TSC, LAM & transplantation',
+}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "atlas_data", "events_baked.json")
 
@@ -111,11 +125,12 @@ def main():
         for fid, key in MAP.items():
             row[key] = unwrap(cv.get(fid, ""))
         row["authors"] = unwrap_authors(cv.get(AUTHORS_FIELD))
+        row["topics"] = unwrap_authors(cv.get(TOPIC_FIELD))  # list of choice names
         row["dates"] = fmt_date_range(row.get("start"), row.get("end"))
         # key order matches the hand-authored entries already in index.html
         ordered = {k: row[k] for k in
                    ["name", "series", "start", "end", "dates", "city", "country",
-                    "venue", "url", "desc", "mtor", "organizers", "speakers", "authors"]}
+                    "venue", "url", "desc", "mtor", "organizers", "speakers", "authors", "topics"]}
         out.append(ordered)
     # stable, chronological-ish order: by start date (blank dates sort last)
     out.sort(key=lambda e: e["start"] or "9999-99-99")
@@ -131,6 +146,20 @@ def main():
         print("Fix: prefix the Airtable mTOR_Relevance with 'TIER n – ' "
               "(1 = mTOR named in the programme; 2 = major recurring theme; "
               "3 = inferred from who attends). Then re-run this script.")
+        sys.exit("events_baked.json NOT written -- do not proceed to bake/deploy")
+
+    no_topic = [e for e in out if not e.get("topics")]
+    bad_topic = [(e["name"], t) for e in out for t in e.get("topics") or [] if t not in TOPICS]
+    if no_topic or bad_topic:
+        if no_topic:
+            print("ABORT: %d event(s) have no Atlas_Topic." % len(no_topic))
+            for e in no_topic:
+                print("  - %s  [%s]" % (e["name"], e.get("start") or "no start date"))
+        for name, t in bad_topic:
+            print("ABORT: unknown Atlas_Topic %r on %s" % (t, name))
+        print("Fix: set Atlas_Topic in Airtable (Events) to one or more of: "
+              + "; ".join(sorted(TOPICS)) + ". A new choice also needs an entry in "
+              "Atlas_v2/src/lib/eventTopics.ts and in TOPICS here.")
         sys.exit("events_baked.json NOT written -- do not proceed to bake/deploy")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
