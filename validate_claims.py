@@ -186,6 +186,9 @@ def check_studies(findings):
 
         # R5 -- absolute language anywhere
         scan_absolute(findings, where, blob)
+        # 2026-12-01: zduvodneni zarazeni je verejna proza na strance studie.
+        if s.get("inclusion_rationale"):
+            scan_absolute(findings, where + ".inclusion_rationale", s.get("inclusion_rationale"))
 
         # R15 -- typ identifikatoru musi odpovidat poli, ve kterem lezi.
         # Pridano 2026-10-10 po nalezu N12: NCT05835999 lezelo v poli DOI,
@@ -1215,6 +1218,7 @@ def check_priority_claims(findings):
     """
     for st in json.load(open(STUDIES, encoding="utf-8")):
         scan_priority(findings, "study:%s.finding" % st.get("sid"), st.get("finding"))
+        scan_priority(findings, "study:%s.inclusion_rationale" % st.get("sid"), st.get("inclusion_rationale"))
     if os.path.exists(GAPS_BAKED):
         g = json.load(open(GAPS_BAKED, encoding="utf-8"))
         for x in (g if isinstance(g, list) else list(g.values())):

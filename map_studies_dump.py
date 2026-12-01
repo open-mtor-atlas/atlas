@@ -64,6 +64,11 @@ MAP = {
     'fld7C7i2xXY4E4TvL': 'readout_evidence',
     'fldzPjjtzIwsAgpy2': 'oliver_note',
     'fld3eFqG8aiCcmvKZ': 'oliver_note_date',
+    # 2026-12-01: proc je studie v Atlasu (kriteria IN1-IN5). Drz synchronne
+    # se sync_airtable.py::fetch_studies, jinak je ta druha cesta smaze.
+    'fldAfstpqUFvHj4PN': 'inclusion_criteria',   # multipleSelects -> list
+    'fldkvNrfy7ROqD0dx': 'inclusion_rationale',
+    'fldQ3nfk5vxCoxny9': 'inclusion_fit',        # singleSelect
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,7 +95,7 @@ def main():
         for fid, key in MAP.items():
             if key == 'washout':
                 row[key] = bool(cv.get(fid))
-            elif key == 'readout':
+            elif key in ('readout', 'inclusion_criteria'):
                 row[key] = [x['name'] if isinstance(x, dict) else x for x in (cv.get(fid) or [])]
             else:
                 row[key] = unwrap(cv.get(fid, ""))

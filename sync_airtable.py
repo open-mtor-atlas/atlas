@@ -126,6 +126,12 @@ def fetch_studies():
             # 9. 10. 2026 (strategie dosahu A11): Oliverova vlastni poznamka ke
             # studii, v prvni osobe. Pise ji jen Oliver; prazdne = nic se neukaze.
             "oliver_note": g(f, "Oliver_Note"), "oliver_note_date": g(f, "Oliver_Note_Date"),
+            # 1. 12. 2026: proc je studie v Atlasu podle kriterii IN1-IN5.
+            # Na strance studie se ukaze jen pri inclusion_fit == "Clear fit".
+            # Drz synchronne s map_studies_dump.py::MAP.
+            "inclusion_criteria": list(f.get("Inclusion_Criteria") or []),
+            "inclusion_rationale": g(f, "Inclusion_Rationale"),
+            "inclusion_fit": g(f, "Inclusion_Fit"),
         })
     return arr
 
