@@ -88,4 +88,5 @@ echo    - Search Console: znovu odeslat sitemap.xml
 echo    - u par novych URL: URL Inspection - Request indexing
 echo      (denni kvota je kolem 10-12 zadosti)
 echo ============================================================
+if defined AUTO_DEPLOY exit /b 0
 pause
