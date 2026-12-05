@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.0.1+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.0.1",
+   "version_doi": "10.5281/zenodo.23090261",
+   "date": "2026-10-01",
+   "studies": 428
+  },
+  "data_fingerprint": "1cb01081e4a4419c1f494e71a8a3e3dc103b83baa557424986026c9813fcd33c",
+  "corpus_snapshot": "2026-12-05T17:13:03+0100",
+  "source_commit": "913254d7d0b26ba5b46f1e4ce06854e8dba86f48",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "WAN2026",
+  "title": "Lsp2 links mTORC1 to TOP mRNA translation and lifespan in Drosophila",
+  "authors": "Wang J; Cai Z; Gu J; Xiong S; Yi J; Yang M; Chang K; Ning X; Wen Y; Yan Y; Lu J; Wang Y; Zhai Z",
+  "year": 2026,
+  "journal": "Nature",
+  "doi": "10.1038/s41586-026-11029-x",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "42778591",
+  "pmcid": null,
+  "evidence": {
+   "code": "A",
+   "label": "Animal model",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Animal",
+  "model_system": "Drosophila melanogaster — Lsp2 genetic ablation, lifespan assay, translatomic (ribosome profiling) analysis",
+  "peer_reviewed": true,
+  "finding": "One output of mTORC1 is barely touched by rapamycin: translation of TOP mRNAs, the very abundant messages that mostly code for ribosomal proteins, which mTORC1 controls through 4E-BP. In fruit flies, this study found that Lsp2, a fat-body protein known only as a storage protein, is switched on by essential amino acids through mTORC1 and in turn feeds back to activate mTORC1. Flies without Lsp2 translated fewer TOP mRNAs, in a 4E-BP-dependent way, and lived markedly longer without losing fertility. The authors argue that this route to longer life is distinct from rapamycin's. Boundary: Drosophila only. The full text is not open in PMC, so the size of the lifespan gain is not given here. Whether a similar fat-tissue signal exists in mammals is open.",
+  "url": "https://mtor-atlas.org/study/WAN2026/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/WAN2026.json",
+  "abstract_excerpt": "Mechanistic target of rapamycin complex 1 (mTORC1) senses nutrient availability to orchestrate metabolic processes that are crucial for physiological homeostasis and ageing. mTORC1 preferentially regulates the translation of 5'-terminal oligopyrimidine (TOP) motif-containing mRNAs (which encode mainly ribosomal proteins) through the 4E-BP translational repressor; however, this function of mTORC1 is resistant to rapamycin inhibition.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "genetic ablation of Lsp2 in Drosophila; essential amino acid feeding; rapamycin comparison",
+   "target": "mTORC1 output to TOP-motif mRNA translation via 4E-BP",
+   "species": "Drosophila melanogaster",
+   "effect": "Loss of Lsp2 selectively reduced TOP mRNA translation in a 4E-BP-dependent way and robustly extended lifespan without impairing reproduction."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "longevity",
+    "name": "Longevity",
+    "type": "Outcome"
+   },
+   {
+    "id": "5top-mrna",
+    "name": "5'TOP mRNA",
+    "type": "Biological process"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "protein-synthesis",
+    "name": "Protein synthesis",
+    "type": "Biological process"
+   },
+   {
+    "id": "4e-bp1",
+    "name": "4E-BP1",
+    "type": "Gene/Protein"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "MTORC1-LONGEVITY",
+    "MTORC1-TOPMRNA"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [
+   "H2"
+  ],
+  "related_studies": [
+   "FAN2026",
+   "RUV2005",
+   "JEF1997",
+   "PLEDGER2026"
+  ]
+ }
+}
