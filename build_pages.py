@@ -2452,7 +2452,7 @@ so file sizes below reflect the current corpus, not a stale snapshot.</p>
 DOI-versioned copy, use the Zenodo archive above.</p>
 
 <h2>What's in the corpus right now</h2>
-<p>{n_studies} hand-curated primary studies on the mTOR signaling pathway,
+<p>{n_studies} hand-curated records on the mTOR signaling pathway (primary studies, plus reviews, preprints and registered trials),
 each labelled by the kind of study behind it and linked back to its DOI or
 PubMed record. See <a href="{SITE}/about/">About &amp; Methodology</a>
 for how a study earns a place and how the grading works.</p>

@@ -653,9 +653,10 @@ w.PathwayApp.boot(host, "pathway/model.json").then(async () => {
     `census matches the model (${lyso.direct_regulators_total} direct inputs to mTORC1)`);
   ok(lyso.direct_regulators_here === directIn.filter((e) => e.compartment === "lyso").length,
     "count of direct regulators at the lysosome is computed, not asserted");
-  ok(lyso.direct_regulators_elsewhere.every((x) => x.type === "complex-assembly"),
-    "the only direct input to mTORC1 outside the lysosome is complex assembly — "
-    + "so every direct REGULATOR of activity is lysosomal");
+  ok(lyso.direct_regulators_elsewhere.every((x) => x.type === "complex-assembly" || x.type === "competitive-inhibition"),
+    "direct inputs to mTORC1 outside the lysosome are only complex assembly and the cytosolic competitive inhibitor; "
+    + "the headline must not claim that EVERY direct regulator is lysosomal");
+  ok(!/every direct regulator/i.test(lyso.headline), "lysosome headline does not overclaim");
   ok(/switched on/.test(D.querySelector("#pwCanvas svg").innerHTML),
     "the canvas states on the lysosomal band where mTORC1 is switched on");
   model.compartments.filter((c) => c.interaction_count).forEach((c) => {

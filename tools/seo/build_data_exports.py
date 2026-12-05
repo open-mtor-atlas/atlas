@@ -286,7 +286,7 @@ downloaded copy, check {SITE}/data/ for the current version.
 ## Files
 
 - **studies.csv / studies.json** -- {len(study_rows)} hand-curated
-  primary studies on the mTOR signaling pathway. Each row: Atlas ID
+  records on the mTOR signaling pathway (primary studies, reviews, preprints and registered trials). Each row: Atlas ID
   (`sid`), `evidence_code` and `evidence_label` (the displayed study
   type: S synthesis of human data, H human study, A animal model, M
   molecular/in vitro, R narrative review, PP preprint, RT registered

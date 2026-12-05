@@ -1959,12 +1959,19 @@ def main():
     lyso["direct_regulators_here"] = len(d_lyso)
     lyso["direct_regulators_elsewhere"] = [
         {"id": i["id"], "type": i["type"], "compartment": i["compartment"]} for i in d_other]
+    # Audit 2026-12-05 (nalez 1): drivejsi veta tvrdila, ze KAZDY primy regulator
+    # aktivity mTORC1 pusobi na lysosomu. MALONYLCOA-MTORC1 je ale primy
+    # kompetitivni inhibitor v cytosolu (NIC2023), takze veta byla nepravdiva.
+    # Vyjimky se ted popisuji podle typu hrany, ne vyjimkou z pravidla.
+    def _outside(i):
+        if i["type"] == "complex-assembly":
+            return "complex assembly (%s, which builds mTORC1 rather than regulating it)" % i["source"]
+        return "a direct %s by %s outside the lysosome" % (i["type"].replace("-", " "), i["source"])
     lyso["headline"] = ("%d of the %d direct inputs to mTORC1 act on this membrane. "
-                        "The remainder %s complex assembly, which builds mTORC1 rather than "
-                        "regulating it – so every direct regulator of mTORC1 activity in this "
-                        "model acts at the lysosome."
+                        "The remaining %s: %s."
                         % (len(d_lyso), len(direct_in),
-                           "is" if len(d_other) == 1 else "are"))
+                           "one is" if len(d_other) == 1 else "%d are" % len(d_other),
+                           "; ".join(_outside(i) for i in d_other)))
 
     coords, bands, height = layout(by_comp, interactions, comp_order)
     for n in nodes:
