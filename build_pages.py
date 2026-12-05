@@ -2230,7 +2230,7 @@ that snapshot rather than typed in by hand. The date in each page footer
 is when that page was last rebuilt, so it can be earlier than the snapshot
 if the page's content did not change.</p>
 
-<h2>Changes to the method</h2>
+<h2 id="corrections-log">Changes to the method</h2>
 <p>Every change to the method itself (how studies are selected, graded or read), with its date and the reason, is public at <a href="{SITE}/changelog/">/changelog/</a>.</p>
 
 <h2>License &amp; reuse</h2>
