@@ -102,9 +102,12 @@ def url_to_file(src, url):
     return path if os.path.isfile(path) else None
 
 
-HASH_VERSION = "content-v2"   # zmena definice hashe = tichy rebase stavu, nic se neposila
+HASH_VERSION = "content-v3"   # zmena definice hashe = tichy rebase stavu, nic se neposila
+# v3 (6. 12. 2026): z <main> se pred hashovanim vyhazuji <script> bloky (mimo JSON-LD,
+# ten se hashuje zvlast). Zmena mericiho skriptu GA4 jinak pingla vsech 1920 stranek.
 
 MAIN_RX = re.compile(r"<main\b[^>]*>.*?</main>", re.S | re.I)
+MAIN_SCRIPT_RX = re.compile(r"<script\b(?![^>]*application/ld\+json)[^>]*>.*?</script>", re.S | re.I)
 SHARE_BTN_RX = re.compile(r'<a\b[^>]*class="[^"]*\boma-btn\b[^"]*"[^>]*>.*?</a>', re.S | re.I)
 HEAD_RXS = [
     re.compile(r"<title\b[^>]*>.*?</title>", re.S | re.I),
@@ -127,7 +130,7 @@ def content_hash(path):
     m = MAIN_RX.search(text)
     if not m:
         return hashlib.sha256(text.encode("utf-8")).hexdigest()
-    parts = [SHARE_BTN_RX.sub("", m.group(0))]
+    parts = [MAIN_SCRIPT_RX.sub("", SHARE_BTN_RX.sub("", m.group(0)))]
     for rx in HEAD_RXS:
         parts.extend(rx.findall(text[:m.start()]) + rx.findall(text[m.end():]))
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
