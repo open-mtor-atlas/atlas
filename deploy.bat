@@ -783,6 +783,8 @@ git add index.html
 if exist "build_evidence_audit.py" git add build_evidence_audit.py
 if exist "build_timing_page.py" git add build_timing_page.py
 if exist "build_lab_map.py" git add build_lab_map.py
+if exist "build_evidence_map.py" git add build_evidence_map.py
+if exist "brand\mtor-atlas-qr.svg" git add brand\mtor-atlas-qr.svg
 if exist "atlas_fulltext\chunk_index.json" git add atlas_fulltext\chunk_index.json
 if exist "atlas_data\studies_baked.json" git add atlas_data\studies_baked.json
 if exist "atlas_data\entities_baked.json" git add atlas_data\entities_baked.json
