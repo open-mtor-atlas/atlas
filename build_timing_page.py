@@ -254,6 +254,9 @@ def render_temporal_evidence(m, n_edges):
       'whether the timing of mTORC1 activity, not its average level, decides what '
       'the cell does.</p>'
       % (len(direct), n_edges, SITE))
+    A('<p>These figures, with the links drawn by how far their evidence reaches, are '
+      'on a one-page map for print: <a href="%s/papers/mtor-evidence-map-a4.pdf">mTOR: '
+      'how far the evidence reaches</a> (A4 PDF, snapshot of 5 December 2026).</p>' % SITE)
     if direct:
         A('<table class="tm"><thead><tr><th>Link</th><th>What was followed in time</th></tr></thead><tbody>')
         for x in direct:

@@ -2428,6 +2428,8 @@ page on this site, without scraping HTML. Regenerated on every deploy,
 so file sizes below reflect the current corpus, not a stale snapshot.</p>
 {export_files_html}<p>These exports are living data, not a permanent citable snapshot -- for a
 DOI-versioned copy, use the Zenodo archive above.</p>
+<p>For print: a one-page summary map, <a href="{SITE}/papers/mtor-evidence-map-a4.pdf">mTOR: how far the
+evidence reaches</a> (A4 PDF, snapshot of 5 December 2026).</p>
 
 <h2>What's in the corpus right now</h2>
 <p>{n_studies} hand-curated records on the mTOR signaling pathway (primary studies, plus reviews, preprints and registered trials),
