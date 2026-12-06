@@ -692,7 +692,8 @@ def render(cfg, m):
     A('<p>A one-page summary for print: '
       '<a href="%s/papers/mtor-evidence-map-a4.pdf">mTOR: how far the evidence '
       'reaches</a> (A4 PDF). It draws 15 of the pathway links by the kind of study '
-      'behind them, with the figures as of 5 December 2026.</p>' % SITE)
+      'behind them, with the figures as of %s.</p>'
+      % (SITE, __import__('build_evidence_map').snapshot_date() or 'the date in the file'))
 
     return "\n".join(P)
 

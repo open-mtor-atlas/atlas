@@ -2321,6 +2321,8 @@ def data_page(studies, entities):
 
     export_files_html = _export_files_html()
     _lr = _RELEASE["latest_release"]
+    import build_evidence_map as _bem
+    _map_date = _bem.snapshot_date() or "the date in the file"
     # Seznam archivovanych verzi z releases.json (v1.0.0 predchazi zavedeni
     # otisku, proto je v souboru jen od 2.0.0). Drive natvrdo; po nove
     # release by zustal stary.
@@ -2429,7 +2431,7 @@ so file sizes below reflect the current corpus, not a stale snapshot.</p>
 {export_files_html}<p>These exports are living data, not a permanent citable snapshot -- for a
 DOI-versioned copy, use the Zenodo archive above.</p>
 <p>For print: a one-page summary map, <a href="{SITE}/papers/mtor-evidence-map-a4.pdf">mTOR: how far the
-evidence reaches</a> (A4 PDF, snapshot of 5 December 2026).</p>
+evidence reaches</a> (A4 PDF, snapshot of {_map_date}).</p>
 
 <h2>What's in the corpus right now</h2>
 <p>{n_studies} hand-curated records on the mTOR signaling pathway (primary studies, plus reviews, preprints and registered trials),
@@ -3286,6 +3288,12 @@ def main():
 
     if CLEAN and not DRY:
         print("smazáno dřív vygenerovaných souborů:", purge_generated())
+
+    # Tisknutelna mapa A4 (6. 12. 2026): prestavi se jen v novem ctvrtleti,
+    # deploy nikdy nezastavi. Bezi PRED strankami, aby datum v odkazech sedelo.
+    if not DRY:
+        import build_evidence_map
+        build_evidence_map.maybe_build()
 
     ent_by_sid = {}
     for x in entities:
