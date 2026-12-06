@@ -64,6 +64,12 @@ F = {
     "boundary":  "fldXVdsFzV2y9m4oT",   # Context_Note -> model.json boundary
     "status":    "fldEO9HwufC5nEXKo",
     "timedep":   "fldGpT7vpSzRvrAA8",
+    # 5. 12. 2026: Temporal_Evidence (rozhodnuti 4. 10.) -- jaky DUKAZ o case
+    # hrana ma (Direct time course / Cross-study order / Mechanistic only /
+    # Not addressed) a citovany zaklad. Do te doby v Airtable vyplnene, ale
+    # nikam nepeceno, takze /pathway/timing/ ukazovala jen Time_Dependence.
+    "temporal":  "fldyjEW4B9y6yflBc",
+    "temporal_basis": "fldxe2w9m5rOwgXm3",
     "tags":      "fldLJyDmWlnAi6TV5",
     "published": "fldc38iwmHIARHyNo",
     "type":      "fldn84PstRXkiFFd1",
@@ -188,6 +194,8 @@ def normalize(records, sid_by_rec=None, entity_by_rec=None):
             "tier": letters[0] if letters else None,
             "tiers": letters,
             "timedep": timedep,
+            "temporal_evidence": _name(g("temporal")) or "Not assessed",
+            "temporal_basis": _name(g("temporal_basis")) or "",
             "published": bool(g("published")) and status != "Rejected",
             "type": _name(g("type")),
             "comp": _name(g("comp")),

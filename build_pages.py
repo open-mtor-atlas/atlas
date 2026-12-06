@@ -2321,6 +2321,10 @@ def data_page(studies, entities):
 
     export_files_html = _export_files_html()
     _lr = _RELEASE["latest_release"]
+    # Seznam archivovanych verzi z releases.json (v1.0.0 predchazi zavedeni
+    # otisku, proto je v souboru jen od 2.0.0). Drive natvrdo; po nove
+    # release by zustal stary.
+    _archived_versions = ", ".join(["v1.0.0"] + ["v" + r["version"] for r in _rs.releases()])
     if _RELEASE["live_matches_release"]:
         _live_note = (f"identical to the archived v{_lr['version']} release "
                       f"(content fingerprint checked on every deploy)")
@@ -2381,7 +2385,7 @@ attribution</td></tr>
 <p>The Atlas is an independent curation project without institutional
 funding. Its preservation does not depend on this website staying online.
 Each release is deposited on Zenodo as a versioned, citable snapshot
-(v1.0.0, v2.0.0, v2.0.1) under a concept DOI that always points to the
+({_archived_versions}) under a concept DOI that always points to the
 latest version, and the accompanying analysis is deposited as a preprint
 on Figshare. The full corpus is also published as open CSV and JSON files
 (see the downloads above) under CC BY 4.0, so anyone can keep a copy or

@@ -195,10 +195,11 @@ def render(p):
       'numbers move as the corpus grows and the paper\'s do not. Cite the '
       'paper for a figure that must stay put; read the audit for the current '
       'state.</p>' % SITE)
-    A('<p>The corpus the paper measures (386 studies at the time of writing) '
-      'is browsable study by study under <a href="%s/browse/">all studies</a>, '
-      'and the pathway links it grades are in the '
-      '<a href="%s/">interactive map</a>.</p>' % (SITE, SITE))
+    A('<p>The corpus the paper measures held 386 studies when it was written '
+      '(September 2026). The live Atlas has grown since, so the '
+      '<a href="%s/browse/">list of all studies</a> and the '
+      '<a href="%s/">interactive map</a> show more records than the paper '
+      'counts.</p>' % (SITE, SITE))
 
     return "\n".join(P), pdf_url
 

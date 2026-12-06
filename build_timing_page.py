@@ -161,13 +161,22 @@ def compute():
     stops = [s for s in classified if s.get("washout")]
 
     td = collections.Counter((x.get("timedep") or "Not tested") for x in ed)
+    # Temporal_Evidence (5. 12. 2026): jiny dotaz nez Time_Dependence. Ten rika,
+    # jestli vazba na case ZAVISI; tenhle, jestli nekdo jeji krok v case SLEDOVAL.
+    import relations_bake
+    full = {x["id"]: x for x in relations_bake.load()}
+    te_edges = collections.defaultdict(list)
+    for x in ed:
+        f = full.get(x["id"], {})
+        te_edges[f.get("temporal_evidence") or "Not assessed"].append(
+            dict(id=x["id"], basis=f.get("temporal_basis") or ""))
     td_edges = collections.defaultdict(list)
     for x in ed:
         td_edges[x.get("timedep") or "Not tested"].append(x)
 
     return {"studies": st, "classified": classified, "by_reg": by_reg,
             "sched": sched, "stops": stops, "edges": ed, "td": td,
-            "td_edges": td_edges,
+            "td_edges": td_edges, "te_edges": te_edges,
             "n_unclassified": len(st) - len(classified),
             "dyn": compute_dynamics(st, ed)}
 
@@ -209,6 +218,51 @@ def study_link(s):
     return '<a href="%s/study/%s/">%s</a>' % (SITE, e(s["sid"]), e(s["sid"]))
 
 
+TEMPORAL = ["Direct time course", "Cross-study order", "Mechanistic only", "Not addressed", "Not assessed"]
+TEMPORAL_BLURB = {
+    "Direct time course": "at least one cited study measured the step at several time points or followed it live",
+    "Cross-study order": "the order of events is assembled from different studies, none of which followed it in time",
+    "Mechanistic only": "the order follows from biochemistry or genetics; the cited studies are snapshots",
+    "Not addressed": "the link reports an outcome; no cited study looks at when the step happens",
+    "Not assessed": "the curator has not yet classified this link",
+}
+
+
+def render_temporal_evidence(m, n_edges):
+    """Sekce o Temporal_Evidence: kolik vazeb ma primy casovy prubeh a z ceho."""
+    te = m["te_edges"]
+    direct = sorted(te.get("Direct time course", []), key=lambda y: y["id"])
+    P = []
+    A = P.append
+    A('<h2 id="temporal-evidence">Which links were ever watched in time</h2>')
+    A('<p>A different question from the table above. Time dependence asks whether a '
+      'relationship <em>changes</em> with exposure. This asks what kind of evidence '
+      'about time a link has at all: did any cited study measure the step at more '
+      'than one moment, or does the order of events come from snapshots?</p>')
+    A('<table class="tm"><thead><tr><th>Evidence about time</th><th class="num">Links</th></tr></thead><tbody>')
+    for t in TEMPORAL:
+        rows = te.get(t, [])
+        if not rows:
+            continue
+        A('<tr><td><span class="tm-reg">%s</span><span class="tm-blurb">%s</span></td>'
+          '<td class="num">%d</td></tr>' % (e(t), e(TEMPORAL_BLURB[t]), len(rows)))
+    A('</tbody></table>')
+    A('<p><strong>%d of %d links rest on at least one direct time course.</strong> '
+      'For the rest, the arrow tells you what follows what, not how fast or for how '
+      'long. It is also the gap behind the '
+      '<a href="%s/about/research-focus/">research question of this Atlas</a>: '
+      'whether the timing of mTORC1 activity, not its average level, decides what '
+      'the cell does.</p>'
+      % (len(direct), n_edges, SITE))
+    if direct:
+        A('<table class="tm"><thead><tr><th>Link</th><th>What was followed in time</th></tr></thead><tbody>')
+        for x in direct:
+            A('<tr><td><a href="%s/relation/%s/"><code>%s</code></a></td><td>%s</td></tr>'
+              % (SITE, e(x["id"]), e(x["id"]), e(x["basis"])))
+        A('</tbody></table>')
+    return "\n".join(P)
+
+
 def render(m):
     cls, by_reg, td = m["classified"], m["by_reg"], m["td"]
     n_all = len(m["studies"])
@@ -241,6 +295,7 @@ def render(m):
     A(_fig(len(by_reg.get("Intermittent", [])), "tested an intermittent schedule rather than continuous dosing"))
     A(_fig(len(m["stops"]), "included stopping the intervention and watching what happened next"))
     A(_fig("%d of %d" % (td.get("Not tested", 0), n_edges), "pathway links carry no recorded time dependence in this Atlas"))
+    A(_fig("%d of %d" % (len(m["te_edges"].get("Direct time course", [])), n_edges), "pathway links cite at least one study that followed the step itself over time"))
     A('</div>')
 
     # --- 1. regimes -------------------------------------------------------
@@ -351,6 +406,8 @@ def render(m):
       'dependence is recorded in this Atlas. Treating an untested link as unconditional is '
       'the error this column exists to prevent.</p>'
       % (tested, n_edges, td.get("Not tested", 0)))
+
+    A(render_temporal_evidence(m, n_edges))
 
     # --- 4b. time inside the cell (úroveň B, 21. 9. 2026) ------------------
     A(render_dynamics(m))

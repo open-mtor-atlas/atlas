@@ -35,7 +35,7 @@
  "name": "Timing in the mTOR pathway",
  "url": "https://mtor-atlas.org/pathway/timing/",
  "description": "How mTOR interventions were delivered over time, and which pathway links depend on it: 80 studies with an explicitly recorded regimen, 7 that tested an intermittent schedule, and 135 of 140 links with no recorded time dependence in this Atlas.",
- "dateModified": "2026-12-05",
+ "dateModified": "2026-12-06",
  "isBasedOn": "https://mtor-atlas.org/data/",
  "author": {
   "@type": "Person",
@@ -394,6 +394,7 @@ table.tm td.num,table.tm th.num{text-align:right;font-variant-numeric:tabular-nu
 <div class="tm-fig"><div class="n">7</div><div class="l">tested an intermittent schedule rather than continuous dosing</div></div>
 <div class="tm-fig"><div class="n">3</div><div class="l">included stopping the intervention and watching what happened next</div></div>
 <div class="tm-fig"><div class="n">135 of 140</div><div class="l">pathway links carry no recorded time dependence in this Atlas</div></div>
+<div class="tm-fig"><div class="n">19 of 140</div><div class="l">pathway links cite at least one study that followed the step itself over time</div></div>
 </div>
 <h2 id="regimes">How the interventions were delivered</h2>
 <p>A regimen is recorded only where a sentence in the source says so, and that sentence is stored next to it. Where the paper does not say, the record says <em>not stated</em> rather than guessing a plausible schedule.</p>
@@ -435,6 +436,36 @@ table.tm td.num,table.tm th.num{text-align:right;font-variant-numeric:tabular-nu
 <tr><td><span class="tm-reg">Not tested</span><span class="tm-blurb">no study cited for this link, in this corpus, establishes whether the relationship changes with exposure time</span></td><td class="num">135</td><td><em>the rest of the map</em></td></tr>
 </tbody></table>
 <p><strong>5 of 140 links have any time dimension recorded.</strong> The other 135 are not thereby time-invariant &mdash; they are links where no time dependence is recorded in this Atlas. Treating an untested link as unconditional is the error this column exists to prevent.</p>
+<h2 id="temporal-evidence">Which links were ever watched in time</h2>
+<p>A different question from the table above. Time dependence asks whether a relationship <em>changes</em> with exposure. This asks what kind of evidence about time a link has at all: did any cited study measure the step at more than one moment, or does the order of events come from snapshots?</p>
+<table class="tm"><thead><tr><th>Evidence about time</th><th class="num">Links</th></tr></thead><tbody>
+<tr><td><span class="tm-reg">Direct time course</span><span class="tm-blurb">at least one cited study measured the step at several time points or followed it live</span></td><td class="num">19</td></tr>
+<tr><td><span class="tm-reg">Cross-study order</span><span class="tm-blurb">the order of events is assembled from different studies, none of which followed it in time</span></td><td class="num">1</td></tr>
+<tr><td><span class="tm-reg">Mechanistic only</span><span class="tm-blurb">the order follows from biochemistry or genetics; the cited studies are snapshots</span></td><td class="num">99</td></tr>
+<tr><td><span class="tm-reg">Not addressed</span><span class="tm-blurb">the link reports an outcome; no cited study looks at when the step happens</span></td><td class="num">21</td></tr>
+</tbody></table>
+<p><strong>19 of 140 links rest on at least one direct time course.</strong> For the rest, the arrow tells you what follows what, not how fast or for how long. It is also the gap behind the <a href="https://mtor-atlas.org/about/research-focus/">research question of this Atlas</a>: whether the timing of mTORC1 activity, not its average level, decides what the cell does.</p>
+<table class="tm"><thead><tr><th>Link</th><th>What was followed in time</th></tr></thead><tbody>
+<tr><td><a href="https://mtor-atlas.org/relation/AKT-TSC/"><code>AKT-TSC</code></a></td><td>KAL2026 (Population time course): fasting vs fed states in mouse liver, &quot;mTORC1 is dynamically regulated by fasting and feeding&quot;; physiological states, not minute-scale kinetics.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/AMPK-ULK1/"><code>AMPK-ULK1</code></a></td><td>DAL2016 (Population time course + Model): &quot;aa acutely activate AMPK concurrently with mTOR&quot;; &quot;In response, AMPK impinges on the autophagy regulators Unc-51-like kinase-1 (ULK1)&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/EVE-TSC/"><code>EVE-TSC</code></a></td><td>KRU2010 (serial imaging over 6 months): &quot;Marked reductions were seen within 3 months and were sustained.&quot;</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/INS-PI3K/"><code>INS-PI3K</code></a></td><td>KUB2012: &#x27;Temporal coding of insulin action through multiplexing of the AKT pathway&#x27; - the study measures the AKT response to different insulin time patterns, not a single time point.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/ISR-SALR/"><code>ISR-SALR</code></a></td><td>DEN2026: &quot;Salr is activated in a slow and sustained manner through the integrated stress response, distinct from transient FoxO activation.&quot;</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/LOAD-MTORC1/"><code>LOAD-MTORC1</code></a></td><td>DRU2009 (human muscle, post-exercise recovery): rapamycin &quot;blocks the early (1-2 h) acute contraction-induced increase&quot; in protein synthesis; &quot;S6K1 phosphorylation (Thr421/Ser424) was increased post-exercise 6-fold&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/MITODYS-MTORC1/"><code>MITODYS-MTORC1</code></a></td><td>CON2021: &quot;the kinases AMPK and HRI signal, with varying kinetics, mitochondrial distress to mTORC1&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/MTORC1-4EBP1/"><code>MTORC1-4EBP1</code></a></td><td>BUR1998: &quot;serum stimulates RAFT1 kinase activity with kinetics similar to those of p70(S6k) and 4E-BP1 phosphorylation&quot;. HAR1998: withdrawal causes &quot;dephosphorylation of eIF-4E BP1&quot;; &quot;Readdition of the amino acid mixture quickly restores the phosphorylation&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/MTORC1-S6K1/"><code>MTORC1-S6K1</code></a></td><td>BUR1998: &quot;serum stimulates RAFT1 kinase activity with kinetics similar to those of p70(S6k) and 4E-BP1 phosphorylation&quot;. HAR1998: amino-acid withdrawal &quot;results in a rapid deactivation of p70 S6 kinase&quot;; &quot;Readdition of the amino acid mixture quickly restores the phosphorylation&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/MTORC1-TUMOR/"><code>MTORC1-TUMOR</code></a></td><td>OKI2021 (Live single-cell, intravital): &quot;Dynamic measurement of mTORC1 activity indicated a decline in mTORC1 activity with AML progression&quot;; high again at maximal chemotherapy response.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/MTORC2-AKT/"><code>MTORC2-AKT</code></a></td><td>ROD2011 (Signal_Readout: Population time course): &quot;a rapid but transient inhibition of AKT T308 phosphorylation and AKT signaling&quot;, then &quot;rephosphorylation of AKT T308&quot; as RTK feedback is relieved.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/PI3K-MTORC2/"><code>PI3K-MTORC2</code></a></td><td>DAL2012 (Model + Population time course): &quot;a data-driven dynamic insulin-mTOR network model&quot;, perturbations analysed &quot;in silico and experimentally&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/RAG-MTORC1/"><code>RAG-MTORC1</code></a></td><td>LAW2018: &quot;Combining dynamic imaging in cells and reconstituted systems, we uncover an affinity switch that controls mTORC1 lifetime and activation at the lysosome.&quot;</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/RAPA-LAM/"><code>RAPA-LAM</code></a></td><td>MCC2011 (12 months on drug + 12 months off): &quot;After discontinuation of sirolimus, the decline in lung function resumed&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/RAPA-LONGEVITY/"><code>RAPA-LONGEVITY</code></a></td><td>BIT2016: &quot;a short-term rapamycin treatment late in life has persistent effects&quot;; HAR2009: start at 600 days and, separately, at 270 days of age.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/RAPA-MTORC2/"><code>RAPA-MTORC2</code></a></td><td>SAR2006: acute vs prolonged exposure in one study: &quot;prolonged rapamycin treatment reduces the levels of mTORC2 below those needed to maintain Akt/PKB signaling&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/S6K1-PDCD4/"><code>S6K1-PDCD4</code></a></td><td>DOR2006: order within one study, &quot;PDCD4 was rapidly phosphorylated on Ser67 by the protein kinase S6K1 and subsequently degraded&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/TORIN-MTORC1/"><code>TORIN-MTORC1</code></a></td><td>ROD2011 (Population time course): mTOR kinase inhibition followed in time &quot;leads to a new steady state characterized by profound suppression of mTORC1&quot;.</td></tr>
+<tr><td><a href="https://mtor-atlas.org/relation/TORIN-MTORC2/"><code>TORIN-MTORC2</code></a></td><td>ROD2011 (Population time course): &quot;Inhibition of mTORC2 leads to AKT serine 473 (S473) dephosphorylation&quot;, sustained in the new steady state while T308 recovers.</td></tr>
+</tbody></table>
 <h2 id="signal">How the signal itself moves</h2>
 <p>Everything above is time imposed from outside: how long and how often an intervention was given. There is a second kind of time, inside the cell. mTORC1 activity is not a fixed setting: it rises and falls without any change in the external stimulus, driven by the cell cycle and by the daily clock. Whether that pattern, and not only the average level, decides what the cell does is an open question &mdash; it has <a href="https://mtor-atlas.org/pathway/timing/pattern/">its own page</a>.</p>
 <div class="tm-figure">
@@ -622,7 +653,7 @@ Curated by <a href="https://mtor-atlas.org/author/oliver-barton/">Oliver Barton<
 <div class="oma-footer-links">
 <a href="https://mtor-atlas.org/">Full interactive Atlas</a> · <a href="https://mtor-atlas.org/browse/">Browse the Atlas</a> · <a href="https://mtor-atlas.org/authors/">Researchers</a> · <a href="https://mtor-atlas.org/questions/">Open Questions</a> · <a href="https://mtor-atlas.org/academy/">Academy</a> · <a href="https://mtor-atlas.org/answers/">Answers</a> · <a href="https://mtor-atlas.org/glossary/">Glossary</a> · <a href="https://mtor-atlas.org/about/">About &amp; Methodology</a> · <a href="https://mtor-atlas.org/data/">Data &amp; Citation</a>
 </div>
-<div class="oma-footer-meta">Oliver&#39;s mTOR Atlas &middot; last updated 2026-12-05 19:27 Prague time</div>
+<div class="oma-footer-meta">Oliver&#39;s mTOR Atlas &middot; last updated 2026-12-06 09:20 Prague time</div>
 </footer>
 </div>
 </body>
