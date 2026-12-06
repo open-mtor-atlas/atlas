@@ -687,6 +687,12 @@ def render(cfg, m):
       'translational gap</em></a> (PDF, DOI, how to cite). It is a fixed '
       'snapshot; the numbers on this page are recomputed on every build and '
       'will drift from it as the corpus grows.</p>' % SITE)
+    # Jednostrankova tisknutelna mapa (6. 12. 2026): papers/mtor-evidence-map-a4.pdf,
+    # do V2 ji kopiruje sync_assets.py spolu s PDF preprintu. Cisla jsou snimek.
+    A('<p>A one-page summary for print: '
+      '<a href="%s/papers/mtor-evidence-map-a4.pdf">mTOR: how far the evidence '
+      'reaches</a> (A4 PDF). It draws 15 of the pathway links by the kind of study '
+      'behind them, with the figures as of 5 December 2026.</p>' % SITE)
 
     return "\n".join(P)
 
