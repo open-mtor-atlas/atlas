@@ -26,6 +26,10 @@ import base64, datetime, json, os, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 PDF = os.path.join(HERE, "papers", "mtor-evidence-map-a4.pdf")
 META = os.path.join(HERE, "papers", "mtor-evidence-map-a4.json")
+# Nahled mapy na /about/research-focus/ (Petr 6. 12. 2026). Vznika ze stejneho
+# HTML jako PDF, aby obrazek a PDF nikdy nebyly z jinych snimku.
+THUMB = os.path.join(HERE, "papers", "mtor-evidence-map-a4.webp")
+THUMB_W = 480
 QR = os.path.join(HERE, "brand", "mtor-atlas-qr.svg")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -306,6 +310,27 @@ def find_chrome():
     return None
 
 
+def build_thumb(chrome, src, tmp):
+    """WebP nahled 480 px ze stejneho HTML jako PDF. Selhani jen varuje (stary nahled zustava)."""
+    png = os.path.join(tmp, "map.png")
+    url = "file:///" + src.replace("\\", "/").lstrip("/")
+    cmd = [chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars",
+           "--virtual-time-budget=8000", "--user-data-dir=" + os.path.join(tmp, "profile-thumb"),
+           "--window-size=%d,%d" % (W, H), "--force-device-scale-factor=1",
+           "--screenshot=" + png, url]
+    try:
+        subprocess.run(cmd, check=True, timeout=120, capture_output=True)
+        from PIL import Image
+        im = Image.open(png).convert("RGB").crop((0, 0, W, H))
+        im = im.resize((THUMB_W, round(H * THUMB_W / W)), Image.LANCZOS)
+        im.save(THUMB, "WEBP", quality=82, method=6)
+        print("  evidence map: nahled ->", os.path.relpath(THUMB, HERE))
+        return True
+    except Exception as ex:
+        print("  evidence map: VAROVANI - nahled nevznikl (%s), zustava stary" % ex)
+        return False
+
+
 def build(html_only=False):
     S, P = load()
     m = compute(S, P)
@@ -337,6 +362,7 @@ def build(html_only=False):
         return False
     os.makedirs(os.path.dirname(PDF), exist_ok=True)
     shutil.copyfile(out, PDF)
+    build_thumb(chrome, src, tmp)
     meta = {"snapshot": today, "studies": m["studies"], "coded": m["coded"], "human": m["human"],
             "links": m["links"], "links_human": m["links_human"], "links_single": m["links_single"],
             "links_time": m["links_time"], "edges_drawn": len(EDGES),
