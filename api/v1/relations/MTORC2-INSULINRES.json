@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "MTORC2-INSULINRES",
+  "claim": "mTORC2 inhibits Insulin resistance",
+  "source": {
+   "name": "mTORC2",
+   "entity": "mtorc2"
+  },
+  "target": {
+   "name": "Insulin resistance",
+   "entity": "insulin-resistance"
+  },
+  "effect": "inhibits",
+  "type": "functional-consequence",
+  "directness": "indirect",
+  "timescale": "chronic",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "mouse"
+  ],
+  "mechanism": "Losing mTORC2 uncouples Akt from insulin signalling and produces glucose intolerance - and this is separable from the lifespan benefit.",
+  "mechanism_beginner": "Losing mTORC2 disconnects Akt from insulin signalling and can cause blood-sugar problems – a separate effect from any lifespan benefit.",
+  "context": null,
+  "boundary": "In male C57BL/6J mice, rapamycin given once every 5 days left glucose tolerance, fasting glucose and insulin unchanged, while daily dosing impaired them (ARR2015). The schedule did not spare everything: the mice were still pyruvate intolerant, with about half the AUC increase of daily dosing, and mTORC1 inhibition was not continuous over the 5-day cycle except in adipose tissue. ARR2015 therefore shows that pulsing the drug removes the glucose-tolerance harm, not that mTORC1 stays inhibited while it does. Not tested against this endpoint in humans.",
+  "boundary_tags": [
+   "single-species",
+   "time-dependent"
+  ],
+  "conflict": null,
+  "note": "Feeds hypothesis H2 in Knowledge_Gaps.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Genetic epistasis",
+   "strongest": {
+    "code": "A",
+    "label": "Animal model"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "LAM2012",
+    "ARR2015"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/MTORC2-INSULINRES/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/MTORC2-INSULINRES.json"
+ }
+}

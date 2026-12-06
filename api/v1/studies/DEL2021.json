@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "DEL2021",
+  "title": "Limited survival and impaired hepatic fasting metabolism in mice with constitutive Rag GTPase signaling",
+  "authors": "de la Calle Arregui C; Plata-Gomez AB; Deleyto-Seldas N; Garcia F; Ortega-Molina A; Abril-Garrido J; Rodriguez E; Nemazanyy I; Tribouillard L; de Martino A; Caleiras E; Campos-Olivas R; Mulero F; Laplante M; Munoz J; Pende M; Sabio G; Sabatini DM; Efeyan A",
+  "year": 2021,
+  "journal": "Nature Communications",
+  "doi": "10.1038/s41467-021-23857-8",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "34135321",
+  "pmcid": "PMC8209044",
+  "evidence": {
+   "code": "A",
+   "label": "Animal model",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Animal",
+  "model_system": "Mouse",
+  "peer_reviewed": true,
+  "finding": "Rescuing the neonatal lethality of the RagA GTP knock-in allowed adult mice with constitutive nutrient signalling to mTORC1 to be studied. They survived a median of about nine months, with fully penetrant megaesophagus and frequent fatal aspiration pneumonia, and showed altered glucose, lipid, ketone, bile-acid and amino-acid handling. Liver proteomics and metabolomics traced the defect to a failure to adapt to fasting through an impaired PPAR-alpha transcriptional programme; a short course of rapamycin partially restored PPAR-alpha target genes, fasting ketogenesis and circulating bile acids. Restricting RagA activation to hepatocytes reproduced part of the phenotype, and unlike genetic activation of growth-factor signalling upstream of mTORC1 it did not cause hepatocellular damage or carcinoma.",
+  "url": "https://mtor-atlas.org/study/DEL2021/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/DEL2021.json",
+  "abstract_excerpt": "The mechanistic target of rapamycin complex 1 (mTORC1) integrates cellular nutrient signaling and hormonal cues to control metabolism. We have previously shown that constitutive nutrient signaling to mTORC1 by means of genetic activation of RagA (expression of GTP-locked RagA, or RagA GTP) in mice resulted in a fatal energetic crisis at birth. Herein, we rescue neonatal lethality in RagA GTP mice and find morphometric and metabolic alterations that span glucose, lipid, ketone, bile acid and amino acid homeostasis in adults, and a median lifespan of nine months.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Genetic (GTP-locked RagA knock-in, whole body and hepatocyte-specific) + rapamycin in food for 2 weeks",
+   "target": "Rag GTPases / mTORC1 / PPAR-alpha",
+   "species": "Mouse (RagA GTP knock-in rescued to adulthood: RagA GTP/delta; plus hepatocyte-specific Albumin-Cre Li-RagA GTP)",
+   "effect": "Constitutive Rag-to-mTORC1 signalling keeps mTORC1 active during fasting, blunts the hepatic PPAR-alpha programme and shortens median survival to about nine months; acute mTORC1 inhibition partially reverts the metabolic defects",
+   "dose": "Rapamycin encapsulated in food for 2 weeks, with a 16 h fast before sacrifice, in 11- to 21-week-old females",
+   "sample_size": "Survival: RagA +/+ males n = 503 and females n = 521 versus RagA GTP/delta males n = 235 and females n = 220. Esophageal diameter n = 9 per genotype; craniofacial morphometry n = 14 versus n = 8.",
+   "effect_size": "Median survival of RagA GTP/delta males and females was around nine months (log-rank test against wild-type littermates). Oral-to-stomach transit was delayed by about 2 h.",
+   "limitations": "The shortened survival is largely explained by megaesophagus and aspiration pneumonia, so it is not a clean read-out of metabolic ageing; the cause of death could not be established in every mouse. Rapamycin was given acutely for two weeks, so durability is not addressed, and the model is a constitutive genetic allele rather than a physiological nutrient excess."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "rapamycin",
+    "name": "Rapamycin",
+    "type": "Drug"
+   },
+   {
+    "id": "ppar-alpha",
+    "name": "PPAR-alpha",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "rag-gtpases",
+    "name": "Rag GTPases",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "RAG-MTORC1"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "ANA2019",
+   "BAR2013",
+   "BON2012",
+   "CAO2026"
+  ]
+ }
+}

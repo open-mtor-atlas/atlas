@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "LOAD-MTORC1",
+  "claim": "Resistance exercise / mechanical load activates mTORC1",
+  "source": {
+   "name": "Resistance exercise / mechanical load",
+   "entity": "resistance-exercise-mechanical-load"
+  },
+  "target": {
+   "name": "mTORC1",
+   "entity": "mtorc1"
+  },
+  "effect": "activates",
+  "type": "signal-relay",
+  "directness": "indirect",
+  "timescale": "hours",
+  "compartment": "lyso",
+  "map_band": "lyso",
+  "species": [
+   "human",
+   "mouse"
+  ],
+  "mechanism": "Mechanical loading raises mTORC1 signalling in skeletal muscle. In human volunteers, rapamycin blocked the early rise in muscle protein synthesis after one bout of contractions (DRU2009), so rapamycin-sensitive signalling takes part in this acute response. Rapamycin also lowered ERK1/2 and MNK1 signalling in the same volunteers, so the result does not show that mTORC1 alone carries the response.",
+  "mechanism_beginner": "Working a muscle raises mTORC1 activity in it. When volunteers took rapamycin, the early rise in muscle protein building after one workout was blocked, so in people, and not only in cell dishes, rapamycin-sensitive signalling takes part in that response. The drug also dampened a second signal (ERK1/2), so this does not prove that mTORC1 alone does the job. The map draws one arrow, but load reaches mTORC1 by several routes, and the study did not measure muscle growth.",
+  "context": null,
+  "boundary": "Compressed: load reaches mTORC1 through several routes, only some of which need IGF-1, and the map draws one arrow. The human evidence (DRU2009) is one acute bout, measured 1-2 h later: it shows that rapamycin-sensitive signalling takes part in the early rise in protein synthesis. It does not show that mTORC1 is the only required mediator, which upstream route carries the signal, or that muscle growth changes; muscle growth was not measured.",
+  "boundary_tags": [],
+  "conflict": null,
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "established",
+   "human_relevance_label": "shown in people",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Pharmacological",
+   "strongest": {
+    "code": "H",
+    "label": "Human study"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "DRU2009",
+    "BOD2001"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/LOAD-MTORC1/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/LOAD-MTORC1.json"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "malonyl-coa",
+  "name": "Malonyl-CoA",
+  "type": "Nutrient/Metabolite",
+  "synonyms": [],
+  "identifiers": null,
+  "identifiers_status": {
+   "state": "not-applicable",
+   "scope": null,
+   "reason": "Gene and protein identifiers do not apply to the type \"Nutrient/Metabolite\"."
+  },
+  "description": "Intermediate metabolite of fatty-acid biosynthesis (produced by acetyl-CoA carboxylase, consumed by fatty acid synthase). Binds the mTOR kinase catalytic pocket directly and acts as a conserved, ATP-competitive endogenous inhibitor of mTORC1, letting lipogenic capacity feed back onto mTORC1 activity.",
+  "study_count": 1,
+  "relation_count": 1,
+  "page_status": {
+   "state": "published",
+   "reason": null
+  },
+  "url": "https://mtor-atlas.org/nutrient/malonyl-coa/",
+  "api_url": "https://mtor-atlas.org/api/v1/entities/malonyl-coa.json",
+  "description_beginner": "A small molecule the cell makes as a step toward building fat. When it builds up (for example because the enzyme that uses it next is blocked), it can jam into mTOR's engine room and slow mTOR down — a built-in brake that links how much fat-building machinery a cell has to how much it's allowed to grow.",
+  "reading_levels": {
+   "beginner": "A fat-making building block that can slow mTORC1 down.",
+   "student": "Intermediate of fatty-acid synthesis; when FASN is blocked it accumulates and competes with ATP in the mTOR active site.",
+   "research": "ATP-competitive and direct (Ki about 770 µM for human mTORC1 in vitro, NIC2023); shown in yeast and cultured mammalian cells, not yet in an organism."
+  },
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "NIC2023",
+    "title": "Malonyl-CoA is a conserved endogenous ATP-competitive mTORC1 inhibitor",
+    "authors": "Nicastro R; Brohée L; Alba J; Nüchel J; Figlia G; Kipschull S; Gollwitzer P; Romero-Pozuelo J; Fernandes SA; Lamprakis A; Vanni S; Teleman AA; De Virgilio C; Demetriades C",
+    "year": 2023,
+    "journal": "Nature Cell Biology",
+    "doi": "10.1038/s41556-023-01198-6",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "37563253",
+    "pmcid": null,
+    "evidence": {
+     "code": "M",
+     "label": "Molecular — cells, biochemistry, structure",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Mechanism",
+    "model_system": "Yeast and mammalian cells",
+    "peer_reviewed": true,
+    "finding": "Malonyl-CoA, an intermediate of fatty-acid biosynthesis, binds the mTOR catalytic pocket directly and acts as a conserved ATP-competitive inhibitor of mTORC1; when fatty acid synthase is downregulated, rising malonyl-CoA feeds back to dampen mTORC1 activity, linking lipogenic capacity to overall biosynthetic output.",
+    "url": "https://mtor-atlas.org/study/NIC2023/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/NIC2023.json"
+   }
+  ],
+  "relations": [
+   {
+    "id": "MALONYLCOA-MTORC1",
+    "claim": "Malonyl-CoA inhibits mTORC1",
+    "source": {
+     "name": "Malonyl-CoA",
+     "entity": "malonyl-coa"
+    },
+    "target": {
+     "name": "mTORC1",
+     "entity": "mtorc1"
+    },
+    "effect": "inhibits",
+    "type": "competitive-inhibition",
+    "directness": "direct",
+    "timescale": "hours",
+    "compartment": "cytosol",
+    "map_band": "cytosol",
+    "species": [
+     "yeast and mammalian cells"
+    ],
+    "mechanism": "Malonyl-CoA, an intermediate of fatty-acid synthesis, binds directly into the mTOR kinase's ATP-binding catalytic pocket and competes with ATP, switching mTORC1 down when fatty-acid synthesis is impaired and malonyl-CoA accumulates.",
+    "mechanism_beginner": "Malonyl-CoA is a building block the cell uses to make fats. When fat production gets stuck, malonyl-CoA piles up, slips into the spot on mTOR where the energy molecule ATP normally sits, and slows mTORC1 down. So a cell that cannot make fats also slows its growth. This was shown in yeast and in cultured human and mouse cells, not yet in animals or people.",
+    "context": "Depends on the cell's capacity to make fatty acids: the brake shows when FASN activity is low and malonyl-CoA accumulates. FASN and ACC1 associate with mTORC1 both at the lysosome and away from it, so the effect is not limited to the lysosomal pool and does not need the Rag GTPases.",
+    "boundary": "Shown in yeast and cultured mammalian cells, including human cell lines (NIC2023); not tested in a whole organism. The brake appears when fatty-acid synthase is inhibited or knocked down and malonyl-CoA accumulates. In vitro the inhibition constant is high (Ki about 770 µM for human mTORC1), and how strongly the mechanism operates at physiological malonyl-CoA levels is not established. The study supports a local mechanism involving mTOR molecules associated with ACC1 and FASN.",
+    "boundary_tags": [
+     "cell-line-only",
+     "single-study"
+    ],
+    "conflict": null,
+    "note": "One study so far (NIC2023), conserved from yeast to human cells. Whether this brake matters in living tissue has not been tested in the Atlas corpus.",
+    "consensus_contested": false,
+    "curation_contested": false,
+    "contested": false,
+    "confidence": {
+     "mechanistic": "high",
+     "human_relevance": "plausible",
+     "human_relevance_label": "plausible in people, not shown directly",
+     "consensus": "emerging",
+     "consensus_label": "emerging, few independent studies"
+    },
+    "evidence": {
+     "kind": "Direct biochemical",
+     "strongest": {
+      "code": "M",
+      "label": "Molecular — cells, biochemistry, structure"
+     },
+     "strongest_scope": "mechanism",
+     "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+     "supporting": [
+      "NIC2023"
+     ],
+     "conflicting": []
+    },
+    "external_refs": [],
+    "reviewed": "2026-11-29",
+    "updated": "2026-11-29",
+    "checked": null,
+    "review_status": "reviewed",
+    "reviewer": "Oliver Barton",
+    "curation_status": "Confirmed",
+    "url": "https://mtor-atlas.org/relation/MALONYLCOA-MTORC1/",
+    "api_url": "https://mtor-atlas.org/api/v1/relations/MALONYLCOA-MTORC1.json"
+   }
+  ]
+ }
+}

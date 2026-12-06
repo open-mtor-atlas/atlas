@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "EVE-TSC",
+  "claim": "Everolimus inhibits Tuberous sclerosis complex",
+  "source": {
+   "name": "Everolimus",
+   "entity": "everolimus"
+  },
+  "target": {
+   "name": "Tuberous sclerosis complex",
+   "entity": "tuberous-sclerosis-complex"
+  },
+  "effect": "inhibits",
+  "type": "clinical-outcome",
+  "directness": "indirect",
+  "timescale": "chronic",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "human"
+  ],
+  "mechanism": "EXIST trials: everolimus shrank the brain tumours (SEGA) and kidney lesions of tuberous sclerosis - treating the pathway the mutation switches on, rather than a downstream symptom. The gene defect itself remains.",
+  "mechanism_beginner": "In patients with the genetic disease tuberous sclerosis, everolimus shrank both brain and kidney tumours. It works one step downstream of the mutation: it replaces the brake the mutation removed, so the tumours shrink while the drug is given and regrow when it stops. The mutation itself is untouched.",
+  "context": null,
+  "boundary": "Lesions regrow when the drug is stopped - this is suppression, not cure.",
+  "boundary_tags": [
+   "reversible-on-withdrawal"
+  ],
+  "conflict": null,
+  "note": "The purest case in the Atlas: known gene, known pathway, matched drug, randomised evidence.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "established",
+   "human_relevance_label": "shown in people",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Pharmacological",
+   "strongest": {
+    "code": "H",
+    "label": "Human study"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "KRU2010",
+    "BIS2013",
+    "GAO2026B"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/EVE-TSC/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/EVE-TSC.json"
+ }
+}

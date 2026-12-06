@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "LAB2015",
+  "title": "mTOR regulates the pro-tumorigenic senescence-associated secretory phenotype by promoting IL1A translation",
+  "authors": "Laberge RM; Sun Y; Orjalo AV; Patil CK; Freund A; Zhou L; Curran SC; Davalos AR; Wilson-Edell KA; Liu S; Limbad C; Demaria M; Li P; Hubbard GB; Ikeno Y; Javors MA; Desprez PY; Benz CC; Kapahi P; Nelson PS; Campisi J",
+  "year": 2015,
+  "journal": "Nature Cell Biology",
+  "doi": "10.1038/ncb3195",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "26147250",
+  "pmcid": "PMC4691706",
+  "evidence": {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Human cells + mouse xenografts",
+  "peer_reviewed": true,
+  "finding": "Senescent cells release a mix of inflammatory signals (the SASP) that can harm nearby tissue and help tumours grow. In human fibroblasts, rapamycin cut IL6 secretion by up to about 80% at under 10 nM. It worked mainly through one cytokine at the top of the cascade: rapamycin blocked the translation of IL1A, which sits on the cell surface and keeps the NF-kB loop running, and adding IL1A back restored IL6. In mice, tumours grown from prostate cancer cells mixed with senescent fibroblasts were about half the size (296 versus 589 cubic millimetres) when the fibroblasts had been treated with rapamycin beforehand. Boundary: cultured cells and mouse xenografts. Rapamycin changed only part of the SASP, and it did not slow the tumour cells grown on their own.",
+  "url": "https://mtor-atlas.org/study/LAB2015/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/LAB2015.json",
+  "abstract_excerpt": "The TOR (target of rapamycin) kinase limits longevity by poorly understood mechanisms. Rapamycin suppresses the mammalian TORC1 complex, which regulates translation, and extends lifespan in diverse species, including mice. We show that rapamycin selectively blunts the pro-inflammatory phenotype of senescent cells. Cellular senescence suppresses cancer by preventing cell proliferation. However, as senescent cells accumulate with age, the senescence-associated secretory phenotype (SASP) can disrupt tissues and contribute to age-related pathologies, including cancer.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Rapamycin (mTORC1 inhibition)",
+   "target": "mTORC1 / IL1A / SASP",
+   "species": "Human cells + mouse xenografts",
+   "effect": "Rapamycin blunts the pro-tumorigenic senescence-associated secretory phenotype by suppressing IL1A translation"
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "rapamycin",
+    "name": "Rapamycin",
+    "type": "Drug"
+   },
+   {
+    "id": "cellular-senescence",
+    "name": "Cellular senescence",
+    "type": "Biological process"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "senescence-associated-secretory-phenotype-sasp",
+    "name": "Senescence-associated secretory phenotype (SASP)",
+    "type": "Biological process"
+   },
+   {
+    "id": "4e-bp1",
+    "name": "4E-BP1",
+    "type": "Gene/Protein"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "MTORC1-SENESCENCE"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [
+   "H10"
+  ],
+  "related_studies": [
+   "CHEN2026C",
+   "NAR2011",
+   "TRI2026",
+   "WAN2017"
+  ]
+ }
+}

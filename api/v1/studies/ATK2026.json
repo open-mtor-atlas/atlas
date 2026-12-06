@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "ATK2026",
+  "title": "Substrate-specific regulation of the mTORC1 pathway by G protein-coupled receptors.",
+  "authors": "Atkinson SJ; Negoita F; Ioi Y; Ritchie WV; Thompson K; Gardner M; Ashdown PT; Hellberg K; Takahara T; Sakamoto K; Thompson D; Hislop JN; Hatakeyama R",
+  "year": 2026,
+  "journal": "Biochemical Journal",
+  "doi": "10.1042/BCJ20260165",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "42619181",
+  "pmcid": "PMC13543022",
+  "evidence": {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Cultured human cells (HEK293)",
+  "peer_reviewed": true,
+  "finding": "One receptor can push mTORC1's substrates in opposite directions. Comparing GPCRs, the authors found that TFEB phosphorylation responds differently from the canonical protein-synthesis substrates S6K1 and 4E-BP1. The muscarinic acetylcholine receptor M5 raised S6K1 and 4E-BP1 phosphorylation while triggering TFEB dephosphorylation, so it stimulated protein synthesis without inhibiting lysosome biogenesis. The practical point: judging a GPCR's effect on mTORC1 from one readout can miss half the picture, so individual substrates need to be measured side by side. Cell work.",
+  "url": "https://mtor-atlas.org/study/ATK2026/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/ATK2026.json",
+  "abstract_excerpt": "The mammalian/mechanistic Target of Rapamycin Complex 1 (mTORC1) orchestrates cell growth and metabolism in response to diverse extracellular and intracellular cues. mTORC1 phosphorylates a broad range of substrates, each of which plays important physiological roles. Emerging evidence suggests that mTORC1 can respond to upstream signals in a nuanced manner, enabling differential regulation of individual substrates and, consequently, specific downstream biological processes.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "GPCR stimulation, including the muscarinic acetylcholine receptor M5",
+   "target": "mTORC1 substrates: TFEB vs S6K1 and 4E-BP1",
+   "species": "Cultured cells",
+   "effect": "M5R raises S6K1 and 4E-BP1 phosphorylation while dephosphorylating TFEB: protein synthesis up without suppressing lysosome biogenesis"
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "tfeb",
+    "name": "TFEB",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "lysosomal-biogenesis",
+    "name": "Lysosomal biogenesis",
+    "type": "Biological process"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "protein-synthesis",
+    "name": "Protein synthesis",
+    "type": "Biological process"
+   },
+   {
+    "id": "s6k1",
+    "name": "S6K1",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "4e-bp1",
+    "name": "4E-BP1",
+    "type": "Gene/Protein"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "MTORC1-TFEB"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "SAR2009",
+   "SET2011",
+   "ROC2012",
+   "SET2012"
+  ]
+ }
+}

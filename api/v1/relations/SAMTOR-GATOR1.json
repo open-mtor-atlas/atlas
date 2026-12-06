@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "SAMTOR-GATOR1",
+  "claim": "SAMTOR activates GATOR1",
+  "source": {
+   "name": "SAMTOR",
+   "entity": "samtor"
+  },
+  "target": {
+   "name": "GATOR1",
+   "entity": "gator1"
+  },
+  "effect": "activates",
+  "type": "binding",
+  "directness": "direct",
+  "timescale": "seconds",
+  "compartment": "lyso",
+  "map_band": "lyso",
+  "species": [
+   "human cells"
+  ],
+  "mechanism": "Methionine-starved SAMTOR binds the GATOR1-KICSTOR complex and helps it keep mTORC1 off.",
+  "mechanism_beginner": "When methionine is low, SAMTOR teams up with GATOR1 to help keep mTORC1 switched off.",
+  "context": "'Activates' here means that SAMTOR is needed for GATOR1 to hold mTORC1 signalling down when methionine is low. GU2017: methionine starvation lowers SAM below the SAMTOR binding constant, SAMTOR then associates with GATOR1, and mTORC1 signalling falls in a SAMTOR-dependent way; SAM binding to SAMTOR breaks the complex. The abstract reports the binding and its effect on mTORC1, not a measured rise in GATOR1's GAP activity towards RagA/B.",
+  "boundary": "One biochemical study in human cells (GU2017). A single study in cell culture; the consensus is emerging, not settled.",
+  "boundary_tags": [
+   "single-study"
+  ],
+  "conflict": null,
+  "note": "Only one supporting study in the corpus.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "GU2017"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/SAMTOR-GATOR1/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/SAMTOR-GATOR1.json"
+ }
+}

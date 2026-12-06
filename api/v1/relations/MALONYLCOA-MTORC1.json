@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "5a327b1b025c756714c07c739dd090f33fc870fbe9c1a30563200e256bd255a2",
+  "corpus_snapshot": "2026-12-06T17:06:34+0100",
+  "source_commit": "153fcc2e928abe9f666986b3f4bfbf62210e1a41",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "MALONYLCOA-MTORC1",
+  "claim": "Malonyl-CoA inhibits mTORC1",
+  "source": {
+   "name": "Malonyl-CoA",
+   "entity": "malonyl-coa"
+  },
+  "target": {
+   "name": "mTORC1",
+   "entity": "mtorc1"
+  },
+  "effect": "inhibits",
+  "type": "competitive-inhibition",
+  "directness": "direct",
+  "timescale": "hours",
+  "compartment": "cytosol",
+  "map_band": "cytosol",
+  "species": [
+   "yeast and mammalian cells"
+  ],
+  "mechanism": "Malonyl-CoA, an intermediate of fatty-acid synthesis, binds directly into the mTOR kinase's ATP-binding catalytic pocket and competes with ATP, switching mTORC1 down when fatty-acid synthesis is impaired and malonyl-CoA accumulates.",
+  "mechanism_beginner": "Malonyl-CoA is a building block the cell uses to make fats. When fat production gets stuck, malonyl-CoA piles up, slips into the spot on mTOR where the energy molecule ATP normally sits, and slows mTORC1 down. So a cell that cannot make fats also slows its growth. This was shown in yeast and in cultured human and mouse cells, not yet in animals or people.",
+  "context": "Depends on the cell's capacity to make fatty acids: the brake shows when FASN activity is low and malonyl-CoA accumulates. FASN and ACC1 associate with mTORC1 both at the lysosome and away from it, so the effect is not limited to the lysosomal pool and does not need the Rag GTPases.",
+  "boundary": "Shown in yeast and cultured mammalian cells, including human cell lines (NIC2023); not tested in a whole organism. The brake appears when fatty-acid synthase is inhibited or knocked down and malonyl-CoA accumulates. In vitro the inhibition constant is high (Ki about 770 µM for human mTORC1), and how strongly the mechanism operates at physiological malonyl-CoA levels is not established. The study supports a local mechanism involving mTOR molecules associated with ACC1 and FASN.",
+  "boundary_tags": [
+   "cell-line-only",
+   "single-study"
+  ],
+  "conflict": null,
+  "note": "One study so far (NIC2023), conserved from yeast to human cells. Whether this brake matters in living tissue has not been tested in the Atlas corpus.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "NIC2023"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": "2026-11-29",
+  "updated": "2026-11-29",
+  "checked": null,
+  "review_status": "reviewed",
+  "reviewer": "Oliver Barton",
+  "curation_status": "Confirmed",
+  "url": "https://mtor-atlas.org/relation/MALONYLCOA-MTORC1/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/MALONYLCOA-MTORC1.json"
+ }
+}
