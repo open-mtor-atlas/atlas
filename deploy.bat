@@ -815,7 +815,7 @@ REM  Kazdy deploy je prepisoval a jejich stare verze tvorily 408 z 667 MB
 REM  historie main (doporuceny strop GitHub Pages repa je 1 GB). Nevracet je
 REM  do teto smycky; kdyz je nekdo bude potrebovat ze snimku, prvni to ukaze
 REM  sync_data.py / sync_prose.py chybou "chybi".
-for %%D in (gene complex drug disease outcome process intervention nutrient organelle condition authors question questions evidence browse answers glossary about data academy academy_data changelog events pathway img assets) do (
+for %%D in (gene complex drug disease outcome process intervention nutrient organelle condition authors question questions evidence browse answers glossary about data academy academy_data changelog events pathway img assets papers) do (
   if exist "%%D" git add "%%D"
 )
 if exist "sitemap.xml" git add sitemap.xml
