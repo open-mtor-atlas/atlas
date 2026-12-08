@@ -166,10 +166,22 @@ def main():
     # se jako sousedé -- při prvním generování takhle vzniklo 110 odkazů na 404.
     dead = {}
     nlinks = 0
+    # Stranky vazeb /relation/<ID>/ stavi jen V2, a to z pathway/model.json
+    # (8. 12. 2026: odpovedi /answers/ na ne odkazuji). Odkaz je platny, kdyz
+    # vazba s timhle ID v modelu je; neexistujici ID zustava chybou.
+    try:
+        _rel_ids = {i["id"] for i in json.load(open(os.path.join(HERE, "pathway", "model.json"),
+                                                      encoding="utf-8"))["interactions"]}
+    except Exception as exc:
+        print("CHYBA: pathway/model.json nelze precist (%s) -- odkazy na /relation/ se berou jako rozbite" % exc)
+        _rel_ids = set()
     for p in pages:
         h = open(p, encoding="utf-8").read()
         for m in re.finditer(r'href="/([^"#?]+?)/"', h):
             nlinks += 1
+            _t = m.group(1)
+            if _t.startswith("relation/") and _t.count("/") == 1 and _t.split("/")[1] in _rel_ids:
+                continue
             if not os.path.exists(os.path.join(HERE, m.group(1), "index.html")):
                 dead.setdefault(m.group(1), 0)
                 dead[m.group(1)] += 1

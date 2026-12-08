@@ -1187,6 +1187,711 @@ add(
     ),
 )
 
+# ---------------------------------------------------------------------------
+# 11-20. Ten new answers (2026-12-08). Bing Webmaster Tools AI Performance
+# (3 months to 6 Dec 2026) showed that Copilot cites the /answers/ pages far
+# more than any other page type (~4,900 of 7,300 citations), so the set was
+# extended to the general questions people ask about the pathway. Every
+# mechanistic statement cites an Atlas study; the evidence badge is read from
+# the live data (cite_s), not typed, so it cannot drift from the study page.
+# ---------------------------------------------------------------------------
+
+
+def cite_s(sid, text):
+    """Like cite(), but the evidence code comes from studies_baked.json.
+    A SID that is not in the corpus raises instead of linking to a 404."""
+    st = _STUDIES.get(sid)
+    if st is None:
+        raise KeyError("generate.py: study {!r} not in studies_baked.json".format(sid))
+    code = tier_bits(st.get("tier"), st.get("pyramid"))[0]
+    return ('<li><a href="/study/{sid}/">{sid}</a> {b} – {text}</li>').format(
+        sid=sid, b=tier_badge_by_code(code), text=text)
+
+
+def ul(*items):
+    return "<ul>" + "".join(items) + "</ul>"
+
+
+def rel(href, label, entity=None):
+    return '<a href="{}">{}{}</a>'.format(href, label, (" " + cnt_span(entity)) if entity else "")
+
+
+# 11. PI3K/Akt/mTOR
+add(
+    slug="pi3k-akt-mtor-pathway",
+    title="The PI3K/Akt/mTOR Pathway, Step by Step | Oliver's mTOR Atlas",
+    description="How a growth-factor signal reaches mTORC1: PI3K makes PIP3, Akt lifts the TSC and PRAS40 brakes, Rheb switches mTORC1 on. With the studies behind each step.",
+    h1="How does the PI3K/Akt/mTOR pathway work?",
+    tldr=(
+        "It is a relay that tells a cell the rest of the body wants it to grow. A hormone or "
+        "growth factor such as insulin or IGF-1 binds its receptor; the enzyme PI3K then makes "
+        "a lipid messenger, PIP3, in the inner face of the cell membrane; PIP3 recruits the "
+        "kinase Akt, which is switched on and then removes two brakes on mTORC1: the TSC "
+        "complex and the PRAS40 subunit. With both brakes off, the small protein Rheb "
+        "activates mTORC1, which drives protein synthesis and growth. The phosphatase PTEN "
+        "runs the relay backwards by erasing PIP3, and mTORC1 damps the relay itself through "
+        "negative feedback."
+    ),
+    sections=[
+        ("Step by step", ul(
+            cite_s("CAN2002", "review placing PI3K as the hub downstream of growth-factor "
+                   "receptors and upstream of Akt and mTOR."),
+            cite_s("SAR2005", "Akt needs two phosphates to be fully active: Thr308 from PDK1 "
+                   "and Ser473 from mTORC2 (TOR bound to rictor)."),
+            cite_s("INO2002", "Akt phosphorylates TSC2 and releases the TSC complex's brake "
+                   "on mTORC1."),
+            cite_s("MAN2002", "an independent search for Akt substrates picked out TSC2 "
+                   "(tuberin) in the same year."),
+            cite_s("POT2002", "in fruit flies, Akt phosphorylates Tsc2 at two conserved sites "
+                   "to control growth."),
+            cite_s("TEE2003", "the TSC complex is a GTPase-activating protein for Rheb: with "
+                   "TSC inactive, Rheb stays in its active GTP-bound form."),
+            cite_s("SAN2007", "PRAS40 is a brake inside mTORC1 that Akt removes when insulin "
+                   "is present."),
+        )),
+        ("Why the relay limits itself", "<p>An active mTORC1 turns the relay down from "
+         "the inside. Its kinase S6K1 marks the insulin-receptor adaptor IRS-1 for "
+         "shutdown, so long-lasting mTORC1 activity makes cells less responsive to insulin. "
+         "Blocking mTORC1 removes this feedback, which is why Akt activity can rise in "
+         "tumours treated with a rapalog.</p>" + ul(
+            cite_s("HAR2004", "constitutive TSC-Rheb-S6K1 activity suppresses IRS proteins "
+                   "and PI3K signalling."),
+            cite_s("SHA2004", "the companion paper: persistent Rheb/mTOR/S6K activity "
+                   "depletes IRS1 and IRS2."),
+            cite_s("ORE2006", "mTORC1 inhibition activates upstream receptor signalling and "
+                   "Akt, seen in cell lines and in tumours of patients given everolimus."),
+            cite_s("CAR2008", "mTORC1 inhibition also activates the MAPK pathway through a "
+                   "PI3K-dependent loop, again seen in patient biopsies."),
+        ) + '<p>See also <a href="/answers/mtor-cancer-connection/">how mTOR connects to '
+         "cancer</a>.</p>"),
+        ("Other signals use the same brake", "<p>The TSC complex is a meeting point. "
+         "Besides Akt, the Ras-ERK pathway and the energy sensor AMPK act on it, while "
+         "amino acids reach mTORC1 through a separate route at the lysosome (see "
+         '<a href="/answers/how-mtorc1-senses-amino-acids/">how mTORC1 senses amino '
+         "acids</a>).</p>" + ul(
+            cite_s("MA2005", "ERK phosphorylates and inactivates TSC2."),
+            cite_s("ROU2004", "RSK, downstream of Ras, phosphorylates tuberin without Akt."),
+            cite_s("INO2003", "AMPK phosphorylates TSC2 and makes the brake stronger when "
+                   "energy is low."),
+        )),
+        ("When the relay is stuck on", ul(
+            cite_s("POD2001", "Pten+/- mice show raised Akt and S6 kinase activity; an mTOR "
+                   "inhibitor reduced tumour growth."),
+            cite_s("NES2001", "PTEN-null tumour cells were more sensitive to the rapalog "
+                   "temsirolimus."),
+            cite_s("BAL2019", "in 80 children operated for drug-resistant epilepsy, "
+                   "brain-only variants in MTOR, AKT3, PIK3CA and RHEB were found in focal "
+                   "cortical dysplasia."),
+        )),
+    ],
+    related_links=rel("/gene/pi3k/", "PI3K", "PI3K") + rel("/gene/akt-pkb/", "Akt/PKB", "Akt/PKB")
+                  + rel("/gene/tsc1-tsc2/", "TSC1/TSC2", "TSC1/TSC2") + rel("/gene/rheb/", "Rheb", "Rheb")
+                  + rel("/gene/pras40/", "PRAS40") + rel("/gene/pten/", "PTEN")
+                  + rel("/complex/mtorc1/", "mTORC1") + rel("/relation/PI3K-AKT/", "Link: PI3K activates Akt"),
+    faq_a=(
+        "The PI3K/Akt/mTOR pathway carries growth-factor signals to mTORC1. Insulin or IGF-1 "
+        "activates its receptor, PI3K makes the membrane lipid PIP3, and PIP3 recruits Akt, "
+        "which is activated by PDK1 and mTORC2. Akt phosphorylates TSC2, switching off the "
+        "TSC brake on Rheb, and phosphorylates PRAS40, releasing a brake inside mTORC1. Rheb "
+        "then activates mTORC1. PTEN reverses the signal by removing PIP3, and mTORC1 limits "
+        "it through S6K1-driven feedback on IRS-1."
+    ),
+)
+
+# 12. Rapamycin vs ATP-competitive inhibitors
+add(
+    slug="rapamycin-vs-atp-competitive-mtor-inhibitors",
+    title="Rapamycin vs ATP-Competitive mTOR Inhibitors (Torin1) | Oliver's mTOR Atlas",
+    description="Rapamycin binds FKBP12 and blocks mTORC1 only partly; Torin1, PP242 and AZD8055 occupy the kinase site and block both complexes. What each class shows.",
+    h1="Rapamycin vs ATP-competitive mTOR inhibitors: what is the difference?",
+    tldr=(
+        "Rapamycin and its relatives (rapalogs such as everolimus) are allosteric inhibitors: "
+        "rapamycin first binds a small protein, FKBP12, and the pair docks onto the FRB domain "
+        "of mTOR next to the kinase. That blocks some mTORC1 outputs strongly (S6K1) and "
+        "others only partly (4E-BP1), and reaches mTORC2 only with prolonged exposure. "
+        "ATP-competitive inhibitors such as Torin1, PP242, AZD8055 and Ku-0063794 sit in the "
+        "kinase's ATP pocket, so they shut down the outputs of both mTORC1 and mTORC2. "
+        "Bi-steric drugs combine the two binding modes to block all of mTORC1 while sparing "
+        "mTORC2."
+    ),
+    sections=[
+        ("How rapamycin binds", ul(
+            cite_s("CHO1996", "crystal structure: one rapamycin molecule glues FKBP12 to the "
+                   "FRB domain of mTOR."),
+            cite_s("YIP2010", "cryo-EM of human mTORC1 and what its shape implies for how "
+                   "rapamycin inhibits it."),
+        ) + "<p>Because rapamycin works from the side of the kinase rather than in its "
+         "active site, it leaves part of mTORC1's work running.</p>"),
+        ("What the ATP-site drugs showed", ul(
+            cite_s("THO2009", "Torin1 slowed cell growth far more than rapamycin; the extra "
+                   "effect came from mTORC1 jobs rapamycin leaves running (cap-dependent "
+                   "translation via 4E-BP1, suppression of autophagy), not from mTORC2."),
+            cite_s("FEL2009", "the parallel discovery from the Shokat lab: PP242 and PP30 "
+                   "block rapamycin-resistant outputs."),
+            cite_s("CHR2009", "AZD8055, an orally available ATP-competitive inhibitor of "
+                   "both complexes."),
+            cite_s("GAR2009", "Ku-0063794, a specific ATP-competitive mTOR inhibitor."),
+            cite_s("THO2012", "with Torin1, translational control was traced largely to the "
+                   "4E-BPs acting on TOP mRNAs."),
+        )),
+        ("Why selectivity matters", "<p>Blocking mTORC2 has costs, notably for glucose "
+         "control (see <a href=\"/answers/rapamycin-glucose-intolerance/\">why rapamycin "
+         "causes glucose intolerance</a>). Both complexes share the same ATP pocket, so an "
+         "ATP-site drug cannot choose between them.</p>" + ul(
+            cite_s("SAR2006", "even rapamycin, given for longer, can prevent new mTORC2 "
+                   "from assembling in some cell types."),
+            cite_s("MEN2023", "the bi-steric RMC-6272 (over 25-fold selective for mTORC1) "
+                   "blocked 4E-BP1 phosphorylation and overcame drug resistance in breast "
+                   "cancer models."),
+            cite_s("SCH2025", "first-in-human trial of the bi-steric RMC-5552 (n=57): "
+                   "hyperglycaemia in 4%, but no comparator arm."),
+            cite_s("ROD2016", "RapaLink-1, a bivalent rapamycin-plus-kinase-site drug, "
+                   "overcame resistance mutations in mTOR."),
+        )),
+        ("Getting into the brain", ul(
+            cite_s("BRA2018", "brain-to-plasma ratios of 0.0057 for rapamycin and 0.016 for "
+                   "everolimus, against about 1.6 for the ATP-site inhibitor PQR620 in mice."),
+        )),
+    ],
+    related_links=rel("/drug/rapamycin/", "Rapamycin", "Rapamycin") + rel("/drug/torin1/", "Torin1")
+                  + rel("/drug/atp-competitive-mtor-inhibitors/", "ATP-competitive mTOR inhibitors")
+                  + rel("/drug/pp242/", "PP242") + rel("/gene/fkbp12/", "FKBP12")
+                  + rel("/gene/4e-bp1/", "4E-BP1") + rel("/relation/TORIN-MTORC1/", "Link: Torin1 and mTORC1")
+                  + rel("/relation/TORIN-MTORC2/", "Link: Torin1 and mTORC2"),
+    faq_a=(
+        "Rapamycin is an allosteric inhibitor: bound to FKBP12, it docks on mTOR's FRB domain "
+        "and blocks only part of mTORC1's activity (S6K1 strongly, 4E-BP1 partly), reaching "
+        "mTORC2 only after prolonged exposure. ATP-competitive inhibitors such as Torin1, "
+        "PP242 and AZD8055 occupy the kinase's ATP site and block both mTORC1 and mTORC2 "
+        "fully, which revealed rapamycin-resistant functions of mTORC1. Bi-steric inhibitors "
+        "such as RMC-6272 aim to block all of mTORC1 while sparing mTORC2."
+    ),
+)
+
+# 13. mTOR and autophagy mechanism
+add(
+    slug="how-mtor-controls-autophagy",
+    title="How Does mTOR Control Autophagy? ULK1 and TFEB | Oliver's mTOR Atlas",
+    description="mTORC1 keeps autophagy off two ways: it phosphorylates the starter kinase ULK1 and keeps TFEB out of the nucleus. What switches it on, and the AMPK dispute.",
+    h1="How does mTOR control autophagy?",
+    tldr=(
+        "When nutrients are plentiful, mTORC1 keeps autophagy, the cell's self-digestion and "
+        "recycling system, switched off in two ways. The fast way: it phosphorylates the "
+        "autophagy-starting kinase ULK1 and its partner ATG13, so the starter complex stays "
+        "inactive. The slow way: at the lysosome it phosphorylates the transcription factor "
+        "TFEB, which then stays in the cytoplasm instead of switching on genes for new "
+        "lysosomes and autophagy machinery. Starvation or mTOR inhibitors release both "
+        "brakes. Whether the energy sensor AMPK pushes ULK1 on or holds it back is currently "
+        "disputed."
+    ),
+    sections=[
+        ("The fast brake: ULK1", ul(
+            cite_s("KAM2000", "in yeast, TOR keeps the ULK1 counterpart Apg1 inactive; "
+                   "starvation or rapamycin raises its activity."),
+            cite_s("CHA2007", "a kinome-wide siRNA screen in human cells picked out ULK1 as "
+                   "a regulator of autophagy."),
+            cite_s("HOS2009", "with nutrients present, mTORC1 joins the ULK1-ATG13-FIP200 "
+                   "complex and phosphorylates it to keep it off."),
+            cite_s("GAN2009", "the ULK1-ATG13-FIP200 complex carries the mTOR signal to "
+                   "start autophagy."),
+            cite_s("KIM2011", "mTORC1 phosphorylates ULK1 at Ser757 to keep it off."),
+            cite_s("RUS2013", "once released, ULK1 phosphorylates Beclin-1 and activates the "
+                   "VPS34 lipid kinase that builds the autophagosome."),
+        )),
+        ("The slow brake: TFEB", ul(
+            cite_s("SAR2009", "most lysosomal genes share a promoter motif (CLEAR) bound by "
+                   "TFEB."),
+            cite_s("SET2011", "TFEB switches on genes for autophagosome formation, fusion "
+                   "and degradation."),
+            cite_s("MAR2012", "mTORC1 phosphorylates TFEB on Ser211, and 14-3-3 proteins "
+                   "then hold it in the cytoplasm."),
+            cite_s("ROC2012", "an independent report of the same Ser211 mechanism."),
+            cite_s("MAR2013", "the Rag GTPases bring TFEB to the lysosome, where mTORC1 can "
+                   "reach it."),
+        )),
+        ("The AMPK question", "<p>The classic reading is that low energy switches "
+         "autophagy on directly through AMPK, not only by releasing mTORC1. Newer work "
+         "reads it the other way.</p>" + ul(
+            cite_s("EGA2010", "AMPK phosphorylates ULK1, linking energy sensing to "
+                   "autophagy and mitophagy."),
+            cite_s("KIM2011", "AMPK phosphorylates ULK1 at activating sites."),
+            cite_s("PAR2023", "in cultured cells under energy stress, AMPK inhibited ULK1 "
+                   "and autophagy induction while protecting the ULK1 machinery from "
+                   "degradation."),
+        ) + '<p>See the link <a href="/relation/AMPK-ULK1/">AMPK and ULK1</a> for how the '
+         "Atlas records the dispute.</p>"),
+        ("Why rapamycin is a weak autophagy inducer", "<p>Part of mTORC1's hold on "
+         "autophagy resists rapamycin.</p>" + ul(
+            cite_s("THO2009", "the ATP-competitive inhibitor Torin1 released autophagy "
+                   "where rapamycin only partly did."),
+        ) + '<p>Whether autophagy is what extends lifespan when mTOR is inhibited is a '
+         'separate question: see <a href="/answers/autophagy-required-lifespan/">is '
+         "autophagy required for the lifespan benefit?</a></p>"),
+    ],
+    related_links=rel("/process/autophagy/", "Autophagy", "Autophagy") + rel("/gene/ulk1/", "ULK1")
+                  + rel("/gene/tfeb/", "TFEB", "TFEB") + rel("/gene/ampk/", "AMPK", "AMPK")
+                  + rel("/organelle/lysosome/", "Lysosome") + rel("/process/lysosomal-biogenesis/", "Lysosomal biogenesis")
+                  + rel("/complex/mtorc1/", "mTORC1"),
+    faq_a=(
+        "mTORC1 suppresses autophagy in two ways. It directly phosphorylates the "
+        "autophagy-initiating kinase ULK1 (for example at Ser757) and its partner ATG13, "
+        "keeping the ULK1 complex inactive. It also phosphorylates the transcription factor "
+        "TFEB on Ser211 at the lysosome, so 14-3-3 proteins hold TFEB in the cytoplasm and "
+        "it cannot switch on lysosome and autophagy genes. Starvation or mTOR inhibition "
+        "releases both brakes. Whether AMPK activates or restrains ULK1 under energy stress "
+        "is disputed."
+    ),
+)
+
+# 14. Amino-acid sensing
+add(
+    slug="how-mtorc1-senses-amino-acids",
+    title="How Does mTORC1 Sense Amino Acids? Rags, Sestrin2, CASTOR1 | Oliver's mTOR Atlas",
+    description="mTORC1 reads amino acids at the lysosome: Sestrin2 senses leucine, CASTOR1 and SLC38A9 arginine, SAMTOR methionine, all acting on the Rag GTPases.",
+    h1="How does mTORC1 sense amino acids?",
+    tldr=(
+        "Amino acids do not reach mTORC1 through the insulin relay; they use a separate route "
+        "on the surface of the lysosome. There, the Rag GTPases, anchored by the Ragulator "
+        "complex, grab mTORC1 when amino acids are present and bring it next to its "
+        "activator Rheb. Whether the Rags are on is set by a chain of switches (GATOR1 turns "
+        "them off, GATOR2 restrains GATOR1) and by individual sensors: Sestrin2 binds "
+        "leucine, CASTOR1 binds arginine, SAMTOR reads S-adenosylmethionine (a readout of "
+        "methionine), and the lysosomal transporter SLC38A9 senses arginine inside the "
+        "lysosome. Each sensor lets go of its brake when its nutrient binds."
+    ),
+    sections=[
+        ("The docking site: Rags and Ragulator", ul(
+            cite_s("SAN2008", "the Rag GTPases bind raptor and are needed for amino acids to "
+                   "activate mTORC1."),
+            cite_s("KIM2008", "the parallel discovery of Rag GTPases in TORC1 signalling."),
+            cite_s("SAN2010", "Ragulator anchors the Rags on the lysosome and brings mTORC1 "
+                   "to the membrane where Rheb sits."),
+            cite_s("ZON2011", "sensing starts inside the lysosome and is relayed outward "
+                   "through the v-ATPase."),
+        )),
+        ("The switches: GATOR1 and GATOR2", ul(
+            cite_s("BAR2013", "GATOR1 switches the Rags off when amino acids run low; "
+                   "GATOR2 opposes it. GATOR1 genes are mutated in some cancers."),
+            cite_s("PAR2014", "Sestrins inhibit mTORC1 through GATOR2."),
+            cite_s("DIB2013B", "loss-of-function mutations in the GATOR1 subunit DEPDC5 "
+                   "cause a familial focal epilepsy."),
+            cite_s("VAL2022", "cryo-EM structure of the GATOR2 complex."),
+        )),
+        ("The sensors", ul(
+            cite_s("WOL2015", "Sestrin2 binds leucine directly (dissociation constant about "
+                   "20 micromolar) and releases GATOR2."),
+            cite_s("CHA2016", "CASTOR1 binds arginine and lets go of GATOR2."),
+            cite_s("SAX2016", "the structure of CASTOR1 shows how it binds arginine."),
+            cite_s("GU2017", "SAMTOR reads S-adenosylmethionine, linking methionine to "
+                   "mTORC1."),
+            cite_s("WAN2015", "the lysosomal transporter SLC38A9 signals arginine "
+                   "sufficiency."),
+            cite_s("WYA2017", "SLC38A9 also moves leucine and other essential amino acids "
+                   "out of the lysosome."),
+            cite_s("CAS2017", "lysosomal cholesterol activates mTORC1 through SLC38A9 as "
+                   "well."),
+        )),
+        ("What is still open", "<p>Almost all of this comes from cultured human cells and "
+         "purified proteins. How much each sensor matters in a whole animal, and over a "
+         "lifetime, is far less clear.</p>" + ul(
+            cite_s("LEE2010", "flies lacking Sestrin develop age-related fat, muscle and "
+                   "heart pathology."),
+        ) + '<p>Related open question: <a href="/question/sensor-selective-geroprotection-'
+         'without-the-metabolic-penalty/">which methionine sensor carries the benefit of '
+         'methionine restriction?</a> For a step-by-step lesson, see '
+         '<a href="/academy/core/nutrient-sensing/">Academy: nutrient sensing</a>.</p>'),
+    ],
+    related_links=rel("/gene/rag-gtpases/", "Rag GTPases", "Rag GTPases") + rel("/complex/ragulator/", "Ragulator")
+                  + rel("/complex/gator1/", "GATOR1") + rel("/complex/gator2/", "GATOR2")
+                  + rel("/gene/sestrin2/", "Sestrin2") + rel("/gene/castor1/", "CASTOR1")
+                  + rel("/gene/slc38a9/", "SLC38A9") + rel("/nutrient/leucine/", "Leucine")
+                  + rel("/nutrient/arginine/", "Arginine") + rel("/organelle/lysosome/", "Lysosome"),
+    faq_a=(
+        "mTORC1 senses amino acids at the lysosome. The Rag GTPases, anchored by Ragulator, "
+        "recruit mTORC1 to the lysosomal surface when amino acids are present, bringing it to "
+        "its activator Rheb. GATOR1 inactivates the Rags and GATOR2 restrains GATOR1. "
+        "Dedicated sensors control this: Sestrin2 binds leucine, CASTOR1 binds arginine, "
+        "SAMTOR senses S-adenosylmethionine, and the lysosomal transporter SLC38A9 senses "
+        "arginine inside the lysosome. Most of this was worked out in cultured cells."
+    ),
+)
+
+# 15. AMPK and mTOR
+add(
+    slug="ampk-and-mtor",
+    title="AMPK and mTOR: How Low Energy Switches mTORC1 Off | Oliver's mTOR Atlas",
+    description="When ATP falls, AMPK restrains mTORC1 twice: it strengthens the TSC2 brake and phosphorylates Raptor. How LKB1 and metformin fit in.",
+    h1="How do AMPK and mTOR interact?",
+    tldr=(
+        "AMPK is the cell's fuel gauge. When the supply of ATP falls and AMP and ADP rise, "
+        "AMPK is switched on, largely by the kinase LKB1, and puts mTORC1 on hold in two "
+        "independent ways: it phosphorylates TSC2, strengthening the brake on Rheb, and it "
+        "phosphorylates Raptor, a core subunit of mTORC1. A cell short of energy therefore "
+        "stops spending it on building proteins. The two kinases meet again at the autophagy "
+        "kinase ULK1, where AMPK's role is now disputed."
+    ),
+    sections=[
+        ("Two brakes from one sensor", ul(
+            cite_s("DEN2001", "lowering cellular ATP reduced mTOR signalling."),
+            cite_s("INO2003", "AMPK phosphorylates TSC2 and makes it more active."),
+            cite_s("GWI2008", "AMPK also phosphorylates Raptor directly, a checkpoint that "
+                   "works even beside TSC."),
+            cite_s("SHW2004", "LKB1 is the upstream kinase that phosphorylates AMPK on "
+                   "Thr172."),
+            cite_s("SHAW2004", "without LKB1, cells cannot switch mTOR signalling off when "
+                   "ATP falls."),
+            cite_s("COR2004", "the LKB1-AMPK-TSC2 link explains why two inherited tumour "
+                   "syndromes look alike."),
+            cite_s("XIA2011", "the structure of AMPK shows how AMP and ADP keep it "
+                   "active."),
+        )),
+        ("Metformin: partly through AMPK, partly not", ul(
+            cite_s("ZHO2001", "metformin activates AMPK."),
+            cite_s("KAL2010", "metformin still inhibits mTORC1 in cells lacking AMPK or TSC, "
+                   "through the Rag GTPases."),
+            cite_s("FOR2010", "metformin lowered blood glucose in mice whose livers lacked "
+                   "AMPK."),
+            cite_s("HOW2017", "in liver, the route metformin takes to mTORC1 depends on the "
+                   "dose."),
+        ) + '<p>See <a href="/answers/rapamycin-vs-metformin/">rapamycin vs metformin</a>.</p>'),
+        ("Where they meet again: ULK1", ul(
+            cite_s("KIM2011", "AMPK phosphorylates ULK1 at activating sites while mTORC1 "
+                   "phosphorylates an inhibitory one."),
+            cite_s("LOF2011", "ULK1 phosphorylates AMPK in return, a feedback loop."),
+            cite_s("PAR2023", "under energy stress in cultured cells, AMPK inhibited ULK1 and "
+                   "autophagy induction instead."),
+        )),
+        ("Other stresses that use AMPK", ul(
+            cite_s("BUD2008", "after DNA damage, the p53 targets Sestrin1 and 2 activate AMPK "
+                   "and through it TSC2."),
+            cite_s("ALE2010", "raised reactive oxygen species act through ATM, LKB1 and "
+                   "AMPK."),
+            cite_s("CON2021", "CRISPR screens: AMPK and the HRI stress kinase relay "
+                   "mitochondrial dysfunction to mTORC1."),
+        )),
+    ],
+    related_links=rel("/gene/ampk/", "AMPK", "AMPK") + rel("/gene/lkb1-stk11/", "LKB1 (STK11)")
+                  + rel("/gene/tsc1-tsc2/", "TSC1/TSC2") + rel("/gene/raptor/", "Raptor")
+                  + rel("/drug/metformin/", "Metformin") + rel("/gene/ulk1/", "ULK1")
+                  + rel("/relation/AMPK-MTORC1/", "Link: AMPK inhibits mTORC1"),
+    faq_a=(
+        "AMPK senses low cellular energy (rising AMP and ADP) and inhibits mTORC1 in two "
+        "ways: it phosphorylates TSC2, increasing the TSC complex's brake on Rheb, and it "
+        "phosphorylates the mTORC1 subunit Raptor directly. LKB1 is the main kinase that "
+        "activates AMPK. Metformin activates AMPK but can also inhibit mTORC1 without it, "
+        "through the Rag GTPases. AMPK and mTORC1 also both act on the autophagy kinase "
+        "ULK1, where AMPK's effect is disputed."
+    ),
+)
+
+# 16. TSC
+add(
+    slug="mtor-inhibitors-tuberous-sclerosis",
+    title="Why mTOR Inhibitors Treat Tuberous Sclerosis (TSC) | Oliver's mTOR Atlas",
+    description="A faulty TSC1 or TSC2 gene leaves mTORC1 stuck on. What everolimus and sirolimus trials showed in brain and kidney tumours, seizures and LAM, and the limits.",
+    h1="Why do mTOR inhibitors treat tuberous sclerosis complex?",
+    tldr=(
+        "Tuberous sclerosis complex (TSC) is caused by a faulty copy of TSC1 or TSC2, the two "
+        "genes that make the brake on Rheb and mTORC1. In cells that also lose the remaining "
+        "good copy, mTORC1 runs without that brake, and benign growths form in the brain, "
+        "kidneys, skin and lungs. Rapalogs put a brake back on pharmacologically. In "
+        "randomised trials everolimus shrank brain tumours (SEGA) and kidney angiomyolipomas "
+        "and reduced seizures, and sirolimus stabilised lung function in "
+        "lymphangioleiomyomatosis (LAM). The drugs control the disease while they are taken "
+        "rather than cure it."
+    ),
+    sections=[
+        ("The molecular fault", ul(
+            cite_s("TEE2003", "the TSC complex is the GTPase-activating protein that keeps "
+                   "Rheb, and so mTORC1, off."),
+            cite_s("DIB2012", "TBC1D7 is the third core subunit of the complex."),
+            cite_s("ZEN2008", "in mice lacking Tsc1 in glial cells, rapamycin prevented "
+                   "epilepsy and early death when started early."),
+        )),
+        ("What the trials showed", ul(
+            cite_s("FRA2006", "case series of 5 patients: rapamycin shrank growing brain "
+                   "astrocytomas."),
+            cite_s("KRU2010", "open-label, n=28: everolimus shrank SEGA volume by 30% or more "
+                   "in three-quarters of patients."),
+            cite_s("FRA2013", "EXIST-1, randomised, n=117: SEGA shrank by half or more in 35% "
+                   "on everolimus against 0% on placebo."),
+            cite_s("BIS2013", "EXIST-2, n=118: kidney angiomyolipomas shrank by half or more "
+                   "in 42% against 0%."),
+            cite_s("FRE2016", "EXIST-3, n=366: seizure frequency halved in 15.1% on placebo, "
+                   "28.2% on low and 40.0% on high everolimus exposure."),
+            cite_s("MCC2011", "MILES, n=89 women with LAM: lung function (FEV1) held steady on "
+                   "sirolimus while it fell by about 12 ml a month on placebo."),
+            cite_s("GAO2026B", "cohort of 183 patients: fat-poor angiomyolipomas responded "
+                   "better; tumours regrew after treatment stopped."),
+        )),
+        ("The limits", "<p>Benefit lasts while the drug is taken; in MILES lung function "
+         "began to fall again after sirolimus was stopped. Side effects rise with dose "
+         "(grade 3-4 adverse events in 11%, 18% and 24% across the EXIST-3 arms).</p>" + ul(
+            cite_s("SAX2026", "randomised, n=38: everolimus did not beat placebo on "
+                   "neuropsychological improvement (87% against 75% responders)."),
+            cite_s("BRA2018", "rapamycin and everolimus reach the brain poorly in mice, a "
+                   "limit for brain symptoms."),
+        )),
+    ],
+    related_links=rel("/disease/tuberous-sclerosis-complex/", "Tuberous sclerosis complex", "Tuberous sclerosis complex")
+                  + rel("/gene/tsc1-tsc2/", "TSC1/TSC2") + rel("/drug/everolimus/", "Everolimus", "Everolimus")
+                  + rel("/disease/lymphangioleiomyomatosis/", "LAM") + rel("/disease/renal-angiomyolipoma/", "Renal angiomyolipoma")
+                  + rel("/disease/epilepsy/", "Epilepsy") + rel("/gene/rheb/", "Rheb"),
+    faq_a=(
+        "Tuberous sclerosis complex is caused by mutations in TSC1 or TSC2, which together "
+        "form the brake on Rheb and mTORC1, so affected cells have overactive mTORC1. "
+        "Rapalogs restore a brake. In phase 3 trials everolimus shrank subependymal giant "
+        "cell astrocytomas (EXIST-1) and renal angiomyolipomas (EXIST-2) and reduced "
+        "treatment-resistant seizures in a dose-dependent way (EXIST-3); sirolimus "
+        "stabilised lung function in LAM (MILES). The effect lasts only while the drug is "
+        "taken, and a small trial found no benefit over placebo on neuropsychological "
+        "deficits."
+    ),
+)
+
+# 17. Muscle growth
+add(
+    slug="mtor-muscle-growth",
+    title="mTOR and Muscle Growth: Exercise, Leucine, Rapamycin | Oliver's mTOR Atlas",
+    description="Exercise and leucine switch on mTORC1 in muscle, and rapamycin blocks the rise in muscle protein synthesis in people. What is shown and what is assumed.",
+    h1="How does mTOR drive muscle growth?",
+    tldr=(
+        "Skeletal muscle grows when it builds protein faster than it breaks it down, and "
+        "mTORC1 is one of the main switches for building. In rodents the Akt/mTOR pathway "
+        "turns on when muscles are overloaded, and rapamycin blocks the growth. In people, "
+        "rapamycin taken before a heavy resistance-exercise session prevented the usual rise "
+        "in muscle protein synthesis over the next hours. Leucine reaches mTORC1 through its "
+        "sensor Sestrin2. The Atlas does not show that more mTOR activity is always better, "
+        "or that the short-term protein-synthesis response predicts long-term gains."
+    ),
+    sections=[
+        ("In animals and cultured muscle", ul(
+            cite_s("BOD2001", "in several rodent models, Akt/mTOR switched on during muscle "
+                   "growth; rapamycin blocked growth without shrinking normal muscle."),
+            cite_s("ROM2001", "IGF-1 enlarges cultured muscle fibres through Akt, via both "
+                   "mTOR and GSK3."),
+        )),
+        ("In people", ul(
+            cite_s("DRU2009", "rapamycin before resistance exercise blocked the roughly 40% "
+                   "rise in muscle protein synthesis seen in controls 1 to 2 hours later. "
+                   "It also blocked ERK1/2, so mTORC1 is probably only part of the "
+                   "response. One session, small group."),
+        ) + '<p>See the pathway link <a href="/relation/LOAD-MTORC1/">mechanical load '
+         "activates mTORC1</a>.</p>"),
+        ("Leucine", ul(
+            cite_s("WOL2015", "Sestrin2 binds leucine and releases the GATOR2 brake, "
+                   "switching mTORC1 on."),
+            cite_s("SHIM2026", "a D-leucine prodrug activated mTORC1 through Sestrin2 and "
+                   "preserved muscle in a rat steroid-induced wasting model (not an ageing "
+                   "model)."),
+        )),
+        ("The tension with longevity", "<p>mTORC1 is needed to build muscle, yet turning it "
+         "down is one of the best-studied ways to extend lifespan in animals. How to get "
+         "one without losing the other is open: see <a href=\"/question/muscle-sparing-"
+         "pulsed-mtorc1-inhibition/\">can pulsed mTORC1 inhibition spare muscle?</a></p>"
+         + ul(cite_s("ANC2026", "review of drug strategies for age-related muscle loss "
+                     "(sarcopenia), including the mTOR axis."))),
+    ],
+    related_links=rel("/process/muscle-growth/", "Muscle growth", "Muscle growth")
+                  + rel("/intervention/resistance-exercise-mechanical-load/", "Resistance exercise")
+                  + rel("/nutrient/leucine/", "Leucine") + rel("/gene/sestrin2/", "Sestrin2")
+                  + rel("/process/protein-synthesis/", "Protein synthesis") + rel("/complex/mtorc1/", "mTORC1"),
+    faq_a=(
+        "mTORC1 drives muscle protein synthesis. In rodents, the Akt/mTOR pathway is "
+        "activated during muscle hypertrophy and rapamycin blocks growth. In humans, "
+        "rapamycin taken before resistance exercise blocked the rise in muscle protein "
+        "synthesis over the following hours, although ERK signalling is probably also "
+        "involved. Leucine activates mTORC1 through the sensor Sestrin2. These results show "
+        "that mTORC1 is needed for the response, not that more mTOR activity always gives "
+        "more muscle."
+    ),
+)
+
+# 18. Immune system
+add(
+    slug="rapamycin-immune-system",
+    title="Does Rapamycin Suppress or Boost the Immune System? | Oliver's mTOR Atlas",
+    description="Sirolimus suppresses immunity at transplant doses; low-dose rapalogs improved vaccine responses in older adults. The trials, and the phase 3 that missed.",
+    h1="Does rapamycin suppress or boost the immune system?",
+    tldr=(
+        "Both, depending on dose, schedule and which immune cells you look at. At the blood "
+        "levels used after organ transplantation, sirolimus prevents rejection. In mice, "
+        "rapamycin given during an infection increased the number and quality of memory "
+        "CD8 T cells. In older adults, low doses of the rapalog everolimus improved the "
+        "antibody response to a flu vaccine, and a low-dose combination reduced "
+        "self-reported infections over a year. A larger phase 3 trial of a related drug "
+        "alone, RTB101, found no difference on its main endpoint, so a clinical immune "
+        "benefit in older people is not confirmed."
+    ),
+    sections=[
+        ("Why one drug can do both", "<p>mTOR helps decide what a T cell becomes, so "
+         "partial inhibition shifts the balance between cell types rather than simply "
+         "turning immunity down.</p>" + ul(
+            cite_s("DEL2009", "T cells lacking mTOR fail to become effector cells and turn "
+                   "into regulatory T cells instead."),
+            cite_s("DEL2011", "mTORC1 and mTORC2 program different helper T-cell lineages."),
+            cite_s("ARA2009", "in mice, rapamycin enhanced memory CD8 T-cell responses."),
+            cite_s("RAO2010", "the strength and duration of mTOR signalling steer CD8 T cells "
+                   "toward effector or memory fate."),
+        )),
+        ("The human trials", ul(
+            cite_s("KAH2000", "phase 3, n=719 kidney transplant patients: sirolimus reduced "
+                   "acute rejection, its original clinical use."),
+            cite_s("MAN2014", "older volunteers on low-dose everolimus had about a 20% "
+                   "higher antibody response to a flu vaccine (a lab marker, not fewer "
+                   "infections)."),
+            cite_s("MAN2018", "phase 2a, n=264: a low-dose combination of BEZ235 and "
+                   "everolimus for 6 weeks, fewer self-reported infections over a year."),
+            cite_s("MAN2021", "phase 3, n=1,024: RTB101 alone showed no difference in "
+                   "respiratory illness (26% against 25%)."),
+        )),
+        ("What it means", "<p>The direction of the immune effect depends on dose and "
+         "timing, and the human evidence for a benefit rests on lab markers and one "
+         "phase 2a trial. The open question is set out at <a href=\"/question/low-dose-mtor-"
+         "inhibition-rejuvenates-the-aging-immune-system-without-net-immunosuppression/\">is "
+         "there a low-dose mTOR schedule whose immune effects come out favourable?</a> For "
+         'side effects and dosing see <a href="/answers/rapamycin-side-effects/">rapamycin '
+         'side effects</a> and <a href="/answers/rapamycin-dosing-longevity/">rapamycin '
+         "dosing</a>.</p>"),
+    ],
+    related_links=rel("/outcome/immune-function/", "Immune function", "Immune function")
+                  + rel("/drug/rapamycin/", "Rapamycin") + rel("/drug/everolimus/", "Everolimus")
+                  + rel("/process/t-cell-differentiation/", "T cell differentiation")
+                  + rel("/complex/mtorc1/", "mTORC1") + rel("/complex/mtorc2/", "mTORC2"),
+    faq_a=(
+        "Rapamycin can do both. At transplant doses sirolimus is an immunosuppressant that "
+        "prevents organ rejection. Because mTOR also steers T-cell fate, partial inhibition "
+        "can enhance memory T cells in mice. In older adults, low-dose everolimus improved "
+        "flu-vaccine antibody responses by about 20%, and a low-dose combination reduced "
+        "self-reported infections in a phase 2a trial, but a phase 3 trial of RTB101 alone "
+        "found no difference in respiratory illness. A clinical immune benefit in older "
+        "people is therefore not confirmed."
+    ),
+)
+
+# 19. Glucose intolerance
+add(
+    slug="rapamycin-glucose-intolerance",
+    title="Why Does Rapamycin Cause Glucose Intolerance? mTORC2 | Oliver's mTOR Atlas",
+    description="Chronic rapamycin can block mTORC2 assembly. In mice, losing liver mTORC2 caused glucose intolerance, while lower mTORC1 extended female lifespan.",
+    h1="Why does rapamycin cause glucose intolerance?",
+    tldr=(
+        "Rapamycin is used as an mTORC1 inhibitor, but with prolonged exposure it can also "
+        "stop new mTORC2 complexes from forming in some cell types. mTORC2 helps fully "
+        "activate Akt, which the liver needs to respond to insulin. In mice, chronic "
+        "rapamycin made the liver keep producing glucose; deleting mTORC2 in the liver alone "
+        "reproduced this, while lowering mTORC1 genetically did not, and extended lifespan "
+        "in females. That separation is the rationale for mTORC1-selective drugs and "
+        "intermittent dosing, which are still being tested."
+    ),
+    sections=[
+        ("The mechanism", ul(
+            cite_s("SAR2005", "mTORC2 phosphorylates Akt on Ser473, needed for full "
+                   "activity."),
+            cite_s("SAR2006", "prolonged rapamycin prevents new mTORC2 from assembling in "
+                   "susceptible cell types, so Akt signalling falls over time."),
+            cite_s("LAM2012", "chronic rapamycin (about 2 mg/kg a day) made mice glucose "
+                   "intolerant through the liver; liver Rictor deletion reproduced it, "
+                   "while mice with about 50% less liver mTORC1 signalling kept normal "
+                   "glucose tolerance and lived 14.4% longer (females only)."),
+        )),
+        ("Feedback works in the other direction too", "<p>Overactive mTORC1 also causes "
+         "insulin resistance, through S6K1 shutting down the insulin-receptor adaptor IRS-1. "
+         "So mTORC1 inhibition can improve insulin signalling while mTORC2 loss worsens "
+         "it; the net effect depends on dose, duration and tissue.</p>" + ul(
+            cite_s("HAR2004", "persistent mTORC1/S6K1 activity suppresses IRS proteins."),
+            cite_s("SHA2004", "persistent Rheb/mTOR/S6K activity depletes IRS1 and IRS2 and "
+                   "makes cells insulin resistant."),
+        )),
+        ("In people", ul(
+            cite_s("SCH2025", "first-in-human trial of the mTORC1-selective bi-steric "
+                   "RMC-5552 in advanced cancer: hyperglycaemia in 4%, not dose-limiting, "
+                   "with no comparator arm."),
+        ) + "<p>Whether mTORC1-selective drugs or intermittent schedules keep the lifespan "
+         "effect without the metabolic cost has not been tested in humans: see <a "
+         'href="/question/mtorc1-selective-mtorc2-sparing-dosing-captures-longevity-without-'
+         'insulin-resistance/">the open question</a> and <a href="/answers/rapamycin-side-'
+         'effects/">rapamycin side effects</a>.</p>'),
+    ],
+    related_links=rel("/complex/mtorc2/", "mTORC2", "mTORC2") + rel("/gene/rictor/", "Rictor")
+                  + rel("/outcome/insulin-resistance/", "Insulin resistance")
+                  + rel("/drug/rapamycin/", "Rapamycin") + rel("/gene/akt-pkb/", "Akt/PKB")
+                  + rel("/drug/bi-steric-mtorc1-selective-inhibitors/", "Bi-steric mTORC1-selective inhibitors"),
+    faq_a=(
+        "Prolonged rapamycin can prevent assembly of new mTORC2 complexes, reducing Akt "
+        "Ser473 phosphorylation and hepatic insulin signalling. In mice, chronic rapamycin "
+        "caused glucose intolerance by keeping liver glucose output high; deleting the "
+        "mTORC2 component Rictor in liver reproduced it, while genetically lowering mTORC1 "
+        "did not and extended female lifespan by 14.4%. This motivates mTORC1-selective "
+        "inhibitors and intermittent dosing, which have not yet been tested for this in "
+        "humans."
+    ),
+)
+
+# 20. Protein synthesis
+add(
+    slug="mtorc1-protein-synthesis",
+    title="How Does mTORC1 Control Protein Synthesis? S6K1, 4E-BP1 | Oliver's mTOR Atlas",
+    description="mTORC1 speeds up translation by releasing eIF4E from 4E-BP1 and activating S6K1. Which mRNAs respond most, and why rapamycin misses part of it.",
+    h1="How does mTORC1 control protein synthesis?",
+    tldr=(
+        "mTORC1 turns up protein synthesis mainly through two direct targets. It "
+        "phosphorylates 4E-BP1, which then lets go of eIF4E, the protein that binds the cap "
+        "at the start of an mRNA and helps recruit the ribosome. And it activates the kinase "
+        "S6K1, which phosphorylates several parts of the translation machinery. The "
+        "strongest effect falls on a particular class of messages, the 5'TOP mRNAs that "
+        "mostly encode ribosomal proteins, so a cell with active mTORC1 builds more of its "
+        "own protein-making machinery. Rapamycin blocks S6K1 strongly but 4E-BP1 only "
+        "partly, so part of this control resists rapamycin."
+    ),
+    sections=[
+        ("Two arms", ul(
+            cite_s("BRU1997", "mTOR phosphorylates 4E-BP1 (PHAS-I), releasing eIF4E."),
+            cite_s("GIN1999", "4E-BP1 is phosphorylated in an ordered, two-step way before it "
+                   "lets go of eIF4E."),
+            cite_s("KIM2002", "Raptor is the scaffold that lets mTOR find its substrates."),
+            cite_s("SCH2003", "a short motif (TOS) in S6K1 and 4E-BP1 binds raptor."),
+            cite_s("HOL2005", "mTOR and S6K1 assemble the translation preinitiation complex "
+                   "on eIF3."),
+            cite_s("FIN2002", "mTOR controls mammalian cell size through S6K1 and "
+                   "4E-BP1/eIF4E."),
+        )),
+        ("Which messages respond most", ul(
+            cite_s("THO2012", "ribosome profiling with Torin1: control of TOP mRNAs runs "
+                   "largely through the 4E-BPs."),
+            cite_s("RUV2005", "mice whose ribosomal protein S6 cannot be phosphorylated still "
+                   "control TOP mRNAs normally."),
+            cite_s("HSI2012", "in prostate cancer, oncogenic mTOR selectively translates "
+                   "pro-invasion mRNAs."),
+            cite_s("WAN2026", "in flies, a fat-body protein links mTORC1 to TOP mRNA "
+                   "translation and lifespan; this output is barely touched by rapamycin."),
+        )),
+        ("The part rapamycin misses", ul(
+            cite_s("THO2009", "Torin1 blocked cap-dependent translation that rapamycin left "
+                   "running, partly through 4E-BP1."),
+            cite_s("FEL2009", "PP242 and PP30 shut down cap-dependent translation that "
+                   "rapamycin misses."),
+        ) + '<p>See <a href="/answers/rapamycin-vs-atp-competitive-mtor-inhibitors/">rapamycin '
+         "vs ATP-competitive inhibitors</a>.</p>"),
+        ("Beyond growth", ul(
+            cite_s("SEL2009", "deleting S6K1 extended median lifespan by 19% in female mice; "
+                   "not significant in males."),
+        )),
+    ],
+    related_links=rel("/process/protein-synthesis/", "Protein synthesis", "Protein synthesis")
+                  + rel("/gene/s6k1/", "S6K1", "S6K1") + rel("/gene/4e-bp1/", "4E-BP1", "4E-BP1")
+                  + rel("/gene/eif4e/", "eIF4E") + rel("/gene/raptor/", "Raptor")
+                  + rel("/process/ribosome-biogenesis/", "Ribosome biogenesis") + rel("/complex/mtorc1/", "mTORC1"),
+    faq_a=(
+        "mTORC1 controls protein synthesis mainly by phosphorylating 4E-BP1, which releases "
+        "the cap-binding protein eIF4E so translation can start, and by activating S6K1, "
+        "which acts on the translation machinery. The most sensitive messages are the 5'TOP "
+        "mRNAs encoding ribosomal proteins, controlled largely through the 4E-BPs. "
+        "Rapamycin inhibits S6K1 strongly but 4E-BP1 only partially, so ATP-competitive "
+        "inhibitors such as Torin1 block translation more completely."
+    ),
+)
+
 print("Loaded {} answer page definitions".format(len(PAGES)))
 
 
@@ -1407,10 +2112,10 @@ def hub_page():
         for p in PAGES
     )
     body_html = (
-        '<p class="summary">Ten direct answers to the questions people most often ask '
-        "about mTOR, rapamycin, and longevity – each labelled with the same evidence "
+        '<p class="summary">{} direct answers to the questions people most often ask '
+        "about mTOR, rapamycin, longevity and how the pathway works – each labelled".format(len(PAGES)) + " with the same evidence "
         "codes used throughout the Atlas, and each linking back to the primary studies "
-        "behind it.</p><h2>All 10 answers</h2>" + items +
+        "behind it.</p><h2>All {} answers</h2>".format(len(PAGES)) + items +
         '<h2>Also see</h2><p><a href="/glossary/">Glossary of mTOR terms</a> · '
         '<a href="/browse/">Browse all studies and topics</a></p>'
     )
@@ -1467,7 +2172,8 @@ def write(rel_path, content):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    assert len(PAGES) == 10, "expected exactly 10 answer pages, got {}".format(len(PAGES))
+    # 2026-12-08: 10 -> 20 (deset novych odpovedi o mechanismech drahy).
+    assert len(PAGES) == 20, "expected exactly 20 answer pages, got {}".format(len(PAGES))
     assert len(GLOSSARY) == 25, "expected exactly 25 glossary terms, got {}".format(len(GLOSSARY))
 
     total = 0

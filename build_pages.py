@@ -3396,6 +3396,7 @@ def main():
     # atlas_data/author_bios_baked.json (SPA si ho načítá za běhu).
     abp = os.path.join(DATA, "author_bios_baked.json")
     author_links = []
+    author_n = {}   # url -> pocet overenych studii (llms.txt: jen nejvic zastoupeni)
     if os.path.exists(abp):
         author_bios = json.load(open(abp, encoding="utf-8"))
         author_idx = build_author_index(studies)
@@ -3423,6 +3424,7 @@ def main():
             write(os.path.join(HERE, "author", aslug, "index.html"), apage)
             urls.append(("author", aurl))
             author_links.append((bio["full"], aurl))
+            author_n[aurl] = len(allowed)
     else:
         author_bios, author_idx = {}, {}
         print("atlas_data/author_bios_baked.json chybí -- author stránky přeskočeny")
@@ -3664,24 +3666,58 @@ def main():
         f'{slugify(x["name"])}/): {x["type"]}, {len(x["studies"])} studies'
         for x in core_entities)
     gap_lines = "\n".join(f"- [{t}]({u})" for t, u in gap_links)
-    author_lines = "\n".join(f"- [{t}]({u})" for t, u in author_links)
+    # 8. 12. 2026: llms.txt mel 1 155 radku, z toho 1 030 profilu autoru, a
+    # ani jednu vazbu drahy, prestoze vazby maji ve vyhledavani nejvic zobrazeni.
+    # Do llms.txt jde 40 autoru s nejvic studiemi a 25 nejpodlozenejsich vazeb;
+    # uplne vypisy (vsichni autori, vsechny vazby, entity a studie) jdou do
+    # llms-full.txt.
+    LLMS_AUTHORS = 40
+    LLMS_RELATIONS = 25
+    _auth_sorted = sorted(author_links, key=lambda tu: (-author_n.get(tu[1], 0), tu[0]))
+    author_lines = "\n".join(f"- [{t}]({u}): {author_n.get(u, 0)} studies" for t, u in _auth_sorted[:LLMS_AUTHORS])
+    author_lines_full = "\n".join(f"- [{t}]({u}): {author_n.get(u, 0)} studies" for t, u in _auth_sorted)
+    _VERB = {"activates": "activates", "inhibits": "inhibits", "binds": "binds",
+             "required-for": "is required for", "recruits": "recruits",
+             "no-effect": "has no measurable effect on", "context-dependent": "acts on"}
+    rel_rows = []
+    try:
+        _pm = json.load(open(os.path.join(HERE, "pathway", "model.json"), encoding="utf-8"))
+        _lab = {n["id"]: (n.get("label") or n["id"]) for n in _pm["nodes"]}
+        for _i in _pm["interactions"]:
+            _ev = _i.get("evidence") or {}
+            _ns, _nc = len(_ev.get("supporting") or []), len(_ev.get("conflicting") or [])
+            _verb = "is associated with" if _i.get("type") == "association" else _VERB.get(_i.get("effect"), "relates to")
+            # Shoda podmetu: "Rag GTPases recruit", "ATP-competitive mTOR inhibitors inhibit".
+            _src = _lab.get(_i["source"], _i["source"])
+            if _verb.endswith("s") and " " not in _verb and _src.split()[-1].lower().endswith(("ases", "inhibitors", "drugs", "rapalogs", "analogs", "acids", "sensors")):
+                _verb = _verb[:-1]
+            _claim = "%s %s %s" % (_lab.get(_i["source"], _i["source"]), _verb, _lab.get(_i["target"], _i["target"]))
+            _tail = "%d supporting %s" % (_ns, "study" if _ns == 1 else "studies") + (", %d conflicting" % _nc if _nc else "")
+            rel_rows.append((_ns, _claim, f"{SITE}/relation/{_i['id']}/", _tail))
+    except Exception as exc:
+        print("  ! llms.txt: vazby drahy nezjisteny (%s)" % exc)
+    rel_rows.sort(key=lambda r: (-r[0], r[1]))
+    rel_lines = "\n".join(f"- [{c}]({u}): {t}" for _, c, u, t in rel_rows[:LLMS_RELATIONS])
+    rel_lines_full = "\n".join(f"- [{c}]({u}): {t}" for _, c, u, t in rel_rows)
 
     # /answers/ + /glossary/ (2026-08-22): hand-baked by a separate generate.py,
     # NOT written by this script -- same reasoning as the sitemap-answers.xml
     # guard above. Templated here (not hardcoded) so the list stays a single
     # source of truth if a page gets added or renamed later.
-    answers_titles = [
-        ("Does rapamycin extend lifespan in humans?", "rapamycin-lifespan-humans"),
-        ("mTORC1 vs mTORC2 -- what's the difference?", "mtorc1-vs-mtorc2"),
-        ("What are mTOR inhibitors? The full list", "mtor-inhibitors-list"),
-        ("What are rapamycin's side effects?", "rapamycin-side-effects"),
-        ("Is autophagy actually required for the lifespan benefit?", "autophagy-required-lifespan"),
-        ("How is rapamycin dosed in the longevity studies?", "rapamycin-dosing-longevity"),
-        ("What is mTOR?", "what-is-mtor"),
-        ("Rapamycin vs metformin -- how do they compare?", "rapamycin-vs-metformin"),
-        ("Are sirolimus and everolimus the same drug?", "sirolimus-everolimus-same-drug"),
-        ("How does mTOR connect to cancer?", "mtor-cancer-connection"),
-    ]
+    # 8. 12. 2026: seznam se uz nepise rucne (mel 10 polozek a generate.py jich
+    # dela 20). Poradi a nazvy se ctou z hotoveho rozcestniku /answers/ a <h1>
+    # kazde stranky, takze llms.txt nemuze ukazovat na stranku, ktera neexistuje,
+    # ani vynechat novou.
+    answers_titles = []
+    _ans_idx = os.path.join(HERE, "answers", "index.html")
+    if os.path.exists(_ans_idx):
+        for _slug in re.findall(r'href="/answers/([a-z0-9-]+)/"', open(_ans_idx, encoding="utf-8").read()):
+            _ap = os.path.join(HERE, "answers", _slug, "index.html")
+            if not os.path.exists(_ap) or any(_slug == x[1] for x in answers_titles):
+                continue
+            _h1 = re.search(r"<h1>(.*?)</h1>", open(_ap, encoding="utf-8").read(), re.S)
+            if _h1:
+                answers_titles.append((html.unescape(re.sub(r"<[^>]+>", "", _h1.group(1))).strip(), _slug))
     answers_section = ""
     if os.path.exists(os.path.join(HERE, "answers", "index.html")):
         answers_lines = "\n".join(
@@ -3783,6 +3819,10 @@ and reuse with attribution to "Oliver's mTOR Atlas".
 - [Timing](https://mtor-atlas.org/pathway/timing/): how mTOR interventions were delivered over time -- acute, intermittent, chronic, withdrawal-tested -- and which pathway links are known to depend on duration; plus time inside the cell: how each study reads the signal (snapshot, time course, live single cells, cell cycle, 24-hour clock, model) and which negative feedback loops on the map have ever been followed in time
 - [Does the pattern matter more than the average?](https://mtor-atlas.org/pathway/timing/pattern/): the open question of whether the pattern of mTORC1 activity over time, not just its average level, decides outcomes like autophagy or growth -- what has been measured, what has only been modelled, and what no study in the atlas has done yet
 {academy_section}{answers_section}
+## Pathway links with the most evidence
+Each link is a claim (source, effect, target) with its mechanism, boundary conditions, supporting and conflicting studies. All {len(rel_rows)} links: [All interactions](https://mtor-atlas.org/pathway/interactions/) and [llms-full.txt](https://mtor-atlas.org/llms-full.txt).
+{rel_lines}
+
 ## Open questions & testable hypotheses
 Original synthesis, not aggregated abstracts -- each page states an evidence gap, a hypothesis and a proposed experiment.
 {gap_lines}
@@ -3792,7 +3832,7 @@ Every entity page lists its full evidence-code breakdown and every linked study;
 {core_lines}
 
 ## Researchers
-Publication timelines for the scientists most represented in the corpus.
+The {min(LLMS_AUTHORS, len(author_links))} scientists most represented in the corpus. All {len(author_links)} profiles: [Researchers](https://mtor-atlas.org/authors/) and [llms-full.txt](https://mtor-atlas.org/llms-full.txt).
 {author_lines}
 
 ## Machine-readable
@@ -3804,6 +3844,38 @@ Publication timelines for the scientists most represented in the corpus.
 
 ## License
 Creative Commons Attribution 4.0 International. Reuse and citation welcome with attribution.
+""")
+
+    # llms-full.txt (8. 12. 2026): uplne vypisy, na ktere llms.txt odkazuje.
+    _ent_full = "\n".join(
+        f'- [{x["name"]}](https://mtor-atlas.org/{TYPE_DIR.get(x["type"],"entity")}/{slugify(x["name"])}/): {x["type"]}, {len(x["studies"])} studies'
+        for x in sorted(entities, key=lambda x: (-len(x["studies"]), x["name"]))
+        if (TYPE_DIR.get(x["type"], "entity"), slugify(x["name"])) in haspage)
+    _ans_full = "\n".join(f"- [{t}](https://mtor-atlas.org/answers/{u}/)" for t, u in answers_titles)
+    _study_full = "\n".join(
+        f'- [{st["sid"]}: {(st.get("title") or "").strip()}]({SITE}/study/{st["sid"]}/): {st.get("year") or "n.d."}, evidence code {tier_bits(st.get("tier"), st.get("pyramid"))[0]}'
+        for st in sorted(studies, key=lambda st: (str(st.get("year") or ""), st["sid"])))
+    write(os.path.join(HERE, "llms-full.txt"), f"""# Oliver's mTOR Atlas -- full index
+
+> Complete lists behind https://mtor-atlas.org/llms.txt: every answer page, pathway link, open question, entity page, researcher profile and study. Evidence codes describe the kind of study, not its quality: S = synthesis of human data, H = human study, A = animal model, M = molecular/in vitro, R = review, PP = preprint, RT = registered trial. Content is CC BY 4.0; cite "Oliver's mTOR Atlas", dataset DOI https://doi.org/10.5281/zenodo.22059963.
+
+## Answers ({len(answers_titles)})
+{_ans_full}
+
+## Pathway links ({len(rel_rows)})
+{rel_lines_full}
+
+## Open questions ({len(gap_links)})
+{gap_lines}
+
+## Entity pages
+{_ent_full}
+
+## Researchers ({len(author_links)})
+{author_lines_full}
+
+## Studies ({len(studies)})
+{_study_full}
 """)
 
     print("""
