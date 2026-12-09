@@ -821,7 +821,7 @@ for %%D in (gene complex drug disease outcome process intervention nutrient orga
   if exist "%%D" git add "%%D"
 )
 if exist "sitemap.xml" git add sitemap.xml
-for %%F in (sitemap-home.xml sitemap-studies.xml sitemap-entities.xml sitemap-authors.xml sitemap-questions.xml sitemap-answers.xml sitemap-academy.xml robots.txt llms.txt) do (
+for %%F in (sitemap-home.xml sitemap-studies.xml sitemap-entities.xml sitemap-authors.xml sitemap-questions.xml sitemap-answers.xml sitemap-academy.xml robots.txt llms.txt llms-full.txt) do (
   if exist "%%F" git add "%%F"
 )
 
