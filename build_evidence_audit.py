@@ -172,6 +172,50 @@ def pathway_coverage(edges):
             "desert": desert}
 
 
+HUMAN_MATERIAL = os.path.join(HERE, "atlas_data", "human_material.json")
+
+
+def human_layers(studies, edges):
+    """Tri ruzne veci, ktere jedno cislo "lidska evidence" slevalo dohromady
+    (externi audit 2026-12-09):
+      1. clinical  -- hranu podpira studie s kodem S nebo H,
+      2. mechanistic -- hranu podpira studie A/M, ktera obsahuje lidsky material
+         (biopsie, nadory lecenych pacientu); seznam je rucne vedeny
+         atlas_data/human_material.json, takze je to dolni mez,
+      3. conflicting -- mezi konfliktnimi studiemi je studie S nebo H; lidska
+         data existuji, ale tvrzeni nepodporuji (napr. RAPA-LONGEVITY / STE2026).
+    Kategorie 1 a 2 se nepreryvaji (hrana s klinickou oporou se do 2 nepocita),
+    3 se muze prekryvat s obema."""
+    tier = {x.get("sid"): tier_of(x) for x in studies}
+    try:
+        doc = json.load(io.open(HUMAN_MATERIAL, encoding="utf-8"))
+    except Exception as ex:
+        raise SystemExit("atlas_data/human_material.json: %s" % ex)
+    problems, hm = [], {}
+    for en in doc.get("entries", []):
+        sid = en.get("sid")
+        if sid not in tier:
+            problems.append("%s: unknown SID" % sid)
+        elif tier[sid] in HUMAN_TIERS:
+            problems.append("%s: already coded S/H, does not belong in human_material.json" % sid)
+        elif not (en.get("basis") or "").strip():
+            problems.append("%s: empty basis" % sid)
+        else:
+            hm[sid] = en
+    if problems:
+        raise SystemExit("human_material.json: " + "; ".join(problems))
+    clinical = sorted(x["id"] for x in edges if best_tier(x) in HUMAN_TIERS)
+    cset = set(clinical)
+    mech = sorted(x["id"] for x in edges
+                  if x["id"] not in cset and set(x.get("st") or []) & set(hm))
+    conf = sorted(x["id"] for x in edges
+                  if any(tier.get(s) in HUMAN_TIERS for s in (x.get("cf") or [])))
+    n = len(edges)
+    return {"n": n, "clinical": clinical, "mechanistic": mech, "conflicting": conf,
+            "material_sids": sorted(hm),
+            "none": n - len(cset | set(mech))}
+
+
 def single_study_edges(edges):
     one = sorted(x["id"] for x in edges if len(x.get("st") or []) == 1)
     return {"n": len(one), "pct": 100.0 * len(one) / len(edges), "ids": one}
@@ -309,6 +353,7 @@ def compute(cfg):
         "mix": corpus_mix(studies),
         "time": human_over_time(studies),
         "cover": pathway_coverage(edges),
+        "layers": human_layers(studies, edges),
         "single": single_study_edges(edges),
         "boundary": boundary_coverage(edges),
         "curation": curation_state(edges),
@@ -458,6 +503,30 @@ def render(cfg, m):
       '%d (%.0f&nbsp;%%) rest on mechanistic or review papers alone.</strong> This is the '
       'quantified form of what the Atlas elsewhere calls the human endpoint desert.</p>'
       % (cov["human"], cov["n"], cov["human_pct"], cov["mech_only"], cov["mech_pct"]))
+
+    # Externi audit 2026-12-09: "lidska evidence" jako jedno cislo michala tri
+    # ruzne veci. Tabulka je rozdeluje; definice jsou v human_layers().
+    lay = m["layers"]
+    _ids = lambda xs: ", ".join('<a href="%s/relation/%s/">%s</a>' % (SITE, i, i) for i in xs)
+    A('<h3 id="human-evidence-kinds">Three kinds of human evidence</h3>')
+    A('<p>&ldquo;Human evidence&rdquo; can mean three different things, and one number '
+      'used to hide the difference. The table separates them.</p>')
+    A('<table class="aud"><thead><tr><th>Kind of human evidence behind the link</th>'
+      '<th class="num">Links</th><th>Which</th></tr></thead><tbody>')
+    A('<tr><td>Clinical or outcome: a human study (S or H) supports the link</td>'
+      '<td class="num">%d</td><td>%s</td></tr>' % (len(lay["clinical"]), _ids(lay["clinical"])))
+    A('<tr><td>Human material only: the support is coded A or M but includes patient '
+      'biopsies or tumours from treated patients</td><td class="num">%d</td><td>%s</td></tr>'
+      % (len(lay["mechanistic"]), _ids(lay["mechanistic"])))
+    A('<tr><td>Conflicting: a human study (S or H) is linked as conflicting, so human data '
+      'exist but do not support the claim</td><td class="num">%d</td><td>%s</td></tr>'
+      % (len(lay["conflicting"]), _ids(lay["conflicting"])))
+    A('</tbody></table>')
+    A('<p>The first two rows do not overlap: a link with clinical support is counted only '
+      'there. The third row can overlap with either. The middle row rests on a hand-kept '
+      'list of studies with human material (%s), so it is a floor, not a complete count. '
+      '%d of %d links have neither clinical support nor human material behind them.</p>'
+      % (", ".join(lay["material_sids"]), lay["none"], lay["n"]))
 
     # --- 4. single-study links ---
     A('<h2 id="single-study-links">How much rests on one paper</h2>')
@@ -795,6 +864,9 @@ def _report(m):
     print("s hranicí platnosti: %d (%.0f %%)" % (bnd["n"], bnd["pct"]))
     print("nerecenzováno:     %d z %d" % (cur["unreviewed"], cur["total"]))
     print("checked by (ext.): %d" % len(cur["checked"]))
+    lay = m["layers"]
+    print("lidská evidence:   klinická %d, jen lidský materiál %d, lidská konfliktní %d"
+          % (len(lay["clinical"]), len(lay["mechanistic"]), len(lay["conflicting"])))
     print("null results:      %d studií, %d hran se znaménkem no-effect"
           % (m["nulls"]["studies"], m["nulls"]["edges"]))
 

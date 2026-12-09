@@ -55,6 +55,7 @@ HUMAN_RELEVANCE_LABEL = {
     "established": "shown in people",
     "plausible": "plausible in people, not shown directly",
     "untested": "not tested in people",
+    "tested_null": "tested in people, no benefit shown",
 }
 CONSENSUS_LABEL = {
     "established": "settled in the literature",
@@ -650,7 +651,7 @@ ROUTE_STEPS = {
    "why": "Reproducibly, across genetically heterogeneous strains, at multiple independent sites, including when started late in life.",
    "changed": "Median and maximum lifespan increase. This is one of the most robust pharmacological longevity results in mammals.",
    "consequence": "Everything upstream in this route – partial inhibition, asymmetric outputs, possible mTORC2 disruption, insulin resistance – is the mechanism this outcome sits on. The outcome is solid; the causal chain is not.",
-   "certainty": "Strong for mice: replicated, multi-site (A – animal). For humans: there is no lifespan data of any kind. Human relevance is graded untested, and that grade is not pessimism, it is arithmetic.",
+   "certainty": "Strong for mice: replicated, multi-site (A – animal). For humans: no lifespan benefit has been shown. The one human survival dataset in this corpus, a registry of kidney transplant recipients on immunosuppressive doses (STE2026), found no survival difference; low or intermittent dosing in healthy adults has not been tested.",
    "matters": "The question this route asked was why rapamycin does not switch mTOR off completely. The answer may be why it works at all. A complete mTOR shutdown is lethal; partial, asymmetric inhibition that suppresses growth signalling while permitting recycling may be exactly the therapeutic window – achieved by accident, through a drug that obstructs rather than occupies."},
  ],
 
@@ -1141,13 +1142,13 @@ ROUTE_STEPS = {
    "changed": "In those organisms, median and sometimes maximum lifespan.",
    "consequence": "In humans: unknown. Not disputed, not negative – simply never measured.",
    "certainty": "Human relevance UNTESTED. That grade is arithmetic, not pessimism: no human lifespan trial of any mTOR-lowering intervention exists or could have completed.",
-   "matters": "{n_untested_word} interactions in this map carry human relevance untested, and every longevity edge is one of them. This is the single most important calibration in the Atlas, because it is the claim most likely to be repeated without its qualifier. Robust in four species is a strong result; it is not a human result."},
+   "matters": "{n_untested_word} interactions in this map carry human relevance untested, and every longevity edge is either untested or, for rapamycin, tested only in a setting that showed no benefit. This is the single most important calibration in the Atlas, because it is the claim most likely to be repeated without its qualifier. Robust in four species is a strong result; it is not a human result."},
   {"interaction": "RAPA-LONGEVITY",
    "what": "The same gap, for the drug specifically.",
    "why": "Rapamycin extends mouse lifespan reproducibly, including when started late in life.",
    "changed": "Mouse lifespan. Effects are sex- and strain-dependent, and healthspan and lifespan do not always move together.",
    "consequence": "It is the strongest pharmacological longevity result in mammals and the basis for current human interest.",
-   "certainty": "Mouse work (A – animal), medium mechanistic confidence, human relevance untested. LEE2024 systematically reviewed what human rapamycin data actually supports – and lifespan is not among it.",
+   "certainty": "Mouse work (A – animal), medium mechanistic confidence. In people: observational registry data at immunosuppressive doses show no survival benefit (STE2026), and low-dose use in healthy adults is untested. LEE2024 systematically reviewed what human rapamycin data actually supports – and lifespan is not among it.",
    "matters": "There is a systematic review in this corpus specifically about human rapamycin data, and the honest summary of it is that the human evidence concerns safety and surrogate outcomes, not longevity. When a claim has a systematic review and the review does not support the popular version, the gap is not in the science – it is in the retelling."},
   {"interaction": "EVE-IMMUNE",
    "what": "A case where the direction of effect itself is contested.",
@@ -1775,7 +1776,17 @@ def main():
         human_sp = in_human_species(e["sp"])  # A11: lidské buňky nestačí
         ceiling = "established" if (tiers_here & {"A", "B"}) or human_sp else "plausible"
         rank = {"untested": 0, "plausible": 1, "established": 2}
-        if rank[hr] > rank[ceiling]:
+        # 2026-12-09 (externi audit, RAPA-LONGEVITY): "tested_null" = lidska
+        # data EXISTUJI, ale pozitivni tvrzeni nepodporuji. Neni to stupen na
+        # stejne ose jako plausible/established, proto ma vlastni pravidlo:
+        # smi stat jen tam, kde mezi podpurnymi NEBO konfliktnimi studiemi je
+        # aspon jedna lidska (S nebo H). Jinak se sesune na "untested".
+        if hr == "tested_null":
+            human_any = {sid_tier.get(s, "?") for s in e["st"] + e["cf"]} & {"A", "B"}
+            if not human_any:
+                downgrades.append("%s: human_relevance tested_null -> untested (no S/H study among supporting or conflicting)" % e["id"])
+                hr = "untested"
+        elif rank[hr] > rank[ceiling]:
             downgrades.append("%s: human_relevance %s -> %s (cited tiers %s, species %r)"
                               % (e["id"], hr, ceiling, "".join(sorted(tiers_here)), e["sp"]))
             hr = ceiling
@@ -2109,7 +2120,7 @@ def main():
                 "timescale": ["seconds", "minutes", "hours", "days", "chronic", "constitutive"],
                 "directness": ["direct", "indirect", "unresolved"],
                 "mechanistic": ["high", "medium", "low"],
-                "human_relevance": ["established", "plausible", "untested"],
+                "human_relevance": ["established", "plausible", "untested", "tested_null"],
                 "consensus": ["established", "emerging", "contested"],
                 "loop_sign": ["negative", "positive"],
             },
