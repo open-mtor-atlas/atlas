@@ -219,8 +219,8 @@
   }
   var CONF_W = { high: 100, medium: 62, low: 28 };
   var CONF_C = { high: "g", medium: "a", low: "r" };
-  var HR_W = { established: 100, plausible: 55, untested: 18 };
-  var HR_C = { established: "g", plausible: "a", untested: "r" };
+  var HR_W = { established: 100, plausible: 55, untested: 18, tested_null: 30 };
+  var HR_C = { established: "g", plausible: "a", untested: "r", tested_null: "r" };
 
   /* ==== 1. OVERVIEW ====================================================
      The brief asked for a vertical cascade:

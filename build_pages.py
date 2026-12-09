@@ -1673,6 +1673,13 @@ def changelog_page(studies):
     # tooltip not reaching the static pages). Those belong in commit
     # messages / build handover docs, not here.
     method_changes = [
+        ("2026-12-09",
+         "Human evidence is counted three ways",
+         "One number used to mix studies done in people, animal or cell studies "
+         "that also used patient samples, and human studies that contradict a "
+         "link. /evidence/audit/ now counts them separately. Human relevance "
+         "also gained a grade for links tested in people without a benefit "
+         "shown, so such a link no longer reads as untested."),
         ("2026-12-01",
          "Each study states which inclusion rule it meets, and why",
          "The rules were public, but a reader could not see which one let a "

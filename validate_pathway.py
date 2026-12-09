@@ -67,7 +67,7 @@ NON_CAUSAL_EFFECTS = {"associated-with"}
 TIMESCALES = {"seconds", "minutes", "hours", "days", "chronic", "constitutive"}
 DIRECTNESS = {"direct", "indirect", "unresolved"}
 MECH = {"high", "medium", "low"}
-HUMREL = {"established", "plausible", "untested"}
+HUMREL = {"established", "plausible", "untested", "tested_null"}
 CONSENSUS = {"established", "emerging", "contested"}
 
 
