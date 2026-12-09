@@ -2115,7 +2115,7 @@ def hub_page():
         '<p class="summary">{} direct answers to the questions people most often ask '
         "about mTOR, rapamycin, longevity and how the pathway works – each labelled".format(len(PAGES)) + " with the same evidence "
         "codes used throughout the Atlas, and each linking back to the primary studies "
-        "behind it.</p><h2>All {} answers</h2>".format(len(PAGES)) + items +
+        "behind it.</p><h2 id=\"all-answers\">All {} answers</h2>".format(len(PAGES)) + items +
         '<h2>Also see</h2><p><a href="/glossary/">Glossary of mTOR terms</a> · '
         '<a href="/browse/">Browse all studies and topics</a></p>'
     )
