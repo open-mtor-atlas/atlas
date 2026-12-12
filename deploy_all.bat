@@ -66,6 +66,12 @@ if errorlevel 1 (
   exit /b 1
 )
 
+REM  Web je nasazeny: zadost o deploy (_deploy-requested.txt) je splnena,
+REM  at uz ji zalozila Cowork session nebo ne. Mazal ji jen auto_deploy.bat,
+REM  takze po rucnim deployi zustavala a dalsi rano vyvolala zbytecny
+REM  deploy navic (trojita kritika 12. 12. 2026).
+if exist "%~dp0_deploy-requested.txt" del /q "%~dp0_deploy-requested.txt"
+
 echo.
 echo === Kontrola, ze web odpovida ===
 REM  GitHub Pages po pushi jeste chvili prestavuje. Kod jiny nez 200 hned

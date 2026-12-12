@@ -145,7 +145,7 @@ DATASET_REF = {
     "description": (
         "A curated, evidence-graded database of mTOR pathway research in which every "
         "claim carries its source, the conditions it was measured under, and the point "
-        "where its validity ends. Over 350 published studies, each labelled "
+        "where its validity ends. Over 500 studies, mostly peer-reviewed, each labelled "
         "by the kind of study behind it (S = synthesis of human data, H = human study, "
         "A = animal model, M = molecular/in-vitro, R = review), linked to a knowledge "
         "graph of genes, diseases and interventions, plus named knowledge gaps and "
@@ -2127,7 +2127,7 @@ and honest evidence grades held side by side, rather than scattered across
 review articles.</p>
 <p>There is no editorial board and no second reviewer, so every decision
 here is mine.</p>
-<p><strong>Contact:</strong> oliver.barton1113(at)gmail.com &middot; Bluesky: <a href="https://bsky.app/profile/oliver-barton.bsky.social">@oliver-barton.bsky.social</a>.</p>
+<p><strong>Contact:</strong> Bluesky <a href="https://bsky.app/profile/oliver-barton.bsky.social">@oliver-barton.bsky.social</a>.</p>
 {research_focus_html}
 <h2 id="how-a-study-gets-in">How a study gets in</h2>
 <p>Every study passes through the same four steps before it's added:</p>
@@ -2792,7 +2792,7 @@ def oliver_page(bio):
     orcid_id = bio["orcid"].replace("https://orcid.org/", "")
     body.append(
         f'<p class="meta"><span class="mono">Contact \u2014</span> '
-        f'<span class="mono">{e(bio["email_obfuscated"])} &middot; ORCID: '
+        f'<span class="mono">ORCID: '
         f'<a href="{e(bio["orcid"])}">{e(orcid_id)}</a> '
         f'&middot; Bluesky: <a href="{e(bio["bluesky"])}">{e(bio["bluesky_handle"])}</a>'
         f'</span></p>')
@@ -3737,7 +3737,7 @@ def main():
             "- [Answers index](https://mtor-atlas.org/answers/): all "
             f"{len(answers_titles)} answer pages\n"
             f"{answers_lines}\n"
-            "- [Glossary of mTOR terms](https://mtor-atlas.org/glossary/): 25 core "
+            "- [Glossary of mTOR terms](https://mtor-atlas.org/glossary/): 30 core "
             "terms, linked to the full Atlas entry for each\n")
 
     # /academy/ (2026-08-30): same guard-and-template pattern as answers above.
@@ -3808,7 +3808,8 @@ def main():
 > The mTOR pathway, mapped by what the evidence can actually carry. Every claim \
 carries its source, the conditions it was measured under, and the point where its \
 validity ends -- species, sex, dose, nutrient state, duration. {len(studies)} \
-published studies labelled by study type (S = synthesis of human data, \
+studies (mostly peer-reviewed papers, plus a few preprints and registered trials) \
+labelled by study type (S = synthesis of human data, \
 H = human study, A = animal model, M = molecular/in vitro, R = review), linked to \
 a knowledge graph of genes, drugs, diseases and outcomes, plus a layer of named \
 knowledge gaps and testable hypotheses: what the literature has tested and failed \
@@ -3820,7 +3821,7 @@ and reuse with attribution to "Oliver's mTOR Atlas".
 - [The mTOR pathway, node by node](https://mtor-atlas.org/pathway/): the full pathway model{_pw_counts} as text -- the static form of the interactive pathway map
 - [mTOR conferences & meetings](https://mtor-atlas.org/events/): upcoming and past conferences relevant to mTOR, autophagy and longevity research
 - [About & Methodology](https://mtor-atlas.org/about/): who curates this, how a study is selected and evidence-graded, what the grading doesn't guarantee, correction policy
-- [Full interactive Atlas](https://mtor-atlas.org/): the SPA (pathway map, AI research assistant, timeline) -- requires JavaScript
+- [Full interactive Atlas](https://mtor-atlas.org/): the SPA (pathway map, keyword search over the corpus, timeline) -- requires JavaScript
 - [Data & Citation](https://mtor-atlas.org/data/): dataset DOI https://doi.org/10.5281/zenodo.22059963, bio.tools/FAIRsharing registration, ORCID, license, how to cite
 - [Evidence audit](https://mtor-atlas.org/evidence/audit/): what the corpus is actually built on -- share of human evidence, how much of the pathway has any human data behind it, how many links rest on a single paper, how much carries a recorded boundary condition; every figure recomputed from the corpus on each build
 - [Timing](https://mtor-atlas.org/pathway/timing/): how mTOR interventions were delivered over time -- acute, intermittent, chronic, withdrawal-tested -- and which pathway links are known to depend on duration; plus time inside the cell: how each study reads the signal (snapshot, time course, live single cells, cell cycle, 24-hour clock, model) and which negative feedback loops on the map have ever been followed in time

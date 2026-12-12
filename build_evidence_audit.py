@@ -417,7 +417,7 @@ def render(cfg, m):
 
     # --- headline figures ---
     A('<div class="aud-figure">')
-    A(_fig("%.0f&nbsp;%%" % mix["human_pct"], "of the corpus is human evidence (%d of %d studies)" % (mix["human"], mix["n"])))
+    A(_fig("%.1f&nbsp;%%" % mix["human_pct"], "of the corpus is human evidence (%d of %d studies)" % (mix["human"], mix["n"])))
     A(_fig("%.0f&nbsp;%%" % cov["mech_pct"], "of pathway links rest on mechanistic or review papers alone"))
     A(_fig("%.0f&nbsp;%%" % sng["pct"], "of pathway links are carried by a single paper"))
     A(_fig("%.0f&nbsp;%%" % bnd["pct"], "of links record the conditions they hold under"))
@@ -774,7 +774,7 @@ def build(cfg, dry_run=False):
     m = compute(cfg)
     body = render(cfg, m)
 
-    desc = ("What this Atlas's %s corpus is built on: %.0f%% of the corpus is human "
+    desc = ("What this Atlas's %s corpus is built on: %.1f%% of the corpus is human "
             "evidence, %.0f%% of pathway links rest on mechanistic or review papers alone, and "
             "%.0f%% are carried by a single paper. Recomputed from the corpus on every "
             "build." % (cfg["name"], m["mix"]["human_pct"], m["cover"]["mech_pct"],

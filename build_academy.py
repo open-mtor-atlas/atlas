@@ -770,7 +770,7 @@ html[data-theme="dark"] .ac-resume{--ac-tint:rgba(108,168,178,.16)}
 .ac-lesson{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:44px;align-items:start}
 .ac-main{min-width:0;max-width:760px}
 .ac-rail{position:sticky;top:18px;font-size:13px}
-.ac-rail h4{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+.ac-rail h4,.ac-rail h2.ac-rail-h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
   text-transform:uppercase;color:var(--soft);margin:0 0 9px;font-weight:600}
 .ac-rail ol{list-style:none;padding:0;margin:0 0 24px;border-left:1px solid var(--line)}
 .ac-rail ol li{margin:0}
@@ -1131,7 +1131,7 @@ details[open]>.ac-fchead::before{transform:rotate(45deg);top:21px}
   .ac-main{max-width:none}
   .ac-rail{position:static;order:-1;margin:0 0 26px;padding:0 0 4px;
     border-bottom:1px solid var(--line)}
-  .ac-rail h4{margin:0 0 6px}
+  .ac-rail h4,.ac-rail h2.ac-rail-h{margin:0 0 6px}
   .ac-rail ol{display:flex;gap:0;margin:0;border-left:none;overflow-x:auto;
     -webkit-overflow-scrolling:touch;scrollbar-width:none}
   .ac-rail ol::-webkit-scrollbar{display:none}
@@ -3063,11 +3063,11 @@ def lesson_page(les, module, lessons_by_slug, by_sid, ent_url, routes, gaps, pw)
     #   .ac-ctx  -- "where this fits" in the module; hidden on narrow screens,
     #               where the same information is carried by the prev/next bar
     #               and the curriculum link. Nothing is only in the rail.
-    rail = ['<nav class="ac-toc" aria-label="In this lesson"><h4>In this lesson</h4><ol>']
+    rail = ['<nav class="ac-toc" aria-label="In this lesson"><h2 class="ac-rail-h">In this lesson</h2><ol>']
     for aid, label in secs:
         rail.append('<li><a href="#%s">%s</a></li>' % (aid, e(label)))
     rail.append("</ol></nav>")
-    rail.append('<div class="ac-ctx"><h4>Where this fits</h4>%s</div>'
+    rail.append('<div class="ac-ctx"><h2 class="ac-rail-h">Where this fits</h2>%s</div>'
                 % chain_rail(module, lessons_by_slug, slug))
     body.append('<aside class="ac-rail">%s</aside>' % "".join(rail))
     body.append("</div>")
@@ -4449,7 +4449,7 @@ def challenge_page(ch, by_sid, ent_url, routes, gaps, pw, lessons_by_slug):
     body += steps
     body.append("</article>")
 
-    rail = ['<nav class="ac-toc" aria-label="In this challenge"><h4>In this challenge</h4><ol>']
+    rail = ['<nav class="ac-toc" aria-label="In this challenge"><h2 class="ac-rail-h">In this challenge</h2><ol>']
     for aid, label in secs:
         rail.append('<li><a href="#%s">%s</a></li>' % (aid, e(label)))
     rail.append("</ol></nav>")

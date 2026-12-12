@@ -45,6 +45,7 @@ PRAVIDLA (viz RULES nize)
       prepsat na pozitivni popis toho, co studie ukazala
   R17 extrahovana pole oznacena jako zkontrolovana bez toho, kdo je
       zkontroloval
+  R18 Category=Negative_result bez kriteria IN4 v Inclusion_Criteria
 
   POZOR pri pridavani pravidla: cislo se bere z identifikatoru predavaneho
   do add(), ne z tohoto seznamu -- ten byl do 2026-09-07 utnuty u R6, takze
@@ -1161,6 +1162,12 @@ PRIORITY = re.compile(
     r"demonstration|comparison|case|example|report|reports|measurement)"
     r"|the sole|no other|has never been|have never been"
     r"|nobody has|no one has|no study has"
+    # 12. 12. 2026 (trojita kritika): tvrzeni o absenci experimentu v cele
+    # literature -- "still untested in any mammal", "it has not been run",
+    # "zero human endpoint". Stejne jako prvenstvi se da overit jen proti
+    # prohledane literature, takze potrebuje stejne ohraniceni.
+    r"|untested in any|(?:has|have) not been (?:run|done|performed|attempted)"
+    r"|zero human|not a single (?:study|trial)"
     r")", re.I)
 BOUNDED = re.compile(
     r"(to our knowledge|as far as we know|so far|to date|in this corpus|"
@@ -1250,10 +1257,29 @@ def check_priority_claims(findings):
                     scan_priority(findings, "route:%s.journey.%s" % (r.get("id"), k), v)
 
 
+def check_negative_in4(findings):
+    """R18 (12. 12. 2026): Category=Negative_result musi nest kriterium IN4.
+
+    Trojita kritika nasla rozjeti obou os: STR2012 byla Negative_result bez IN4
+    a nulove hlavni vysledky (SAX2026, PEARL) nesly IN4 bez kategorie. Opacny
+    smer (IN4 bez Negative_result) se nehlida: IN4 pokryva i necekane nebo
+    dogma vyvracejici vysledky (FOR2010, SHI1998), ktere nulove nejsou.
+    """
+    for st in json.load(open(STUDIES, encoding="utf-8")):
+        ic = st.get("inclusion_criteria") or []
+        ic = ic if isinstance(ic, list) else [ic]
+        if st.get("category") == "Negative_result" and not any("IN4" in str(x) for x in ic):
+            add(findings, "ERROR", "R18 negative-without-IN4", "study:%s" % st.get("sid"),
+                st.get("title") or "",
+                "Studie je vedena jako Negative_result, ale v Inclusion_Criteria chybi IN4.",
+                "Doplnit IN4 do Inclusion_Criteria, nebo zmenit Category.")
+
+
 def main():
     findings = []
     n = check_studies(findings)
     check_priority_claims(findings)
+    check_negative_in4(findings)
     check_index(findings)
     h = open(INDEX, encoding="utf-8").read()
     check_gap_regression_rules(findings, h)

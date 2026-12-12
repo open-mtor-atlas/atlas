@@ -1896,7 +1896,7 @@ print("Loaded {} answer page definitions".format(len(PAGES)))
 
 
 # ===========================================================================
-# GLOSSARY -- 25 terms, DefinedTermSet schema, linked to real Atlas entity
+# GLOSSARY -- len(GLOSSARY) terms (30 since 12. 12. 2026), DefinedTermSet schema, linked to real Atlas entity
 # pages wherever one exists (verified against the live repo's directory
 # listing on 2026-08-22 -- never link a slug that wasn't confirmed to exist).
 # ===========================================================================
@@ -1908,8 +1908,8 @@ GLOSSARY = [
      "factor signals, and energy status. Forms two distinct complexes, mTORC1 and mTORC2."),
     ("mTORC1", "/complex/mtorc1/", "mTORC1",
      "mTOR Complex 1. Regulates protein synthesis, autophagy, and cell growth in response "
-     "to nutrients and growth factors. This is the complex rapamycin directly and "
-     "potently inhibits."),
+     "to nutrients and growth factors. Rapamycin acts on this complex directly, but "
+     "it blocks some of its outputs (S6K1) much more fully than others (4E-BP1)."),
     ("mTORC2", "/complex/mtorc2/", "mTORC2",
      "mTOR Complex 2. Phosphorylates Akt/PKB and affects cell survival and glucose "
      "metabolism. Not directly blocked by rapamycin – only reached indirectly, with "
@@ -1918,7 +1918,8 @@ GLOSSARY = [
     ("Rapamycin (Sirolimus)", "/drug/rapamycin/", "Rapamycin",
      "The founding mTOR inhibitor, first isolated in 1975 from a soil bacterium on Rapa "
      "Nui (Easter Island). Binds the protein FKBP12 and allosterically blocks mTORC1. "
-     "The most consistently lifespan-extending drug in laboratory animal studies."),
+     "Among the most consistently reported lifespan-extending drugs in laboratory "
+     "animals, mostly mice; no lifespan benefit has been shown in people."),
     ("Rapalog", "/answers/mtor-inhibitors-list/", None,
      "Any chemical analog of rapamycin engineered from the same core structure – "
      "everolimus, temsirolimus, and ridaforolimus are the main examples. All share "
@@ -2009,6 +2010,28 @@ GLOSSARY = [
      "best-documented metabolic side effect, linked mainly to chronic suppression of "
      "mTORC2 in mice (LAM2012); how much of the effect in people comes from mTORC2 "
      "loss and how much from other routes has not been separated."),
+    ("Ragulator", "/complex/ragulator/", None,
+     "A five-protein complex (LAMTOR1-5) anchored in the lysosome membrane that holds "
+     "the Rag GTPases in place, so that mTORC1 can be pulled to the lysosome when "
+     "amino acids are present."),
+    ("GATOR1 / GATOR2", "/complex/gator1/", None,
+     "Two complexes that sit upstream of the Rag GTPases. GATOR1 switches the Rags "
+     "off (it is a GAP for RagA/B); GATOR2 restrains GATOR1. Amino-acid sensors such "
+     "as Sestrin2 (leucine) and CASTOR1 (arginine) act by letting go of GATOR2 when "
+     "their amino acid binds."),
+    ("GAP (GTPase-activating protein)", None, None,
+     "A protein that speeds up the switching-off of a small GTPase by helping it cut "
+     "its bound GTP to GDP. TSC2 is the GAP for Rheb and GATOR1 the GAP for RagA/B, "
+     "which is why losing either one leaves mTORC1 switched on."),
+    ("Autophagic flux", "/process/autophagy/", None,
+     "The rate at which material actually passes through autophagy, from capture to "
+     "breakdown in the lysosome. A snapshot of autophagy markers (for example LC3-II) "
+     "can rise because autophagy speeds up or because breakdown is blocked, so flux "
+     "has to be measured, for instance with and without a lysosome inhibitor."),
+    ("Akt Ser473", "/gene/akt-pkb/", None,
+     "The site on Akt phosphorylated by mTORC2. Its phosphorylation is the usual "
+     "read-out of mTORC2 activity, for example when asking whether long rapamycin "
+     "treatment has started to block mTORC2."),
     ("Evidence code (S/H/A/M/R)", None, None,
      "This Atlas's label for WHICH SYSTEM a finding was established in \u2014 never a "
      "mark for how good the work is: S = synthesis of human data, H = human study, "
@@ -2022,6 +2045,12 @@ GLOSSARY = [
 ]
 
 
+def gloss_anchor(term):
+    """Stabilni kotva hesla: 'Rag GTPases' -> 'rag-gtpases'."""
+    a = re.sub(r"\(.*?\)", "", term.lower())
+    return re.sub(r"[^a-z0-9]+", "-", a).strip("-")
+
+
 def glossary_page():
     dts = []
     for term, url, count, definition in GLOSSARY:
@@ -2033,7 +2062,7 @@ def glossary_page():
     ld = {
         "@context": "https://schema.org", "@type": "DefinedTermSet",
         "name": "Oliver's mTOR Atlas – Glossary",
-        "description": "25 core terms for understanding mTOR biology, from the complexes "
+        "description": f"{len(GLOSSARY)} core terms for understanding mTOR biology, from the complexes "
                         "themselves to the genes, drugs, and processes around them.",
         "url": "https://mtor-atlas.org/glossary/",
         "hasDefinedTerm": dts,
@@ -2045,18 +2074,20 @@ def glossary_page():
         name_html = ('<a href="{}">{}</a>'.format(url, esc(term)) if url else esc(term))
         count_html = (' <span class="cnt">({} studies in the Atlas)</span>'.format(N(count))
                       if count else "")
-        dl.append("<dt>{}{}</dt><dd>{}</dd>".format(name_html, count_html, definition))
+        # Kotva u kazdeho hesla (12. 12. 2026): lekce a beginner texty mohou
+        # odkazovat primo na pojem (/glossary/#rag-gtpases), ne jen na stranku.
+        dl.append('<dt id="{}">{}{}</dt><dd>{}</dd>'.format(gloss_anchor(term), name_html, count_html, definition))
     dl.append("</dl>")
 
     body_html = (
-        '<p class="summary">25 core terms for understanding mTOR biology – from the two '
+        f'<p class="summary">{len(GLOSSARY)} core terms for understanding mTOR biology – from the two '
         "mTOR complexes themselves down to the individual genes, drugs, and processes "
         "that make up the pathway. Each term links to its full evidence page in the "
         "Atlas where one exists.</p>" + "".join(dl)
     )
     head = HEAD_TMPL.format(
         title=esc("Glossary of mTOR Terms | Oliver's mTOR Atlas"),
-        description=esc("25 core mTOR-pathway terms, plain-language definitions, linked to "
+        description=esc(f"{len(GLOSSARY)} core mTOR-pathway terms, plain-language definitions, linked to "
                          "the full evidence-graded Atlas entry for each."),
         canonical="https://mtor-atlas.org/glossary/",
         jsonld="\n".join([
@@ -2174,7 +2205,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     # 2026-12-08: 10 -> 20 (deset novych odpovedi o mechanismech drahy).
     assert len(PAGES) == 20, "expected exactly 20 answer pages, got {}".format(len(PAGES))
-    assert len(GLOSSARY) == 25, "expected exactly 25 glossary terms, got {}".format(len(GLOSSARY))
+    assert len(GLOSSARY) == 30, "expected exactly 30 glossary terms, got {}".format(len(GLOSSARY))
 
     total = 0
     for p in PAGES:

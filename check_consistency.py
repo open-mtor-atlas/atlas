@@ -18,6 +18,7 @@ Kontroluje:
   F  odkaz na studii v datovych polich (hrana, entita, otazka), ktera v korpusu
      neni -- web, API i MCP ho tise zahodi (2026-10-03: NCT0583 u H2/H5)
   G  odborny text nese vyhradu a beginner text nema ani jednu (2026-10-11).
+  H  boundary omezuje hranu na jeden nelidsky model a beginner o druhu mlci (2026-12-12).
      Blok B hlida jen slova o druhu a pohlavi, takze propustil entitu
      Alzheimer's disease, kde odborny text dostal celou klinickou vyhradu
      a beginner verze zustala bez ni.
@@ -153,6 +154,21 @@ for where, full, beg in pairs:
     n_full = _hedges(full, HEDGES)
     if n_full and not _hedges(beg, HEDGES_BEGINNER):
         warn("G", where, "odborny text nese %d vyhrad, beginner ani jednu" % n_full)
+
+# H -- druh z boundary se v beginner textu neztraci (12. 12. 2026)
+# Trojita kritika: ISR-SALR a SALR-MTORC1 maji boundary "Fly only", beginner
+# o druhu mlci; MTORC2-INSULINRES stoji jen na mysich a beginner zni obecne.
+# Hlida se jen boundary, ktera omezuje VYSLOVNE na jeden nelidsky model
+# ("fly only", "only in mice", "mouse data only"). Beginner pak musi zminit
+# nejaky organismus nebo model, at uz ktery.
+SPECIES = r"(?:fl(?:y|ies)|drosophila|mouse|mice|murine|rat|rats|worms?|c\. elegans|nematodes?|yeast|zebrafish|cells?|cell lines?|dogs?|marmosets?|monkeys?|primates?)"
+ONLY_SPECIES = re.compile(r"\b%s(?:\s+[\w-]+){0,2}\s+only\b|\bonly (?:in|from|on) %s\b|\b(?:in|from) %s only\b" % (SPECIES, SPECIES, SPECIES), re.I)
+ORGANISM_BEG = re.compile(r"\b%s\b|\banimals?\b|\blab\b|\bdish\b|\bmodels?\b|\bpeople\b|\bhumans?\b" % SPECIES, re.I)
+for i in model["interactions"]:
+    b, beg = i.get("boundary") or "", i.get("mechanism_beginner") or ""
+    if beg and ONLY_SPECIES.search(b) and not ORGANISM_BEG.search(beg):
+        warn("H", "edge " + i["id"], "boundary omezuje na model (%s), beginner o druhu mlci"
+             % ONLY_SPECIES.search(b).group(0))
 
 # C
 for i in model["interactions"]:

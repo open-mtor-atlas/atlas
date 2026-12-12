@@ -71,4 +71,4 @@ Code contributions are accepted under the MIT license (`LICENSE-CODE`). Contribu
 
 ## Contact
 
-For anything that doesn't fit an issue: oliver.barton1113@gmail.com
+For anything that doesn't fit an issue: a direct message to @oliver-barton.bsky.social on Bluesky

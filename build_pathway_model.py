@@ -451,7 +451,7 @@ NODES = {
                 "mTORC2 is required for signalling to Akt–FOXO but not to S6K1 (GUE2006), which is the genetic evidence that this arm belongs to mTORC2 rather than mTORC1. In C. elegans, TOR and rapamycin extend lifespan through SKN-1/Nrf and DAF-16/FoxO (ROB2012) – invertebrate evidence, not human."),
 
     # ---- nucleus ----------------------------------------------------------
-    "TFEB": ("nucleus", "protein", "The master switch for recycling genes.",
+    "TFEB": ("nucleus", "protein", "A transcription factor that switches on lysosome and autophagy genes.",
              "Transcription factor for lysosomal and autophagy genes; excluded from the nucleus when phosphorylated by mTORC1.",
              "Phosphorylated on S211 in a Rag- and FLCN-dependent, substrate-selective manner; this is the clearest case where mTORC1 substrate choice – not overall activity – is the regulated variable."),
     "SREBP1 / SREBP2": ("nucleus", "protein", "The switch for making fat.",

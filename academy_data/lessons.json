@@ -521,15 +521,15 @@
     },
     {
      "level": "hard",
-     "prompt": "You inhibit mTORC1 in a cell line and see AKT Ser473 phosphorylation <em>rise</em>. Which reading fits this lesson best?",
+     "prompt": "In one cell line, one hour of rapamycin leaves AKT Ser473 phosphorylation unchanged, but after 48 hours it has fallen. Which reading fits this lesson best?",
      "options": [
-      "The inhibitor must be binding AKT directly",
-      "mTORC1 normally phosphorylates Ser473, so removing it should have lowered the signal &mdash; the result is an artefact",
-      "Removing mTORC1 output also removes the feedback it exerts on upstream insulin/IGF-1 signalling, and that upstream signalling is read out through AKT",
-      "mTORC2 must have been deleted in this cell line"
+      "The rapamycin stock degraded over the 48 hours",
+      "Prolonged rapamycin can stop new mTORC2 from assembling in some cell types, so the mTORC2 site on AKT loses its phosphate only after long exposure",
+      "mTORC1 phosphorylates AKT Ser473, so blocking it should always lower the signal at once",
+      "The cells died, and dead cells lose all phosphorylation"
      ],
-     "answer": 2,
-     "explain": "This is the practical consequence of the two complexes being wired together: a manipulation aimed at one of them can move a readout of the other without ever touching it. Ser473 is an mTORC2 site, not an mTORC1 site."
+     "answer": 1,
+     "explain": "Ser473 is the mTORC2 site on AKT. Acute rapamycin leaves mTORC2 alone, but with long exposure in some cell types it prevents new mTORC2 complexes from forming (SAR2006), which is why 'rapamycin-insensitive' describes acute treatment, not a fixed property."
     }
    ],
    "learningObjectives": [
@@ -726,7 +726,7 @@
    "id": "L03",
    "slug": "rheb",
    "module": "core",
-   "title": "Rheb — The Critical Regulator",
+   "title": "Rheb — The Switch Downstream of TSC",
    "subtitle": "A small GTPase, a brake, and a question about where things are",
    "level": "Core",
    "estimatedTime": 25,
@@ -3130,7 +3130,7 @@
      "heading": "Six habits, each with a worked example",
      "body": [
       "<strong>1. The tool defines the result.</strong> For years 'mTORC1 inhibition' meant rapamycin, and rapamycin's effects were read as mTORC1's functions. An ATP-competitive inhibitor that blocks the kinase site directly revealed mTORC1 activities rapamycin leaves running &mdash; notably 4E-BP1 phosphorylation. Whenever a field's central concept is defined by one reagent, expect the concept to change when a second reagent arrives.",
-      "<strong>2. Dose and duration are part of the mechanism, not the methods section.</strong> Short rapamycin exposure principally affects mTORC1; prolonged treatment also reduces mTORC2 signalling in many cells by interfering with assembly of new complexes. 'Rapamycin inhibits mTORC1 and spares mTORC2' is therefore a statement about a protocol. Two papers can disagree while both being right, because they ran different experiments with the same molecule.",
+      "<strong>2. Dose and duration are part of the mechanism, not the methods section.</strong> Short rapamycin exposure principally affects mTORC1; prolonged treatment also reduces mTORC2 signalling in some cell types by interfering with assembly of new complexes. 'Rapamycin inhibits mTORC1 and spares mTORC2' is therefore a statement about a protocol. Two papers can disagree while both being right, because they ran different experiments with the same molecule.",
       "<strong>3. Ask which half of the animals it worked in.</strong> Deleting S6K1 extended median lifespan by about 19% in female mice, with no significant effect in males. Sex-specific results are common in this literature and are frequently lost in summary. When a lifespan figure is quoted without a sex, the number is incomplete rather than wrong.",
       "<strong>4. Notice which species carried the claim.</strong> A short course of low-dose rapamycin was associated with improved measures of heart function in healthy pet dogs. Dogs are a genuinely informative model &mdash; outbred, sharing a human environment, ageing at a useful rate &mdash; and this is still A &mdash; animal. It is stronger than a mouse result for extrapolation purposes and it is not a result in people.",
       "<strong>5. Read the pre-registered primary endpoint, not the highlights.</strong> The first completed long-term randomised trial of rapamycin for healthy ageing reported no significant change in its primary endpoint, visceral fat by DXA. A null primary endpoint is a real result and it is the one the trial was designed to answer; secondary findings from the same trial are hypothesis-generating and should be read as such.",
@@ -3238,7 +3238,7 @@
      "prompt": "Why is &lsquo;rapamycin inhibits mTORC1 and spares mTORC2&rsquo; a statement about a protocol rather than about the molecule?",
      "options": [
       "Because rapamycin is unstable in culture medium",
-      "Because prolonged treatment can also reduce mTORC2 signalling in many cells by interfering with assembly of new complexes",
+      "Because prolonged treatment can also reduce mTORC2 signalling in some cell types by interfering with assembly of new complexes",
       "Because rapamycin does not enter cells efficiently",
       "Because mTORC2 is not a real complex"
      ],
