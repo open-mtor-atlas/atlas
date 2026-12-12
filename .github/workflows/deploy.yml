@@ -1,0 +1,192 @@
+# ============================================================
+#  deploy.yml - cloudova nahrada auto_deploy.bat z HW-535
+#
+#  Dela totez co deploy_all.bat (krok 1 deploy.bat -> main,
+#  krok 2 Atlas_v2/deploy_v2.bat -> gh-pages), jen na Windows
+#  runneru GitHubu misto Petrova PC. Bat soubory se nemeni.
+#
+#  KDY NASAZUJE
+#    - rucne: Actions -> "Deploy Atlas" -> Run workflow
+#      (volba force=true nasadi i bez zmen)
+#    - cron (ZATIM VYPNUTY, viz nize): jen kdyz se za poslednich
+#      26 h zmenil zaznam v Airtable nebo commit v atlas-v2
+#    - push do main od cloveka nebo od Clauda (PR merge).
+#      Push, ktery udela sam tenhle workflow pres GITHUB_TOKEN,
+#      dalsi beh nespusti, takze nevznika smycka.
+#
+#  CO JE POTREBA NASTAVIT (Settings -> Secrets and variables -> Actions)
+#    AIRTABLE_TOKEN        stejny token, jaky ma HW-535 v promenne prostredi
+#    ATLAS_V2_READ_TOKEN   fine-grained PAT: repo open-mtor-atlas/atlas-v2,
+#                          Contents = Read-only (atlas-v2 je soukrome)
+#  A v Settings -> Actions -> General -> Workflow permissions:
+#    "Read and write permissions" (kvuli pushi do main a gh-pages).
+#
+#  ROZLOZENI SLOZEK: deploy_all.bat a deploy_v2.bat cekaji tri
+#  sourozence - "Oliver biology Cowork", "Atlas_v2", "atlas-pages".
+#  Checkout je proto pojmenovany stejne jako na HW-535.
+# ============================================================
+name: Deploy Atlas
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Nasadit i bez zmen v Airtable / atlas-v2"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - ".github/workflows/mcp-registry.yml"
+  # Zapnout az po prvnim uspesnem rucnim behu a az bude vypnuta
+  # uloha "mTOR Atlas auto deploy 2" v Planovaci na HW-535.
+  # 06:40 UTC = 07:40 Praha v zime (v lete 08:40).
+  # schedule:
+  #   - cron: "40 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: cmd
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      AUTO_DEPLOY: "1"
+    steps:
+      - name: Checkout V1 (atlas)
+        uses: actions/checkout@v4
+        with:
+          path: Oliver biology Cowork
+          fetch-depth: 20
+
+      - name: Checkout V2 (atlas-v2, soukrome)
+        uses: actions/checkout@v4
+        with:
+          repository: open-mtor-atlas/atlas-v2
+          token: ${{ secrets.ATLAS_V2_READ_TOKEN }}
+          path: Atlas_v2
+          fetch-depth: 20
+          persist-credentials: false
+
+      - name: Je co nasazovat?
+        id: check
+        shell: python
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          import json, os, subprocess, urllib.parse, urllib.request
+          out = open(os.environ["GITHUB_OUTPUT"], "a")
+          ev = os.environ["EVENT"]
+          if ev == "push" or (ev == "workflow_dispatch" and os.environ.get("FORCE") == "true"):
+              print(f"Nasazuji: udalost {ev}")
+              out.write("run=true\n"); raise SystemExit
+          reasons = []
+          v2 = subprocess.run(["git", "-C", "Atlas_v2", "log", "--since=26 hours ago", "--oneline"],
+                              capture_output=True, text=True).stdout.strip()
+          if v2:
+              reasons.append(f"atlas-v2: {len(v2.splitlines())} novych commitu")
+          base, tok = "appt2U6ObDHUcRlrj", os.environ.get("AIRTABLE_TOKEN", "")
+          formula = "IS_AFTER(LAST_MODIFIED_TIME(), DATEADD(NOW(), -26, 'hours'))"
+          for t in ["Studies", "Authors", "Entities", "Relations", "Events", "Knowledge_Gaps"]:
+              url = (f"https://api.airtable.com/v0/{base}/{urllib.parse.quote(t)}"
+                     f"?pageSize=1&filterByFormula={urllib.parse.quote(formula)}")
+              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      if json.load(r).get("records"):
+                          reasons.append(f"Airtable: zmena v {t}")
+              except Exception as e:
+                  # Kdyz Airtable neodpovi, radsi nasadit nez tise vynechat den.
+                  reasons.append(f"Airtable {t} nedostupna ({e}), nasazuji pro jistotu")
+          print("\n".join(reasons) or "Nic k nasazeni, preskakuji.")
+          out.write(f"run={'true' if reasons else 'false'}\n")
+
+      - name: Python
+        if: steps.check.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Node
+        if: steps.check.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: Atlas_v2/package-lock.json
+
+      - name: Zavislosti
+        if: steps.check.outputs.run == 'true'
+        run: |
+          py -m pip install --disable-pip-version-check pillow numpy scipy scikit-learn python-docx || exit /b 1
+          cd Atlas_v2 && npm ci || exit /b 1
+
+      - name: Git identita a vetev gh-pages
+        if: steps.check.outputs.run == 'true'
+        working-directory: Oliver biology Cowork
+        run: |
+          git config user.name "Open mTOR Atlas Bot"
+          git config user.email "atlas-bot@open-mtor-atlas.local"
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+
+      # IndexNow si pamatuje hashe poslednich pingu v .indexnow_state.json.
+      # Bez nej by prvni beh nic neposlal a dalsi by nemely s cim porovnat.
+      # Pozor: v cache zacne prazdny, prvni beh v cloudu jen zalozi stav.
+      - name: Stav IndexNow (obnovit)
+        if: steps.check.outputs.run == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: Oliver biology Cowork/.indexnow_state.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+
+      - name: deploy_all.bat
+        if: steps.check.outputs.run == 'true'
+        working-directory: Oliver biology Cowork
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+        run: |
+          call deploy_all.bat < nul > ..\deploy.log 2>&1
+          set RC=%ERRORLEVEL%
+          type ..\deploy.log
+          exit /b %RC%
+
+      # Navratovy kod deploy_all.bat sam o sobe nestaci (viz auto_deploy.bat):
+      # uspech se overuje stejne jako na HW-535.
+      - name: Overit, ze se nasadilo
+        if: steps.check.outputs.run == 'true'
+        working-directory: Oliver biology Cowork
+        run: |
+          findstr /C:"PRERUSENO" ..\deploy.log >nul && (echo Log hlasi PRERUSENO & exit /b 1)
+          findstr /C:"nasazeno jako" /C:"zadna zmena proti nasazenemu webu" ..\deploy.log >nul || (echo Krok 2 nedobehl & exit /b 1)
+          git fetch origin main
+          for /f %%A in ('git rev-list --count origin/main..HEAD') do if not "%%A"=="0" (echo main neni pushnuty: %%A commitu & exit /b 1)
+          echo OK
+
+      - name: Stav IndexNow (ulozit)
+        if: steps.check.outputs.run == 'true' && always()
+        uses: actions/cache/save@v4
+        with:
+          path: Oliver biology Cowork/.indexnow_state.json
+          key: indexnow-${{ github.run_id }}
+
+      - name: Log jako artefakt
+        if: steps.check.outputs.run == 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-log
+          path: deploy.log
+          retention-days: 30
