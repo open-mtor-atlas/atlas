@@ -55,7 +55,7 @@ HUMAN_RELEVANCE_LABEL = {
     "established": "shown in people",
     "plausible": "plausible in people, not shown directly",
     "untested": "not tested in people",
-    "tested_null": "tested in people, no benefit shown",
+    "tested_null": "tested in people only in a limited setting, no benefit shown",
 }
 CONSENSUS_LABEL = {
     "established": "settled in the literature",
