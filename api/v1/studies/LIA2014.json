@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "LIA2014",
+  "title": "Regulation of YAP by mTOR and autophagy reveals a therapeutic target of tuberous sclerosis complex",
+  "authors": "Liang N; Zhang C; Dill P; Panasyuk G; Pion D; Koka V; Gallazzini M; Olson EN; Lam H; Henske EP; Dong Z; Apte U; Pallet N; Johnson RL; Terzi F; Kwiatkowski DJ; Scoazec JY; Martignoni G; Pende M",
+  "year": 2014,
+  "journal": "Journal of Experimental Medicine",
+  "doi": "10.1084/jem.20140341",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "25288394",
+  "pmcid": "PMC4203941",
+  "evidence": {
+   "code": "A",
+   "label": "Animal model",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Animal",
+  "model_system": "Mouse; mouse and human cells; human angiomyolipoma samples",
+  "peer_reviewed": true,
+  "finding": "Mice with patchy (mosaic) loss of Tsc1 developed renal mesenchymal lesions resembling the PEComas of TSC patients, and the growth regulator YAP accumulated in the mutant cells. The accumulation came from impaired degradation of YAP by the autophagosome-lysosome system under mTOR hyperactivity, rather than from increased synthesis. Lowering YAP, either with verteporfin (100 mg/kg i.p. every other day for 10 days) or by deleting one Yap allele, reduced the kidney-to-body-weight ratio by about half, cut proliferation of the lesions and induced apoptosis.",
+  "url": "https://mtor-atlas.org/study/LIA2014/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/LIA2014.json",
+  "abstract_excerpt": "Genetic studies have shown that the tuberous sclerosis complex (TSC) 1-TSC2-mammalian target of Rapamycin (mTOR) and the Hippo-Yes-associated protein 1 (YAP) pathways are master regulators of organ size, which are often involved in tumorigenesis. The crosstalk between these signal transduction pathways in coordinating environmental cues, such as nutritional status and mechanical constraints, is crucial for tissue growth. Whether and how mTOR regulates YAP remains elusive.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Genetic (mosaic Tsc1 deletion; Yap heterozygosity) + pharmacological (verteporfin; temsirolimus)",
+   "target": "mTOR / YAP / autophagy",
+   "species": "Mouse (mosaic Tsc1 knockout, CAGGCre-ER); Tsc1/Tsc2-null mouse and human cells; human TSC angiomyolipoma samples",
+   "effect": "mTOR hyperactivity blocks autophagic degradation of YAP, so YAP accumulates and sustains proliferation of TSC1/TSC2-null cells; YAP inhibition shrinks the lesions in mice",
+   "dose": "Verteporfin 100 mg/kg i.p. every other day for 10 days (in vivo); 4 uM in vitro. Temsirolimus 5 mg/kg i.p. every other day.",
+   "sample_size": "n = 3 mice per genotype for the histological and immunohistochemical analyses; 3 human angiomyolipoma samples",
+   "effect_size": "Verteporfin reduced the kidney/body weight ratio of mosaic-Tsc1KO mice by about 50% and lowered CTGF expression, without affecting control kidneys.",
+   "limitations": "No kidney angiomyolipomas developed in these mice, which the authors attribute to premature mortality before the lesions could progress; the human arm is a small set of surgical samples analysed by immunohistochemistry, so the human evidence is correlative."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "tsc1-tsc2",
+    "name": "TSC1/TSC2",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "yap-taz",
+    "name": "YAP/TAZ",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "polycystic-kidney",
+    "name": "Polycystic kidney",
+    "type": "Disease"
+   },
+   {
+    "id": "tuberous-sclerosis-complex",
+    "name": "Tuberous sclerosis complex",
+    "type": "Disease"
+   },
+   {
+    "id": "autophagy",
+    "name": "Autophagy",
+    "type": "Biological process"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "TSC-MTORC1"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "BON2020",
+   "BAT2013",
+   "BOR2020",
+   "BOU2026"
+  ]
+ }
+}

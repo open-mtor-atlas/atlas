@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "MTORC1-ULK1",
+  "claim": "mTORC1 inhibits ULK1",
+  "source": {
+   "name": "mTORC1",
+   "entity": "mtorc1"
+  },
+  "target": {
+   "name": "ULK1",
+   "entity": "ulk1"
+  },
+  "effect": "inhibits",
+  "type": "phosphorylation",
+  "directness": "direct",
+  "timescale": "minutes",
+  "compartment": "cytosol",
+  "map_band": "cytosol",
+  "species": [
+   "mammalian cells"
+  ],
+  "mechanism": "Active mTORC1 phosphorylates ULK1 at an inhibitory site, holding autophagy shut while nutrients are plentiful.",
+  "mechanism_beginner": "Active mTORC1 tags ULK1 to hold it back, keeping the cell's self-cleanup process (autophagy) switched off while nutrients are plentiful.",
+  "context": null,
+  "boundary": "Mammalian and human/mouse cell studies (HOS2009, GAN2009, KIM2011, NAZ2013, ZHO2026). Cell-culture biochemistry; the whole-animal and human consequence is not shown by these sources. ZHO2026 adds the spatial qualifier: inhibiting mTORC1 specifically at the lysosome lowers ULK1 phosphorylation, while inhibiting the nuclear pool does not.",
+  "boundary_tags": [],
+  "conflict": null,
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "HOS2009",
+    "GAN2009",
+    "KIM2011",
+    "NAZ2013",
+    "ZHO2026"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/MTORC1-ULK1/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/MTORC1-ULK1.json"
+ }
+}

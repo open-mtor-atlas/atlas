@@ -1,0 +1,361 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "epilepsy",
+  "name": "Epilepsy",
+  "type": "Disease",
+  "synonyms": [
+   "epileptic seizures",
+   "seizures",
+   "seizure threshold",
+   "epileptogenesis"
+  ],
+  "identifiers": null,
+  "identifiers_status": {
+   "state": "not-applicable",
+   "scope": null,
+   "reason": "Gene and protein identifiers do not apply to the type \"Disease\"."
+  },
+  "description": "A neurological condition defined by a lasting tendency to recurrent unprovoked seizures. It meets this pathway from two directions. Genetically, loss-of-function mutations that release mTORC1 from its brakes cause human epilepsy: TSC1/TSC2 in tuberous sclerosis complex, and DEPDC5 in familial focal epilepsy with variable foci (DIB2013B). Pharmacologically, mTOR inhibition prevents or suppresses seizures in mouse models (ZEN2008) and reduces seizure frequency in TSC patients (FRE2016). Brain penetration is a separate question from target engagement: the rapalogs reach the brain poorly, while a catalytic inhibitor that does reach it raises the seizure threshold in epileptic mice (BRA2018).",
+  "study_count": 5,
+  "relation_count": 3,
+  "page_status": {
+   "state": "published",
+   "reason": null
+  },
+  "url": "https://mtor-atlas.org/disease/epilepsy/",
+  "api_url": "https://mtor-atlas.org/api/v1/entities/epilepsy.json",
+  "description_beginner": "A condition in which someone keeps having seizures, bursts of disordered electrical activity in the brain, without an outside trigger. It links to mTOR in two ways. Some inherited forms are caused by broken brakes on mTORC1, so the pathway stays switched on in brain cells. And drugs that turn the pathway down can make seizures less frequent, in mice (ZEN2008) and in people with tuberous sclerosis (FRE2016). One catch is that a drug has to reach the brain to do this, and rapamycin and everolimus barely do (BRA2018).",
+  "reading_levels": {
+   "beginner": "Recurring seizures, and one of the diseases this pathway reaches in people.",
+   "student": "A lasting tendency to unprovoked seizures; reached from this pathway through genetics (TSC1/TSC2, DEPDC5) and through rapalog treatment in tuberous sclerosis.",
+   "research": "Two separate brakes on mTORC1 produce epilepsy when lost - TSC1/TSC2 in tuberous sclerosis and DEPDC5/GATOR1 in familial focal epilepsy with variable foci - which is the main argument that the seizures follow released mTORC1 activity rather than anything specific to the TSC proteins. EXIST-3 reduced treatment-resistant focal seizures with adjunctive everolimus (FRE2016); what limits the rapalogs here is brain penetration rather than target engagement (BRA2018)."
+  },
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "BRA2018",
+    "title": "The novel, catalytic mTORC1/2 inhibitor PQR620 and the PI3K/mTORC1/2 inhibitor PQR530 effectively cross the blood-brain barrier and increase seizure threshold in a mouse model of chronic epilepsy",
+    "authors": "Brandt C; Hillmann P; Noack A; Römermann K; Öhler LA; Rageot D; Beaufils F; Melone A; Sele AM; Wymann MP; Fabbro D; Löscher W",
+    "year": 2018,
+    "journal": "Neuropharmacology",
+    "doi": "10.1016/j.neuropharm.2018.08.002",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "30081001",
+    "pmcid": null,
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Animal",
+    "model_system": "Mice: epileptic and nonepileptic animals; two 1,3,5-triazine derivatives (catalytic mTORC1/2 inhibitor PQR620, dual pan-PI3K/mTOR inhibitor PQR530) compared with rapamycin, everolimus, phenobarbital and levetiracetam; brain:plasma ratios, hippocampal phospho-S6 by Western blot, electroconvulsive seizure threshold, tolerability",
+    "peer_reviewed": true,
+    "finding": "The paper measures the obstacle that limits rapalogs in brain disease. Brain-to-plasma ratios came out at 0.0057 for rapamycin and 0.016 for everolimus, while the two triazine derivatives PQR620 (catalytic mTORC1/2 inhibitor) and PQR530 (dual pan-PI3K/mTOR inhibitor) reached roughly 1.6, that is a few hundred times more drug in brain tissue relative to plasma. Both new compounds lowered phospho-S6 in the hippocampus of normal and epileptic mice, confirming that they engage mTOR inside the brain, and both raised the electroconvulsive seizure threshold at doses the animals tolerated; the effect of PQR620 was larger in epileptic than in nonepileptic mice and matched that of levetiracetam. Boundary: mouse pharmacokinetics and an induced-seizure threshold readout, not spontaneous seizure counts and not human data; the comparison with rapamycin and everolimus is pharmacokinetic rather than a head-to-head efficacy trial; the abstract does not state dose or schedule, so the regimen is recorded as not stated.",
+    "url": "https://mtor-atlas.org/study/BRA2018/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/BRA2018.json"
+   },
+   {
+    "sid": "ZEN2008",
+    "title": "Rapamycin prevents epilepsy in a mouse model of tuberous sclerosis complex",
+    "authors": "Zeng LH; Xu L; Gutmann DH; Wong M",
+    "year": 2008,
+    "journal": "Annals of Neurology",
+    "doi": "10.1002/ana.21331",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "18389497",
+    "pmcid": "PMC3937593",
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Animal",
+    "model_system": "Mice: Tsc1(GFAP) conditional knockout (Tsc1 deleted mainly in glia) and littermate controls; rapamycin or vehicle from P14 (early) or 6 weeks (late); video-EEG, survival, histology, Western blot for phospho-S6",
+    "peer_reviewed": true,
+    "finding": "Mice lacking Tsc1 mainly in glial cells (Tsc1 GFAP conditional knockout) develop glial overgrowth, progressive epilepsy and early death. Rapamycin started at postnatal day 14, before symptoms, prevented epilepsy and premature death; started at 6 weeks, after seizures had begun, it suppressed seizures and prolonged survival. In the brain, rapamycin reversed the abnormal mTOR pathway activation (measured as phospho-S6), the astrogliosis and the neuronal disorganisation, and increased brain size, compared with vehicle-treated knockouts. The study provided evidence in mice that mTOR inhibition can act on epilepsy itself in TSC, not only on tumours, and it is part of the rationale for the later EXIST-3 seizure trial in patients. Boundary: mouse model with Tsc1 deleted mainly in glia, not the human germline mutation; seizure and survival outcomes in mice only; abstract does not state dose or schedule.",
+    "url": "https://mtor-atlas.org/study/ZEN2008/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/ZEN2008.json"
+   },
+   {
+    "sid": "FRE2016",
+    "title": "Adjunctive everolimus therapy for treatment-resistant focal-onset seizures associated with tuberous sclerosis (EXIST-3): a phase 3, randomised, double-blind, placebo-controlled study",
+    "authors": "French JA; Lawson JA; Yapici Z; Ikeda H; Polster T; Nabbout R; Curatolo P; de Vries PJ; Dlugos DJ; Berkowitz N; Voi M; Peyrard S; Pelov D; Franz DN",
+    "year": 2016,
+    "journal": "The Lancet",
+    "doi": "10.1016/s0140-6736(16)31419-2",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "27613521",
+    "pmcid": null,
+    "evidence": {
+     "code": "H",
+     "label": "Human study",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Human",
+    "model_system": "Humans: 366 patients aged 2-65 with TSC and treatment-resistant focal-onset seizures on 1-3 antiepileptic drugs; phase 3 RCT, placebo vs low-exposure (trough 3-7 ng/mL) vs high-exposure (9-15 ng/mL) everolimus; 99 centres, 25 countries",
+    "peer_reviewed": true,
+    "finding": "EXIST-3 was a phase 3, double-blind trial in 366 patients aged 2 to 65 with tuberous sclerosis complex and focal seizures that had not responded to standard drugs. They were randomised 1:1:1 to placebo (n=119), everolimus dosed to a low blood trough of 3-7 ng/mL (n=117) or a high trough of 9-15 ng/mL (n=130), added to their existing antiepileptic drugs. For the primary endpoint, at least a 50% fall in seizure frequency during the 12-week maintenance period, the response rate was 15.1% with placebo, 28.2% with low exposure (p=0.0077) and 40.0% with high exposure (p<0.0001); median seizure reduction was 14.9%, 29.3% and 39.6%. Grade 3-4 adverse events occurred in 11%, 18% and 24%, and serious adverse events in 3%, 14% and 14% of patients, respectively. The result showed a dose-dependent effect of mTOR inhibition on seizures in TSC, beyond its known effect on TSC tumours. Boundary: patients with TSC and treatment-resistant focal-onset seizures already on 1-3 antiepileptic drugs; comparator was placebo add-on; 18-week core phase (6-week titration, 12-week maintenance), so long-term durability is not addressed here.",
+    "url": "https://mtor-atlas.org/study/FRE2016/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/FRE2016.json"
+   },
+   {
+    "sid": "DIB2013B",
+    "title": "Mutations in DEPDC5 cause familial focal epilepsy with variable foci",
+    "authors": "Dibbens LM; de Vries B; Donatello S; Heron SE; Hodgson BL; Chintawar S; Crompton DE; Hughes JN; Bellows ST; Klein KM; Callenbach PM; Corbett MA; Gardner AE; Kivity S; Iona X; Regan BM; Weller CM; Crimmins D; O'Brien TJ; Guerrero-López R; Mulley JC; Dubeau F; Licchetta L; Bisulli F; Cossette P; Thomas PQ; Gecz J; Serratosa J; Brouwer OF; Andermann F; Andermann E; van den Maagdenberg AM; Pandolfo M; Berkovic SF; Scheffer IE",
+    "year": 2013,
+    "journal": "Nature Genetics",
+    "doi": "10.1038/ng.2599",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "23542697",
+    "pmcid": null,
+    "evidence": {
+     "code": "H",
+     "label": "Human study",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Human",
+    "model_system": "Humans; families with focal epilepsy (exome sequencing + linkage; 10/82 families)",
+    "peer_reviewed": true,
+    "finding": "Exome sequencing and linkage in families with autosomal dominant familial focal epilepsy with variable foci identified loss-of-function mutations in DEPDC5, a GATOR1 subunit, in 5 of 6 additional published large families and in roughly 12% (10/82) of smaller focal-epilepsy families. This is the human genetic anchor for GATOR1's physiological importance: it supports that loss of a GATOR1 subunit produces a human phenotype. Observational genetic association within families, not an interventional study, and the paper carries no mTORC1 readout of its own - the link to the pathway rests on the molecular work (BAR2013, SHE2018), not on this study.",
+    "url": "https://mtor-atlas.org/study/DIB2013B/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/DIB2013B.json"
+   },
+   {
+    "sid": "OKO2026",
+    "title": "Decoupling the molecular origins of epilepsy and cognitive dysfunction in mTORC1-mediated disease.",
+    "authors": "Okoh JT; Mays JL; Han D; Brumley E; Park J; Janaki-Raman S; Kantz ED; Biscocho I; He L; Zhu PJ; Waters JL; Dooling SW; Zhou H; DeBeaubien NA; Jackson LN; Karalis V; Kuncha SK; Liu Y; Reineke LC; Subramanian A; Jafar-Nejad P; Walter P; Chin J; Costa-Mattioli M",
+    "year": 2026,
+    "journal": "Science",
+    "doi": "10.1126/science.aej0828",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "43165656",
+    "pmcid": null,
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Animal",
+    "model_system": "Depdc5-deficient mice; human neurons",
+    "peer_reviewed": true,
+    "finding": "In Depdc5-deficient mice and human neurons, seizures and cognitive deficits arose from distinct mechanisms downstream of mTORC1. Rapamycin delayed seizure onset but did not improve cognition, ISR inhibition rescued the memory deficits without suppressing epilepsy, and genetic deletion of Raptor rescued seizures, cognitive deficits and lifespan. A Raptor-targeting antisense oligonucleotide reversed seizures, restored cognition and extended lifespan in Depdc5-deficient mice.",
+    "url": "https://mtor-atlas.org/study/OKO2026/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/OKO2026.json"
+   }
+  ],
+  "relations": [
+   {
+    "id": "GATOR1-EPILEPSY",
+    "claim": "GATOR1 inhibits Epilepsy",
+    "source": {
+     "name": "GATOR1",
+     "entity": "gator1"
+    },
+    "target": {
+     "name": "Epilepsy",
+     "entity": "epilepsy"
+    },
+    "effect": "inhibits",
+    "type": "functional-consequence",
+    "directness": "indirect",
+    "timescale": "constitutive",
+    "compartment": null,
+    "map_band": "outcome",
+    "species": [
+     "human"
+    ],
+    "mechanism": "GATOR1 holds mTORC1 down by switching off the Rag GTPases, so losing one of its three subunits removes that brake and focal epilepsy follows: loss-of-function mutations in DEPDC5 segregated with familial focal epilepsy with variable foci in 5 of 6 large families and appeared in roughly 12% of smaller focal-epilepsy families (DIB2013B).",
+    "mechanism_beginner": "GATOR1 is one of the brakes that keep mTORC1 switched off when amino acids are scarce. Families in which one of its parts is broken turn out to have an inherited form of focal epilepsy, which is how we know this brake matters in a living human brain and not only in cells.",
+    "context": null,
+    "boundary": "Association within families rather than an interventional test. The cited paper carries no mTORC1 readout of its own and no rescue experiment, so the connection to the pathway rests on the molecular work that placed GATOR1 upstream of the Rags (BAR2013). The 12% figure is a frequency among smaller focal-epilepsy families, not a population estimate, and the study speaks to DEPDC5; the other two subunits are not covered by this evidence.",
+    "boundary_tags": [],
+    "conflict": null,
+    "note": "DEPDC5 mutations are now a recognised cause of inherited focal epilepsy, which makes GATOR1 one of the few nutrient-sensing components with a named human disease attached.",
+    "consensus_contested": false,
+    "curation_contested": false,
+    "contested": false,
+    "confidence": {
+     "mechanistic": "medium",
+     "human_relevance": "established",
+     "human_relevance_label": "shown in people",
+     "consensus": "established",
+     "consensus_label": "settled in the literature"
+    },
+    "evidence": {
+     "kind": "Genetic loss-of-function / rescue",
+     "strongest": {
+      "code": "H",
+      "label": "Human study"
+     },
+     "strongest_scope": "mechanism",
+     "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+     "supporting": [
+      "DIB2013B",
+      "OKO2026"
+     ],
+     "conflicting": []
+    },
+    "external_refs": [],
+    "reviewed": null,
+    "updated": null,
+    "checked": null,
+    "review_status": "unreviewed",
+    "reviewer": null,
+    "curation_status": "Proposed",
+    "url": "https://mtor-atlas.org/relation/GATOR1-EPILEPSY/",
+    "api_url": "https://mtor-atlas.org/api/v1/relations/GATOR1-EPILEPSY.json"
+   },
+   {
+    "id": "MTORC1-EPILEPSY",
+    "claim": "mTORC1 activates Epilepsy",
+    "source": {
+     "name": "mTORC1",
+     "entity": "mtorc1"
+    },
+    "target": {
+     "name": "Epilepsy",
+     "entity": "epilepsy"
+    },
+    "effect": "activates",
+    "type": "functional-consequence",
+    "directness": "indirect",
+    "timescale": "chronic",
+    "compartment": null,
+    "map_band": "outcome",
+    "species": [
+     "mouse",
+     "human"
+    ],
+    "mechanism": "Where a brake on mTORC1 is broken in brain tissue, seizures follow, and turning the complex down works in the other direction: rapamycin prevented epilepsy and early death in mice lacking Tsc1 in glial cells, and suppressed seizures when started after they had begun (ZEN2008), while adjunctive everolimus reduced treatment-resistant focal seizures in patients with tuberous sclerosis in a phase 3 randomised trial (FRE2016).",
+    "mechanism_beginner": "If the switch that tells a brain cell to grow is stuck on, the cell becomes prone to firing off seizures. The evidence runs both ways. In mice bred to lose the TSC1 brake, rapamycin stopped epilepsy from developing at all when given early, and quietened seizures when given late (ZEN2008). In people with tuberous sclerosis whose seizures resisted ordinary drugs, adding everolimus brought the seizure count down in a large placebo-controlled trial (FRE2016).",
+    "context": "Holds for epilepsy driven by released mTORC1 activity (TSC, and by extension the GATOR1 mutations on the GATOR1-EPILEPSY edge). Nothing here establishes the step in epilepsy of unrelated cause.",
+    "boundary": "The human evidence comes from tuberous sclerosis complex, where mTORC1 is released by a germline mutation, and it does not carry over to epilepsy of other causes. Everolimus reduced seizure frequency by a modest absolute margin rather than abolishing seizures, and the response in patients was exposure-dependent: the higher trough range gave the larger reduction. The mouse evidence uses deletion of Tsc1 mainly in glia, not the human germline mutation. A separate limit applies to the drugs themselves rather than to the step: the rapalogs reach brain tissue poorly (BRA2018).",
+    "boundary_tags": [
+     "dose-dependent"
+    ],
+    "conflict": null,
+    "note": "The one place in this pathway where a genetic cause, an animal model and a randomised human trial point the same way, and where a drug reached routine clinical use on that basis.",
+    "consensus_contested": false,
+    "curation_contested": false,
+    "contested": false,
+    "confidence": {
+     "mechanistic": "medium",
+     "human_relevance": "established",
+     "human_relevance_label": "shown in people",
+     "consensus": "established",
+     "consensus_label": "settled in the literature"
+    },
+    "evidence": {
+     "kind": "Pharmacological",
+     "strongest": {
+      "code": "H",
+      "label": "Human study"
+     },
+     "strongest_scope": "mechanism",
+     "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+     "supporting": [
+      "ZEN2008",
+      "FRE2016",
+      "BRA2018",
+      "OKO2026"
+     ],
+     "conflicting": []
+    },
+    "external_refs": [],
+    "reviewed": null,
+    "updated": null,
+    "checked": null,
+    "review_status": "unreviewed",
+    "reviewer": null,
+    "curation_status": "Proposed",
+    "url": "https://mtor-atlas.org/relation/MTORC1-EPILEPSY/",
+    "api_url": "https://mtor-atlas.org/api/v1/relations/MTORC1-EPILEPSY.json"
+   },
+   {
+    "id": "PQR620-EPILEPSY",
+    "claim": "PQR620 inhibits Epilepsy",
+    "source": {
+     "name": "PQR620",
+     "entity": "pqr620"
+    },
+    "target": {
+     "name": "Epilepsy",
+     "entity": "epilepsy"
+    },
+    "effect": "inhibits",
+    "type": "functional-consequence",
+    "directness": "indirect",
+    "timescale": "hours",
+    "compartment": null,
+    "map_band": "outcome",
+    "species": [
+     "mouse"
+    ],
+    "mechanism": "PQR620 blocks the mTOR active site in both complexes and, unlike rapamycin and everolimus, reaches brain tissue at roughly the concentration found in blood, so it lowers phospho-S6 in the hippocampus and raises the current needed to trigger a seizure in epileptic mice, to a degree comparable with levetiracetam.",
+    "mechanism_beginner": "Rapamycin and everolimus hardly get past the barrier that protects the brain, so even when they work elsewhere in the body they have little chance to act on seizures. PQR620 does get in, and once inside it turns the mTOR signal down in the hippocampus. In mice with chronic epilepsy that made seizures harder to set off, about as hard as with levetiracetam, a standard anti-seizure drug.",
+    "context": "PQR620 inhibits mTORC2 as well as mTORC1, so the anti-seizure effect cannot be attributed to mTORC1 alone from this study.",
+    "boundary": "Mice only, and a single study. The readout is the electroconvulsive seizure threshold, not the frequency of spontaneous seizures, so the edge supports lowered seizure susceptibility rather than a measured reduction in seizure burden. The effect was larger in epileptic than in nonepileptic animals. The source abstract states no dose or schedule. No human data exist for this compound.",
+    "boundary_tags": [
+     "single-species",
+     "single-study"
+    ],
+    "conflict": null,
+    "note": "Brain-to-plasma ratios measured side by side in the same study: about 1.6 for PQR620 and PQR530, 0.016 for everolimus, 0.0057 for rapamycin.",
+    "consensus_contested": false,
+    "curation_contested": false,
+    "contested": false,
+    "confidence": {
+     "mechanistic": "medium",
+     "human_relevance": "plausible",
+     "human_relevance_label": "plausible in people, not shown directly",
+     "consensus": "emerging",
+     "consensus_label": "emerging, few independent studies"
+    },
+    "evidence": {
+     "kind": "Pharmacological",
+     "strongest": {
+      "code": "A",
+      "label": "Animal model"
+     },
+     "strongest_scope": "mechanism",
+     "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+     "supporting": [
+      "BRA2018"
+     ],
+     "conflicting": []
+    },
+    "external_refs": [],
+    "reviewed": null,
+    "updated": null,
+    "checked": null,
+    "review_status": "unreviewed",
+    "reviewer": null,
+    "curation_status": "Proposed",
+    "url": "https://mtor-atlas.org/relation/PQR620-EPILEPSY/",
+    "api_url": "https://mtor-atlas.org/api/v1/relations/PQR620-EPILEPSY.json"
+   }
+  ]
+ }
+}

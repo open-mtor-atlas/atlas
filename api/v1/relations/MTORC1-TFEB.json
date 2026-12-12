@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "MTORC1-TFEB",
+  "claim": "mTORC1 inhibits TFEB",
+  "source": {
+   "name": "mTORC1",
+   "entity": "mtorc1"
+  },
+  "target": {
+   "name": "TFEB",
+   "entity": "tfeb"
+  },
+  "effect": "inhibits",
+  "type": "phosphorylation",
+  "directness": "direct",
+  "timescale": "minutes",
+  "compartment": "lyso",
+  "map_band": "lyso",
+  "species": [
+   "mammalian cells"
+  ],
+  "mechanism": "Active mTORC1 phosphorylates TFEB right on the lysosomal surface, trapping it in the cytoplasm. Switch mTORC1 off and TFEB walks into the nucleus.",
+  "mechanism_beginner": "Active mTORC1 tags TFEB and traps it outside the nucleus; switch mTORC1 off and TFEB moves in.",
+  "context": "Substrate-selective. Depends on FLCN/FNIP RagC/D status, so mTORC1 can be active on S6K1 while not phosphorylating TFEB.",
+  "boundary": "Mammalian cell studies, mostly cultured cells (ROC2012, SET2012, MAR2012, SET2011, MAR2013, ZHO2026). The step is substrate-selective and carried by the lysosomal pool of mTORC1 (ZHO2026). RagD specifically (more than RagC) promotes TFEB/TFE3 phosphorylation via tighter LAMTOR binding — GOL2022 shows this is paralogue-specific, not a generic Rag-dimer property. After TSC loss the direction can differ: in serum-deprived TSC-null cells (PEN2011) and in Tsc1-null mouse liver (ZHANG2026) active mTORC1 went with more nuclear TFEB, not less.",
+  "boundary_tags": [],
+  "conflict": {
+   "type": "Different context",
+   "basis": "PEN2011 (serum-deprived TSC-null mouse cells) and ZHANG2026 (Tsc1-null mouse liver) found more nuclear TFEB with hyperactive mTORC1, the reverse of the canonical step. Both are TSC-loss settings, where Rheb-driven mTORC1 activity need not reach TFEB, so they bound the step to the canonical, Rag-dependent route rather than overturn it."
+  },
+  "note": "Nine supporting studies, among the best-supported output edges; two conflicting studies record a context boundary, not a reversal.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "ROC2012",
+    "SET2012",
+    "MAR2012",
+    "SET2011",
+    "GOL2022",
+    "CUI2023",
+    "MAR2013",
+    "ZHO2026",
+    "ATK2026"
+   ],
+   "conflicting": [
+    "ZHANG2026",
+    "PEN2011"
+   ]
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/MTORC1-TFEB/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/MTORC1-TFEB.json"
+ }
+}

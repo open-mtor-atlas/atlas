@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "SIN1-MTORC2",
+  "claim": "SIN1 / MAPKAP1 required-for mTORC2",
+  "source": {
+   "name": "SIN1 / MAPKAP1",
+   "entity": "sin1-mapkap1"
+  },
+  "target": {
+   "name": "mTORC2",
+   "entity": "mtorc2"
+  },
+  "effect": "required-for",
+  "type": "complex-assembly",
+  "directness": "direct",
+  "timescale": "constitutive",
+  "compartment": "cytosol",
+  "map_band": "cytosol",
+  "species": [
+   "mammalian cells"
+  ],
+  "mechanism": "SIN1 holds the complex together and positions the substrate; without it mTORC2 cannot phosphorylate Akt.",
+  "mechanism_beginner": "SIN1 holds mTORC2 together and positions its target – without it, mTORC2 can't switch Akt on.",
+  "context": null,
+  "boundary": "Mammalian cell studies and a cryo-EM structure (JAC2006, FRI2006, YAN2006, STU2018). Cell and structural evidence; not tested in people by these sources.",
+  "boundary_tags": [],
+  "conflict": null,
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "JAC2006",
+    "FRI2006",
+    "YAN2006",
+    "STU2018"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/SIN1-MTORC2/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/SIN1-MTORC2.json"
+ }
+}

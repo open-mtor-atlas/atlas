@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "AKT-TSC",
+  "claim": "Akt/PKB inhibits TSC1/TSC2",
+  "source": {
+   "name": "Akt/PKB",
+   "entity": "akt-pkb"
+  },
+  "target": {
+   "name": "TSC1/TSC2",
+   "entity": "tsc1-tsc2"
+  },
+  "effect": "inhibits",
+  "type": "phosphorylation",
+  "directness": "direct",
+  "timescale": "seconds",
+  "compartment": "cytosol",
+  "map_band": "cytosol",
+  "species": [
+   "mammalian cells"
+  ],
+  "mechanism": "Akt phosphorylates TSC2, disabling the complex. Growth-factor signalling works by removing a brake, not by pressing an accelerator.",
+  "mechanism_beginner": "Akt tags TSC2 to disable it. Growth signals work by releasing a brake, not by pressing a gas pedal.",
+  "context": null,
+  "boundary": "In mouse liver, Akt phosphorylation of TSC2 is the main route by which insulin switches on mTORC1, but feeding activates hepatic mTORC1 without it; that response needs dietary protein instead (KAL2026). The biochemical mechanism itself was shown in cultured human cells (INO2002).",
+  "boundary_tags": [
+   "nutrient-state-dependent",
+   "tissue-specific"
+  ],
+  "conflict": null,
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "A",
+    "label": "Animal model"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "INO2002",
+    "KAL2026",
+    "LAP2026",
+    "MAN2002",
+    "POT2002"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/AKT-TSC/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/AKT-TSC.json"
+ }
+}

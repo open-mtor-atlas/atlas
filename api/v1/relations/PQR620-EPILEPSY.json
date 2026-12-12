@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "PQR620-EPILEPSY",
+  "claim": "PQR620 inhibits Epilepsy",
+  "source": {
+   "name": "PQR620",
+   "entity": "pqr620"
+  },
+  "target": {
+   "name": "Epilepsy",
+   "entity": "epilepsy"
+  },
+  "effect": "inhibits",
+  "type": "functional-consequence",
+  "directness": "indirect",
+  "timescale": "hours",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "mouse"
+  ],
+  "mechanism": "PQR620 blocks the mTOR active site in both complexes and, unlike rapamycin and everolimus, reaches brain tissue at roughly the concentration found in blood, so it lowers phospho-S6 in the hippocampus and raises the current needed to trigger a seizure in epileptic mice, to a degree comparable with levetiracetam.",
+  "mechanism_beginner": "Rapamycin and everolimus hardly get past the barrier that protects the brain, so even when they work elsewhere in the body they have little chance to act on seizures. PQR620 does get in, and once inside it turns the mTOR signal down in the hippocampus. In mice with chronic epilepsy that made seizures harder to set off, about as hard as with levetiracetam, a standard anti-seizure drug.",
+  "context": "PQR620 inhibits mTORC2 as well as mTORC1, so the anti-seizure effect cannot be attributed to mTORC1 alone from this study.",
+  "boundary": "Mice only, and a single study. The readout is the electroconvulsive seizure threshold, not the frequency of spontaneous seizures, so the edge supports lowered seizure susceptibility rather than a measured reduction in seizure burden. The effect was larger in epileptic than in nonepileptic animals. The source abstract states no dose or schedule. No human data exist for this compound.",
+  "boundary_tags": [
+   "single-species",
+   "single-study"
+  ],
+  "conflict": null,
+  "note": "Brain-to-plasma ratios measured side by side in the same study: about 1.6 for PQR620 and PQR530, 0.016 for everolimus, 0.0057 for rapamycin.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Pharmacological",
+   "strongest": {
+    "code": "A",
+    "label": "Animal model"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "BRA2018"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/PQR620-EPILEPSY/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/PQR620-EPILEPSY.json"
+ }
+}

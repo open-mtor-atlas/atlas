@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "pqr620",
+  "name": "PQR620",
+  "type": "Drug",
+  "synonyms": [
+   "PQR 620",
+   "PQR-620"
+  ],
+  "identifiers": null,
+  "identifiers_status": {
+   "state": "not-applicable",
+   "scope": null,
+   "reason": "Gene and protein identifiers do not apply to the type \"Drug\"."
+  },
+  "description": "A 1,3,5-triazine derivative that occupies the mTOR active site and therefore inhibits both mTORC1 and mTORC2, in contrast to the rapalogs, which act allosterically through FKBP12. Developed at PIQUR Therapeutics and the University of Basel. Its distinguishing property is brain penetration: a brain-to-plasma ratio of about 1.6, against 0.0057 for rapamycin and 0.016 for everolimus, with hippocampal phospho-S6 suppressed and the electroconvulsive seizure threshold raised in epileptic mice (BRA2018). No human data in the Atlas corpus.",
+  "study_count": 1,
+  "relation_count": 1,
+  "page_status": {
+   "state": "published",
+   "reason": null
+  },
+  "url": "https://mtor-atlas.org/drug/pqr620/",
+  "api_url": "https://mtor-atlas.org/api/v1/entities/pqr620.json",
+  "description_beginner": "A newer kind of mTOR blocker. Rapamycin and everolimus work by sticking to a helper protein and partly blocking mTORC1 from the side; PQR620 sits directly in the enzyme's working slot, so it shuts down both mTORC1 and mTORC2. The reason it matters for brain disease is that it actually gets into the brain: for every unit in the blood there is a similar amount in brain tissue, whereas rapamycin reaches well under one hundredth of that. In epileptic mice it turned the pathway down inside the hippocampus and made seizures harder to trigger (BRA2018). It has not been tested in people.",
+  "reading_levels": {
+   "beginner": "A newer mTOR drug that actually gets into the brain.",
+   "student": "Catalytic (ATP-competitive) mTORC1/mTORC2 inhibitor of the 1,3,5-triazine class, designed for brain penetration.",
+   "research": "Brain:plasma ratio about 1.6, against 0.0057 for rapamycin and 0.016 for everolimus, measured side by side in BRA2018; it lowers hippocampal phospho-S6 and raises the electroconvulsive seizure threshold in epileptic mice at tolerated doses. Because it occupies the active site it inhibits mTORC2 as well, so an anti-seizure effect cannot be assigned to mTORC1 alone. Not tested in people."
+  },
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "BRA2018",
+    "title": "The novel, catalytic mTORC1/2 inhibitor PQR620 and the PI3K/mTORC1/2 inhibitor PQR530 effectively cross the blood-brain barrier and increase seizure threshold in a mouse model of chronic epilepsy",
+    "authors": "Brandt C; Hillmann P; Noack A; Römermann K; Öhler LA; Rageot D; Beaufils F; Melone A; Sele AM; Wymann MP; Fabbro D; Löscher W",
+    "year": 2018,
+    "journal": "Neuropharmacology",
+    "doi": "10.1016/j.neuropharm.2018.08.002",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "30081001",
+    "pmcid": null,
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Animal",
+    "model_system": "Mice: epileptic and nonepileptic animals; two 1,3,5-triazine derivatives (catalytic mTORC1/2 inhibitor PQR620, dual pan-PI3K/mTOR inhibitor PQR530) compared with rapamycin, everolimus, phenobarbital and levetiracetam; brain:plasma ratios, hippocampal phospho-S6 by Western blot, electroconvulsive seizure threshold, tolerability",
+    "peer_reviewed": true,
+    "finding": "The paper measures the obstacle that limits rapalogs in brain disease. Brain-to-plasma ratios came out at 0.0057 for rapamycin and 0.016 for everolimus, while the two triazine derivatives PQR620 (catalytic mTORC1/2 inhibitor) and PQR530 (dual pan-PI3K/mTOR inhibitor) reached roughly 1.6, that is a few hundred times more drug in brain tissue relative to plasma. Both new compounds lowered phospho-S6 in the hippocampus of normal and epileptic mice, confirming that they engage mTOR inside the brain, and both raised the electroconvulsive seizure threshold at doses the animals tolerated; the effect of PQR620 was larger in epileptic than in nonepileptic mice and matched that of levetiracetam. Boundary: mouse pharmacokinetics and an induced-seizure threshold readout, not spontaneous seizure counts and not human data; the comparison with rapamycin and everolimus is pharmacokinetic rather than a head-to-head efficacy trial; the abstract does not state dose or schedule, so the regimen is recorded as not stated.",
+    "url": "https://mtor-atlas.org/study/BRA2018/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/BRA2018.json"
+   }
+  ],
+  "relations": [
+   {
+    "id": "PQR620-EPILEPSY",
+    "claim": "PQR620 inhibits Epilepsy",
+    "source": {
+     "name": "PQR620",
+     "entity": "pqr620"
+    },
+    "target": {
+     "name": "Epilepsy",
+     "entity": "epilepsy"
+    },
+    "effect": "inhibits",
+    "type": "functional-consequence",
+    "directness": "indirect",
+    "timescale": "hours",
+    "compartment": null,
+    "map_band": "outcome",
+    "species": [
+     "mouse"
+    ],
+    "mechanism": "PQR620 blocks the mTOR active site in both complexes and, unlike rapamycin and everolimus, reaches brain tissue at roughly the concentration found in blood, so it lowers phospho-S6 in the hippocampus and raises the current needed to trigger a seizure in epileptic mice, to a degree comparable with levetiracetam.",
+    "mechanism_beginner": "Rapamycin and everolimus hardly get past the barrier that protects the brain, so even when they work elsewhere in the body they have little chance to act on seizures. PQR620 does get in, and once inside it turns the mTOR signal down in the hippocampus. In mice with chronic epilepsy that made seizures harder to set off, about as hard as with levetiracetam, a standard anti-seizure drug.",
+    "context": "PQR620 inhibits mTORC2 as well as mTORC1, so the anti-seizure effect cannot be attributed to mTORC1 alone from this study.",
+    "boundary": "Mice only, and a single study. The readout is the electroconvulsive seizure threshold, not the frequency of spontaneous seizures, so the edge supports lowered seizure susceptibility rather than a measured reduction in seizure burden. The effect was larger in epileptic than in nonepileptic animals. The source abstract states no dose or schedule. No human data exist for this compound.",
+    "boundary_tags": [
+     "single-species",
+     "single-study"
+    ],
+    "conflict": null,
+    "note": "Brain-to-plasma ratios measured side by side in the same study: about 1.6 for PQR620 and PQR530, 0.016 for everolimus, 0.0057 for rapamycin.",
+    "consensus_contested": false,
+    "curation_contested": false,
+    "contested": false,
+    "confidence": {
+     "mechanistic": "medium",
+     "human_relevance": "plausible",
+     "human_relevance_label": "plausible in people, not shown directly",
+     "consensus": "emerging",
+     "consensus_label": "emerging, few independent studies"
+    },
+    "evidence": {
+     "kind": "Pharmacological",
+     "strongest": {
+      "code": "A",
+      "label": "Animal model"
+     },
+     "strongest_scope": "mechanism",
+     "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+     "supporting": [
+      "BRA2018"
+     ],
+     "conflicting": []
+    },
+    "external_refs": [],
+    "reviewed": null,
+    "updated": null,
+    "checked": null,
+    "review_status": "unreviewed",
+    "reviewer": null,
+    "curation_status": "Proposed",
+    "url": "https://mtor-atlas.org/relation/PQR620-EPILEPSY/",
+    "api_url": "https://mtor-atlas.org/api/v1/relations/PQR620-EPILEPSY.json"
+   }
+  ]
+ }
+}

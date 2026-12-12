@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "yap-taz",
+  "name": "YAP/TAZ",
+  "type": "Gene/Protein",
+  "synonyms": [
+   "YAP",
+   "YAP1",
+   "TAZ",
+   "WWTR1",
+   "Yes-associated protein",
+   "Yorkie"
+  ],
+  "identifiers": {
+   "hgnc": "HGNC:16262",
+   "uniprot": "P46937",
+   "taxon": "NCBITaxon:9606"
+  },
+  "identifiers_status": {
+   "state": "present",
+   "scope": "single",
+   "reason": null
+  },
+  "description": "Transcriptional co-activators of the Hippo pathway, and the place where mTOR meets Hippo in this Atlas. In TSC1/TSC2-null mouse and human cells YAP protein accumulates because mTOR hyperactivity impairs its degradation by the autophagosome-lysosome system, rather than because more of it is made; lowering YAP genetically or with verteporfin reduces proliferation and induces apoptosis in those cells, and shrinks the renal lesions of mosaic Tsc1-knockout mice (LIA2014). Mouse and cell evidence, with immunohistochemistry on human angiomyolipoma samples as the human arm.",
+  "study_count": 1,
+  "relation_count": 0,
+  "page_status": {
+   "state": "data-only",
+   "reason": "By design: fewer than three linked studies and not a node on the pathway map, so no page is generated. The record is still served here and in the bulk exports."
+  },
+  "url": null,
+  "api_url": "https://mtor-atlas.org/api/v1/entities/yap-taz.json",
+  "description_beginner": "A growth switch that normally gets cleared away when the cell does not need it. The cell's own recycling system, autophagy, breaks it down, and mTOR holds that recycling back. So when mTOR is stuck on, as it is in tuberous sclerosis, this switch piles up and keeps the cells dividing. Shown in mice and in cells.",
+  "reading_levels": null,
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "LIA2014",
+    "title": "Regulation of YAP by mTOR and autophagy reveals a therapeutic target of tuberous sclerosis complex",
+    "authors": "Liang N; Zhang C; Dill P; Panasyuk G; Pion D; Koka V; Gallazzini M; Olson EN; Lam H; Henske EP; Dong Z; Apte U; Pallet N; Johnson RL; Terzi F; Kwiatkowski DJ; Scoazec JY; Martignoni G; Pende M",
+    "year": 2014,
+    "journal": "Journal of Experimental Medicine",
+    "doi": "10.1084/jem.20140341",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "25288394",
+    "pmcid": "PMC4203941",
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Animal",
+    "model_system": "Mouse; mouse and human cells; human angiomyolipoma samples",
+    "peer_reviewed": true,
+    "finding": "Mice with patchy (mosaic) loss of Tsc1 developed renal mesenchymal lesions resembling the PEComas of TSC patients, and the growth regulator YAP accumulated in the mutant cells. The accumulation came from impaired degradation of YAP by the autophagosome-lysosome system under mTOR hyperactivity, rather than from increased synthesis. Lowering YAP, either with verteporfin (100 mg/kg i.p. every other day for 10 days) or by deleting one Yap allele, reduced the kidney-to-body-weight ratio by about half, cut proliferation of the lesions and induced apoptosis.",
+    "url": "https://mtor-atlas.org/study/LIA2014/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/LIA2014.json"
+   }
+  ],
+  "relations": []
+ }
+}

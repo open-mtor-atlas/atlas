@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "ROC2012",
+  "title": "The transcription factor TFEB links mTORC1 signaling to transcriptional control of lysosome homeostasis",
+  "authors": "Roczniak-Ferguson A; Petit CS; Froehlich F; Qian S; Ky J; Angarola B; Walther TC; Ferguson SM",
+  "year": 2012,
+  "journal": "Science Signaling",
+  "doi": "10.1126/scisignal.2002790",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "22692423",
+  "pmcid": "PMC3437338",
+  "evidence": {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Mammalian cells",
+  "peer_reviewed": true,
+  "finding": "TFEB is the master switch for genes that build lysosomes and the autophagy machinery. This paper showed how mTORC1 keeps it off. At the lysosome, mTORC1 phosphorylates TFEB on serine 211, and 14-3-3 proteins then bind TFEB and hold it in the cytoplasm. When lysosomes stop working, when cells are starved or when mTOR is blocked with Torin1, the phosphate is lost, 14-3-3 lets go and TFEB moves into the nucleus. Mutating serine 211 alone sent much more TFEB into the nucleus. The related factors MITF and TFE3 behaved the same way. Boundary: cultured cells. Rapamycin reproduced the effect less well than Torin1, a reminder that rapamycin does not block every mTORC1 target (see THO2009).",
+  "url": "https://mtor-atlas.org/study/ROC2012/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/ROC2012.json",
+  "abstract_excerpt": "Lysosomes are the major cellular site for clearance of defective organelles and digestion of internalized material. Demand on lysosomal capacity can vary greatly, and lysosomal function must be adjusted to maintain cellular homeostasis. Here, we identified an interaction between the lysosome-localized mechanistic target of rapamycin complex 1 (mTORC1) and the transcription factor TFEB, which promotes lysosome biogenesis.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Genetic/pharmacologic (mTORC1/TFEB)",
+   "target": "mTORC1 / TFEB",
+   "species": "Mammalian cells",
+   "effect": "mTORC1 controls TFEB to transcriptionally regulate lysosome biogenesis and homeostasis"
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "lysosomal-biogenesis",
+    "name": "Lysosomal biogenesis",
+    "type": "Biological process"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "MTORC1-TFEB",
+    "TFEB-AUTOPHAGY",
+    "TFEB-LYSOBIO"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "ATK2026",
+   "SAR2009",
+   "SET2011",
+   "SET2012"
+  ]
+ }
+}

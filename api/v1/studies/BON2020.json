@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "BON2020",
+  "title": "mTOR and S6K1 drive polycystic kidney by the control of Afadin-dependent oriented cell division",
+  "authors": "Bonucci M; Kuperwasser N; Barbe S; Koka V; de Villeneuve D; Zhang C; Srivastava N; Jia X; Stokes MP; Bienaime F; Verkarre V; Lopez JB; Jaulin F; Pontoglio M; Terzi F; Delaval B; Piel M; Pende M",
+  "year": 2020,
+  "journal": "Nature Communications",
+  "doi": "10.1038/s41467-020-16978-z",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "32581239",
+  "pmcid": "PMC7314806",
+  "evidence": {
+   "code": "A",
+   "label": "Animal model",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Animal",
+  "model_system": "Mouse; human kidney surgical samples",
+  "peer_reviewed": true,
+  "finding": "Deleting Tsc1 in mouse kidney tubules caused overgrowth and cysts, with the kidney-to-body-weight ratio 14-fold above wild type at postnatal day 90. Also deleting S6k1 blunted the overgrowth and sharply reduced the cystic index and plasma urea, yet left the more than 20-fold rise in tubular cell proliferation unchanged, so the kidneys grew large without becoming cystic. Phosphoproteomics identified Afadin, a cell-cell junction protein that couples adhesion to spindle orientation, as a direct S6K1 substrate, and in Tsc1-mutant cells Afadin was mislocalised to the apical surface. This separates cyst formation from hyperproliferation downstream of mTORC1 and places S6K1 on the oriented-cell-division arm.",
+  "url": "https://mtor-atlas.org/study/BON2020/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/BON2020.json",
+  "abstract_excerpt": "mTOR activation is essential and sufficient to cause polycystic kidneys in Tuberous Sclerosis Complex (TSC) and other genetic disorders. In disease models, a sharp increase of proliferation and cyst formation correlates with a dramatic loss of oriented cell division (OCD). We find that OCD distortion is intrinsically due to S6 kinase 1 (S6K1) activation. The concomitant loss of S6K1 in Tsc1-mutant mice restores OCD but does not decrease hyperproliferation, leading to non-cystic harmonious hyper growth of kidneys.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Genetic (kidney-specific Tsc1 deletion; germline S6k1 knockout)",
+   "target": "mTORC1 / S6K1 / Afadin",
+   "species": "Mouse (Ksp-Cre; Tsc1 flox, with and without S6k1 knockout); mouse kidney extracts; human kidney surgical samples from TSC and non-TSC patients",
+   "effect": "S6K1 activation downstream of mTORC1 distorts oriented cell division through Afadin phosphorylation and is required for cyst formation, but not for the hyperproliferation, in Tsc1-null kidneys",
+   "dose": "not stated (genetic study)",
+   "sample_size": "Kidney/body weight at P90: n = 12 Tsc1 f/f, n = 17 Ksp-Cre;Tsc1 f/f, n = 12 Ksp-Cre;Tsc1 f/f;S6k1-/-. Cystic index n = 3 mice per group; plasma urea n = 3-4 per group.",
+   "effect_size": "Kidney-to-body-weight ratio in Ksp-Cre;Tsc1 f/f mice was 14-fold greater than wild type at P90 and was blunted by S6k1 deletion, with a sharply reduced cystic index; tubular proliferation rose more than 20-fold with Tsc1 deletion and was not changed by S6k1 inactivation.",
+   "limitations": "The epistasis rests on a germline S6k1 knockout, so it does not test whether blocking S6K1 after cysts have formed reverses them. The authors note that rapamycin derivatives blunted angiomyolipoma growth in TSC patients while results in ADPKD trials were moderate or negative; the human arm here is a comparison of Afadin phosphorylation in surgical samples, not a treatment study."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "tsc1-tsc2",
+    "name": "TSC1/TSC2",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "polycystic-kidney",
+    "name": "Polycystic kidney",
+    "type": "Disease"
+   },
+   {
+    "id": "tuberous-sclerosis-complex",
+    "name": "Tuberous sclerosis complex",
+    "type": "Disease"
+   },
+   {
+    "id": "afadin",
+    "name": "Afadin",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "s6k1",
+    "name": "S6K1",
+    "type": "Gene/Protein"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "MTORC1-S6K1",
+    "TSC-MTORC1"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "LIA2014",
+   "KWI2002",
+   "BAT2013",
+   "BOR2020"
+  ]
+ }
+}

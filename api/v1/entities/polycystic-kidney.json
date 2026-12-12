@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "polycystic-kidney",
+  "name": "Polycystic kidney",
+  "type": "Disease",
+  "synonyms": [
+   "PKD",
+   "polycystic kidney disease",
+   "ADPKD",
+   "renal cysts",
+   "cystogenesis",
+   "polycystosis"
+  ],
+  "identifiers": null,
+  "identifiers_status": {
+   "state": "not-applicable",
+   "scope": null,
+   "reason": "Gene and protein identifiers do not apply to the type \"Disease\"."
+  },
+  "description": "A kidney filled with cysts, and a shared endpoint of several genetic diseases that converge on mTORC1 activation: tuberous sclerosis complex, autosomal dominant polycystic kidney disease, type I oral-facial-digital syndrome and Birt-Hogg-Dube syndrome. Mouse genetics can separate the cysts from the overgrowth that accompanies them: deleting S6k1 in Tsc1-null kidneys abolished the cysts and restored oriented cell division while the more than twentyfold rise in tubular proliferation remained (BON2020), and lowering YAP reduced kidney size and polycystosis in mosaic Tsc1-knockout mice (LIA2014). What the Atlas holds here is mouse evidence; human trial evidence for mTOR inhibition in cystic kidney disease sits with the everolimus and sirolimus studies linked to tuberous sclerosis complex and renal angiomyolipoma.",
+  "study_count": 2,
+  "relation_count": 0,
+  "page_status": {
+   "state": "data-only",
+   "reason": "By design: fewer than three linked studies and not a node on the pathway map, so no page is generated. The record is still served here and in the bulk exports."
+  },
+  "url": null,
+  "api_url": "https://mtor-atlas.org/api/v1/entities/polycystic-kidney.json",
+  "description_beginner": "A kidney filled with fluid-filled sacs instead of working tissue. Several different inherited faults end up here, and they share one thing: mTORC1 left switched on. Mouse work shows the cysts and the extra cell division are two separate consequences - take away S6K1 and the kidney still grows too much, but stops making cysts.",
+  "reading_levels": null,
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "BON2020",
+    "title": "mTOR and S6K1 drive polycystic kidney by the control of Afadin-dependent oriented cell division",
+    "authors": "Bonucci M; Kuperwasser N; Barbe S; Koka V; de Villeneuve D; Zhang C; Srivastava N; Jia X; Stokes MP; Bienaime F; Verkarre V; Lopez JB; Jaulin F; Pontoglio M; Terzi F; Delaval B; Piel M; Pende M",
+    "year": 2020,
+    "journal": "Nature Communications",
+    "doi": "10.1038/s41467-020-16978-z",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "32581239",
+    "pmcid": "PMC7314806",
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Animal",
+    "model_system": "Mouse; human kidney surgical samples",
+    "peer_reviewed": true,
+    "finding": "Deleting Tsc1 in mouse kidney tubules caused overgrowth and cysts, with the kidney-to-body-weight ratio 14-fold above wild type at postnatal day 90. Also deleting S6k1 blunted the overgrowth and sharply reduced the cystic index and plasma urea, yet left the more than 20-fold rise in tubular cell proliferation unchanged, so the kidneys grew large without becoming cystic. Phosphoproteomics identified Afadin, a cell-cell junction protein that couples adhesion to spindle orientation, as a direct S6K1 substrate, and in Tsc1-mutant cells Afadin was mislocalised to the apical surface. This separates cyst formation from hyperproliferation downstream of mTORC1 and places S6K1 on the oriented-cell-division arm.",
+    "url": "https://mtor-atlas.org/study/BON2020/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/BON2020.json"
+   },
+   {
+    "sid": "LIA2014",
+    "title": "Regulation of YAP by mTOR and autophagy reveals a therapeutic target of tuberous sclerosis complex",
+    "authors": "Liang N; Zhang C; Dill P; Panasyuk G; Pion D; Koka V; Gallazzini M; Olson EN; Lam H; Henske EP; Dong Z; Apte U; Pallet N; Johnson RL; Terzi F; Kwiatkowski DJ; Scoazec JY; Martignoni G; Pende M",
+    "year": 2014,
+    "journal": "Journal of Experimental Medicine",
+    "doi": "10.1084/jem.20140341",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "25288394",
+    "pmcid": "PMC4203941",
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Animal",
+    "model_system": "Mouse; mouse and human cells; human angiomyolipoma samples",
+    "peer_reviewed": true,
+    "finding": "Mice with patchy (mosaic) loss of Tsc1 developed renal mesenchymal lesions resembling the PEComas of TSC patients, and the growth regulator YAP accumulated in the mutant cells. The accumulation came from impaired degradation of YAP by the autophagosome-lysosome system under mTOR hyperactivity, rather than from increased synthesis. Lowering YAP, either with verteporfin (100 mg/kg i.p. every other day for 10 days) or by deleting one Yap allele, reduced the kidney-to-body-weight ratio by about half, cut proliferation of the lesions and induced apoptosis.",
+    "url": "https://mtor-atlas.org/study/LIA2014/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/LIA2014.json"
+   }
+  ],
+  "relations": []
+ }
+}

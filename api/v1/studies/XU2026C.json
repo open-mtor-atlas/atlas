@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "XU2026C",
+  "title": "Purine metabolite accumulation suppresses mTORC1 through the TUFM-RHEB axis.",
+  "authors": "Xu Y; Fang H; Chen Y; Lin Y; Sun H; Kirschner-Schwabe R; Jeanette BM; Zhou BS; Li H",
+  "year": 2026,
+  "journal": "Cell Death and Differentiation",
+  "doi": "10.1038/s41418-026-01905-4",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "42999019",
+  "pmcid": null,
+  "evidence": {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Cells with gain-of-function PRPS1 mutations (model of intracellular purine accumulation)",
+  "peer_reviewed": true,
+  "finding": "A metabolic input to Rheb: when purines pile up inside the cell, mTORC1 signalling goes down. Using gain-of-function PRPS1 mutations as a model, the authors found that deoxyguanosine (dG) in particular suppresses mTORC1. They identify elongation factor Tu (TUFM) as a Rheb regulator that stabilises its GTP/GDP binding; dG raises Rheb phosphorylation at Ser130, which releases both TUFM and the bound nucleotide, lowering Rheb activity. Blocking xanthine dehydrogenase/oxidase, another route to purine build-up, gave the same loss of TUFM binding and mTORC1 suppression. Cell work; the abstract reports no tissue or animal data.",
+  "url": "https://mtor-atlas.org/study/XU2026C/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/XU2026C.json",
+  "abstract_excerpt": "Purine homeostasis is essential for numerous cellular processes. Although purine metabolite accumulation occurs in various pathological and therapeutic contexts, the cellular consequences and underlying mechanisms remain poorly understood. In this study, we utilized gain-of-function mutations in phosphoribosylpyrophosphate synthetase 1 (PRPS1) as a model of intracellular purine accumulation and discovered that elevated purines-particularly deoxyguanosine (dG)-suppressed the mTORC1 signaling pathway.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "PRPS1 gain-of-function mutations; deoxyguanosine; xanthine dehydrogenase/oxidase inhibition",
+   "target": "RHEB (Ser130 phosphorylation) / TUFM / mTORC1",
+   "species": "Cultured cells",
+   "effect": "Purine (dG) accumulation lowers RHEB activity by releasing TUFM and guanine nucleotides from RHEB, suppressing mTORC1 signalling"
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "nucleotide-synthesis",
+    "name": "Nucleotide synthesis",
+    "type": "Biological process"
+   },
+   {
+    "id": "rheb",
+    "name": "Rheb",
+    "type": "Gene/Protein"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "RHEB-MTORC1"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "ALI2020",
+   "ALI2022",
+   "BEN2013",
+   "BEN2016"
+  ]
+ }
+}

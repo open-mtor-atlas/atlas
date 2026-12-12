@@ -1,0 +1,84 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "9840c5ec12204fd8cd32dafef274ff66d13e77cf49eb7799fc152d084f6ed0b3",
+  "corpus_snapshot": "2026-12-12T09:36:19+0100",
+  "source_commit": "b71fe1053c95c74426beb7e65aec8eae84e59d0b",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "DOK2011",
+  "title": "A conserved coatomer-related complex containing Sec13 and Seh1 dynamically associates with the vacuole in Saccharomyces cerevisiae",
+  "authors": "Dokudovskaya S; Waharte F; Schlessinger A; Pieper U; Devos DP; Cristea IM; Williams R; Salamero J; Chait BT; Sali A; Field MC; Rout MP; Dargemont C",
+  "year": 2011,
+  "journal": "Molecular & Cellular Proteomics",
+  "doi": "10.1074/mcp.M110.006478",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "21454883",
+  "pmcid": "PMC3108837",
+  "evidence": {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Yeast (Saccharomyces cerevisiae): affinity purification of Protein A-tagged subunits with mass spectrometry, GFP localization and TIRF microscopy, deletion mutants; structural prediction",
+  "peer_reviewed": true,
+  "finding": "This paper found the yeast SEA complex: eight proteins (Sea1-Sea4, Seh1, Sec13, Npr2, Npr3) pulled out together from yeast cells and identified by mass spectrometry. Tagged with GFP, the subunits sat on the outside of the vacuole membrane (the yeast lysosome) and moved there as small, blinking dots. Their predicted shapes resemble membrane coat and tethering complexes (COPI, COPII, the nuclear pore, HOPS/CORVET). Cells lacking Sea2 and Sea4 were more sensitive to rapamycin and survived nitrogen starvation worse, and loss of Npr2 or Npr3 disturbed autophagy. Two years later the same proteins turned out to have human counterparts that form GATOR1 and GATOR2 (BAR2013), and the yeast Iml1/Sea1-Npr2-Npr3 part was shown to switch TORC1 off (PAN2013). Boundary: yeast only; the paper did not measure TORC1 activity itself, and its link to TORC1 rests on earlier Npr2/Npr3 work. The proteins are scarce (a few hundred copies per cell), so the localization data are partial.",
+  "url": "https://mtor-atlas.org/study/DOK2011/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/DOK2011.json",
+  "abstract_excerpt": "The presence of multiple membrane-bound intracellular compartments is a major feature of eukaryotic cells. Many of the proteins required for formation and maintenance of these compartments share an evolutionary history. Here, we identify the SEA (Seh1-associated) protein complex in yeast that contains the nucleoporin Seh1 and Sec13, the latter subunit of both the nuclear pore complex and the COPII coating complex. The SEA complex also contains Npr2 and Npr3 proteins (upstream regulators of TORC1 kinase) and four previously uncharacterized proteins (Sea1-Sea4).",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Biochemical/genetic (affinity purification, deletion mutants)",
+   "target": "SEA complex (yeast GATOR1/GATOR2 counterpart)",
+   "species": "Yeast",
+   "effect": "Identified the SEA complex on the yeast vacuole membrane, the complex later recognised as the yeast counterpart of GATOR1/GATOR2",
+   "limitations": "Yeast only; TORC1 activity not measured in this paper; low-abundance proteins, partial colocalisation; homology inferred partly from structural prediction."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "gator2",
+    "name": "GATOR2",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "gator1",
+    "name": "GATOR1",
+    "type": "Pathway/Complex"
+   }
+  ],
+  "relations": {
+   "supports": [],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "BAR2013",
+   "CHA2016",
+   "JAN2025",
+   "SANG2026"
+  ]
+ }
+}
