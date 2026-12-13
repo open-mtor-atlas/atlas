@@ -33,6 +33,14 @@
  },
  {
   "severity": "WARN",
+  "rule": "R2 observational-missing-caveat",
+  "where": "study:ALF2014",
+  "excerpt": "A second family with a truncating TBC1D7 mutation (p.R7TfsX21). Besides macrocephaly and mild intellectual disability the sisters had osteoarticular, behavioural and other features. Patient cells showed higher 4E-BP1 phosphorylation and delayed initiation of autophagy. Boundary: worked from the abst",
+  "message": "Observational study with no confounding/association caveat in the text.",
+  "suggested": "Add: 'observational; confounding by indication not excluded'."
+ },
+ {
+  "severity": "WARN",
   "rule": "R3b unscoped-causal-claim",
   "where": "study:VEL2026",
   "excerpt": "Comparing caloric restriction (CR, one meal/day) to a fasting-refeeding-fasting (FRF) regimen with matched food intake and fasting duration, CR engages anticipatory, circadian-clock-aligned metabolic control (hepatic mTOR signaling, ketogenesis, metabolic gene coordination), whereas FRF responses tr",
@@ -73,6 +81,14 @@
  },
  {
   "severity": "WARN",
+  "rule": "R2 observational-missing-caveat",
+  "where": "study:CAP2013",
+  "excerpt": "Homozygosity mapping and exome sequencing found a TBC1D7 frameshift (p.Y180fsX1) that abolished TBC1D7 expression. Patient cells showed increased mTORC1 signalling. Affected siblings had intellectual disability and megalencephaly but none of the other typical features of tuberous sclerosis complex.",
+  "message": "Observational study with no confounding/association caveat in the text.",
+  "suggested": "Add: 'observational; confounding by indication not excluded'."
+ },
+ {
+  "severity": "WARN",
   "rule": "R3 mechanistic-as-clinical",
   "where": "study:BAR2023",
   "excerpt": "In 17 healthy pet dogs, 6 months of low-dose rapamycin (0.025 mg/kg, three times a week) caused no clinically significant adverse events. Echocardiography, however, showed NO statistically significant difference from placebo at 6 or 12 months, so the heart benefit hinted at in the earlier 10-week tr",
@@ -105,30 +121,6 @@
  },
  {
   "severity": "WARN",
-  "rule": "R15 entity-citation",
-  "where": "entity:alpha-synuclein (SNCA).desc",
-  "excerpt": "ARI2015",
-  "message": "Popis entity cituje studii, ktera mezi studiemi teto entity neni (ARI2015: Lysosomal mTORC2/PHLPP1/Akt regulate chaperone-mediated autophagy).",
-  "suggested": "Overit, ze citace patri k tvrzeni; jinak ji zmenit na spravne SID nebo studii k entite pripojit."
- },
- {
-  "severity": "WARN",
-  "rule": "R15 entity-citation",
-  "where": "entity:LYCHOS (GPR155).desc",
-  "excerpt": "CAS2017",
-  "message": "Popis entity cituje studii, ktera mezi studiemi teto entity neni (CAS2017: Lysosomal cholesterol activates mTORC1 via an SLC38A9-Niemann-Pick C1 ).",
-  "suggested": "Overit, ze citace patri k tvrzeni; jinak ji zmenit na spravne SID nebo studii k entite pripojit."
- },
- {
-  "severity": "WARN",
-  "rule": "R15 entity-citation",
-  "where": "entity:FLCN / FNIP1/2.desc",
-  "excerpt": "NAP2020",
-  "message": "Popis entity cituje studii, ktera mezi studiemi teto entity neni (NAP2020: A substrate-specific mTORC1 pathway underlies Birt-Hogg-Dubé syndrome.).",
-  "suggested": "Overit, ze citace patri k tvrzeni; jinak ji zmenit na spravne SID nebo studii k entite pripojit."
- },
- {
-  "severity": "WARN",
   "rule": "R16 doi-without-pmid",
   "where": "studies_baked.json",
   "excerpt": "MUT2026, TAN2024, THE2026",
@@ -138,17 +130,17 @@
  {
   "severity": "WARN",
   "rule": "R10 code-not-in-supporting-list",
-  "where": "gap:H11",
-  "excerpt": "GAN2009, HOS2009, KIM2011, NAZ2013",
-  "message": "Study code(s) GAN2009, HOS2009, KIM2011, NAZ2013 appear in the gap's text but not in its Supporting_Studies list.",
-  "suggested": "Add the code(s) to Supporting_Studies, or remove the in-text citation."
- },
- {
-  "severity": "WARN",
-  "rule": "R10 code-not-in-supporting-list",
   "where": "gap:H7",
   "excerpt": "KAH2000",
   "message": "Study code(s) KAH2000 appear in the gap's text but not in its Supporting_Studies list.",
   "suggested": "Add the code(s) to Supporting_Studies, or remove the in-text citation."
+ },
+ {
+  "severity": "WARN",
+  "rule": "R13 null-result-as-support",
+  "where": "edge:RAPA-LONGEVITY",
+  "excerpt": "MIL2011",
+  "message": "MIL2011 is filed as Negative_result but is cited as SUPPORTING RAPA-LONGEVITY (sign: activates).",
+  "suggested": "If one arm supports the edge and another contradicts it, add MIL2011 to Conflicting_Studies as well."
  }
 ]
