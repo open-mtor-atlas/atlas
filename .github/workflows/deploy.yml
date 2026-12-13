@@ -131,7 +131,10 @@ jobs:
       - name: Zavislosti
         if: steps.check.outputs.run == 'true'
         run: |
-          py -m pip install --disable-pip-version-check pillow numpy scipy scikit-learn python-docx tzdata || exit /b 1
+          py -0p
+          py -m pip install -q --disable-pip-version-check pillow numpy scipy scikit-learn python-docx tzdata || exit /b 1
+          python -m pip install -q --disable-pip-version-check pillow numpy scipy scikit-learn python-docx tzdata || exit /b 1
+          py -c "import sys, zoneinfo; zoneinfo.ZoneInfo('Europe/Prague'); print('py OK', sys.executable)" || exit /b 1
           cd Atlas_v2 && npm ci || exit /b 1
 
       - name: Git identita a vetev gh-pages
