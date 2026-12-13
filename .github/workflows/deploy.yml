@@ -8,7 +8,7 @@
 #  KDY NASAZUJE
 #    - rucne: Actions -> "Deploy Atlas" -> Run workflow
 #      (volba force=true nasadi i bez zmen)
-#    - cron (ZATIM VYPNUTY, viz nize): jen kdyz se za poslednich
+#    - cron denne 06:00 Praha: jen kdyz se za poslednich
 #      26 h zmenil zaznam v Airtable nebo commit v atlas-v2
 #    - push do main od cloveka nebo od Clauda (PR merge).
 #      Push, ktery udela sam tenhle workflow pres GITHUB_TOKEN,
@@ -39,11 +39,12 @@ on:
     paths-ignore:
       - "**.md"
       - ".github/workflows/mcp-registry.yml"
-  # Zapnout az po prvnim uspesnem rucnim behu a az bude vypnuta
-  # uloha "mTOR Atlas auto deploy 2" v Planovaci na HW-535.
-  # 06:40 UTC = 07:40 Praha v zime (v lete 08:40).
-  # schedule:
-  #   - cron: "40 6 * * *"
+  # Zapnuto 2026-12-13 po prvnim uspesnem nasazeni z cloudu (beh 7).
+  # Uloha "mTOR Atlas auto deploy 2" v Planovaci na HW-535 ma byt vypnuta.
+  # 05:00 UTC = 06:00 Praha v zime (v lete 07:00). GitHub muze cron
+  # spustit i o nekolik minut pozdeji.
+  schedule:
+    - cron: "0 5 * * *"
 
 permissions:
   contents: write
