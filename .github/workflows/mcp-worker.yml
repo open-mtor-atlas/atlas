@@ -1,0 +1,80 @@
+# ============================================================
+#  mcp-worker.yml - nasazeni MCP serveru (Cloudflare Worker)
+#
+#  Nahrazuje rucni "npx wrangler deploy" z HW-535. Worker si data
+#  bere za behu z https://mtor-atlas.org/api/v1, takze se nasazuje
+#  jen pri zmene kodu v mcp/ (push do main), nebo rucne:
+#  Actions -> "Deploy MCP worker" -> Run workflow.
+#
+#  Postup: testy (test-build, test-lib, Worker in-process proti
+#  zivym datum) -> wrangler deploy -> smoke test proti nasazene
+#  URL. Kdyz testy spadnou, nic se nenasadi.
+#
+#  POTREBNE SECRETY (Settings -> Secrets and variables -> Actions):
+#    CLOUDFLARE_API_TOKEN   Cloudflare API token, sablona
+#                           "Edit Cloudflare Workers", jen ucet Atlasu
+#  Secrety Workeru (ANALYTICS_TOKEN, USAGE_SALT) zustavaji v Cloudflare,
+#  wrangler deploy je nemeni.
+#
+#  Zverejneni npm balicku a MCP Registry je zvlast (mcp-registry.yml).
+# ============================================================
+name: Deploy MCP worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "mcp/*.js"
+      - "mcp/package.json"
+      - "mcp/package-lock.json"
+      - "mcp/worker/**"
+      - ".github/workflows/mcp-worker.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 28737ccd742e4db6af4ea76764219a6f
+      MCP_URL: https://mtor-atlas-mcp.mtor-atlas.workers.dev/mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+
+      - name: Zavislosti (SDK sdileny s npm balickem)
+        working-directory: mcp
+        run: npm ci
+
+      - name: Testy pred nasazenim
+        working-directory: mcp
+        run: |
+          node test-build.js
+          node test-lib.js
+          node test.js --worker
+
+      - name: wrangler deploy
+        working-directory: mcp/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npm install --no-audit --no-fund
+          npx wrangler deploy
+
+      - name: Smoke test nasazeneho serveru
+        working-directory: mcp
+        run: |
+          sleep 10
+          node test.js --url "$MCP_URL"
