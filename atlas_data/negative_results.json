@@ -80,6 +80,86 @@
    "relation_role": "conflicting_study",
    "null_edge": false,
    "reason": "Recorded as conflicting evidence on RAPA-LONGEVITY, not as a no-effect edge. The edge's support is mouse lifespan at low or intermittent doses in healthy animals; this is human observational data at immunosuppressive doses, in people on other immunosuppressants who entered the cohort by surviving twelve months after transplant. It bounds how far the mouse result reaches into people, and a no-effect sign would read as a tested-and-null pathway step, which a confounded registry comparison cannot establish."
+  },
+  {
+   "sid": "HUT2014",
+   "tested_claim": "Second-line temsirolimus after progression on sunitinib prolongs progression-free survival in metastatic renal cell carcinoma compared with sorafenib.",
+   "model": "Humans, randomised phase III trial (INTORSECT), metastatic renal cell carcinoma progressing on sunitinib (n=512), temsirolimus 25 mg IV weekly vs sorafenib 400 mg twice daily",
+   "endpoint": "Progression-free survival 4.3 vs 3.9 months (HR 0.87, 95% CI 0.71 to 1.07, p=0.19); overall survival shorter on temsirolimus, 12.3 vs 16.6 months (HR 1.31, 95% CI 1.05 to 1.63, p=0.01).",
+   "relation": "TEM-RCC",
+   "relation_role": "conflicting_study",
+   "null_edge": false,
+   "reason": "Recorded as conflicting evidence on TEM-RCC. The edge's support (HUD2007) is first-line treatment of poor-prognosis disease against interferon; this trial is second-line, after sunitinib, against an active drug. It narrows where the edge applies rather than showing that temsirolimus has no effect on renal cancer, and a comparison between two active drugs cannot carry a no-effect sign."
+  },
+  {
+   "sid": "CHI2009",
+   "tested_claim": "Raising FOXO1 in skeletal muscle extends lifespan in mice.",
+   "model": "Mouse, transgenic overexpression of FOXO1 in skeletal muscle, compared with wild-type littermates",
+   "endpoint": "Lifespan was similar to wild-type littermates; the muscles atrophied and Gadd45a and glutamine synthase rose, while S6K and 4E-BP1 phosphorylation did not change.",
+   "relation": "FOXO-LONGEVITY",
+   "relation_role": "conflicting_study",
+   "null_edge": false,
+   "reason": "Recorded as conflicting evidence on FOXO-LONGEVITY, not as a no-effect edge. The study raised one FOXO isoform in one tissue; it does not test FOXO activity in other tissues or FOXO3, which carries the human longevity association. A tissue-restricted null bounds the edge; it does not show that the link is absent."
+  },
+  {
+   "sid": "GEO2020",
+   "tested_claim": "Single-agent everolimus produces PSA responses in men with metastatic castration-resistant prostate cancer.",
+   "model": "Humans, single-arm phase II trial, heavily pretreated metastatic castration-resistant prostate cancer (n=35 enrolled, 32 evaluable), everolimus 10 mg daily, paired metastatic biopsies",
+   "endpoint": "No confirmed PSA response (trial closed for futility); median progression-free survival 3.6 months. Biopsies showed consistent inhibition of pS6, yet the proliferation marker Ki-67 rose on treatment.",
+   "relation": "MTORC1-PROSTATE",
+   "relation_role": "conflicting_study",
+   "null_edge": false,
+   "reason": "Recorded as conflicting evidence on MTORC1-PROSTATE. The drug reached its target (pS6 fell in the tumour) and the tumour still grew, which argues against mTORC1 as the driver this edge describes in late-stage disease. It is one small single-arm trial in heavily pretreated men, so it marks the edge as contested rather than establishing a tested-and-null link."
+  },
+  {
+   "sid": "GER2020",
+   "tested_claim": "Two weeks of brain-penetrant mTORC1/2 inhibition (PQR620) or PI3K/mTORC1/2 inhibition (PQR530) after status epilepticus prevents or modifies the later development of epilepsy.",
+   "model": "Mouse, intrahippocampal kainate model of acquired epilepsy; PQR620 or PQR530 for 2 weeks after status epilepticus, continuous video-EEG from 6 weeks after treatment ended",
+   "endpoint": "Incidence and frequency of spontaneous seizures unchanged, although hippocampal PI3K/Akt/mTOR activation was suppressed; treated mice showed less anxiety-related behaviour.",
+   "relation": "PQR620-EPILEPSY",
+   "relation_role": "conflicting_study",
+   "null_edge": false,
+   "reason": "Recorded as conflicting evidence on PQR620-EPILEPSY. Target engagement was shown and seizures did not change, but this is one acquired-epilepsy model with one treatment window, and the anxiety result points to a partial disease-modifying effect. That limits the edge to the models where it was shown; it is not a tested-and-null link for epilepsy as a whole."
+  },
+  {
+   "sid": "MAT2012",
+   "tested_claim": "Calorie restriction started in young or older rhesus monkeys improves survival.",
+   "model": "Rhesus monkey (Macaca mulatta), National Institute on Aging study, calorie restriction started at young or older age",
+   "endpoint": "Survival was not improved, although health benefits of calorie restriction were documented.",
+   "relation": "CR-LONGEVITY",
+   "relation_role": "conflicting_study",
+   "null_edge": false,
+   "reason": "Recorded as conflicting evidence on CR-LONGEVITY. The NIA and Wisconsin primate studies disagreed on survival, and the later joint analysis (MAT2017) traced much of the difference to study design, diet composition and the control animals' own intake. The null survival result in this cohort is part of that reconciliation, not evidence that calorie restriction has no effect on primate lifespan."
+  },
+  {
+   "sid": "MOE2025",
+   "tested_claim": "Once-weekly low-dose rapamycin for 48 weeks reduces visceral fat in healthy adults aged 50 to 85.",
+   "model": "Humans, randomised placebo-controlled trial (PEARL), ages 50 to 85, compounded rapamycin 5 or 10 mg once a week for 48 weeks (114 completed)",
+   "endpoint": "Visceral adiposity on DXA, the primary endpoint, did not change. Secondary results (lean mass and self-reported pain in women on 10 mg) rest on small subgroups.",
+   "relation": null,
+   "relation_role": null,
+   "null_edge": false,
+   "reason": "A null primary endpoint for a drug against a body-composition outcome in people, not a tested link between two mapped pathway nodes, so there is no edge that could carry a no-effect sign. The compounded capsules reached about a third of the blood level of the commercial drug, so the trial also cannot show that rapamycin at standard exposure has no effect."
+  },
+  {
+   "sid": "SAX2026",
+   "tested_claim": "24 weeks of everolimus improves neuropsychological function in people with tuberous sclerosis complex.",
+   "model": "Humans, multicentre randomised placebo-controlled trial (TRON), tuberous sclerosis complex, ages 16 to 60 (n=38 randomised 2:1 everolimus to placebo)",
+   "endpoint": "Responder rates for neuropsychological improvement were similar on everolimus and placebo (87% vs 75%), pointing to large practice or placebo effects; adverse events were more frequent on everolimus (88% vs 61.5%).",
+   "relation": null,
+   "relation_role": null,
+   "null_edge": false,
+   "reason": "Cognition in tuberous sclerosis is not a node of the pathway map, and the tested link (drug to a neuropsychological outcome in patients) is not a step between two mapped nodes. It also does not touch everolimus's established effects on TSC tumours and seizures."
+  },
+  {
+   "sid": "BAR2023",
+   "tested_claim": "Six months of low-dose rapamycin improves cardiac function in healthy middle-aged companion dogs.",
+   "model": "Dogs, client-owned, masked randomised placebo-controlled trial (n=17, ages 6 to 10 years), rapamycin 0.025 mg/kg three times a week for 6 months",
+   "endpoint": "No statistically significant difference from placebo on echocardiography at 6 or 12 months, so the heart benefit seen in the earlier 10-week trial (URF2017) was not reproduced; no clinically significant adverse events.",
+   "relation": null,
+   "relation_role": null,
+   "null_edge": false,
+   "reason": "A small safety-focused trial of a drug against a cardiac outcome in one species, not a tested link between two mapped pathway nodes, so there is no edge that could carry a no-effect sign. With 17 dogs it was not powered to exclude a modest effect."
   }
  ]
 }
