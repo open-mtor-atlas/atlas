@@ -156,6 +156,19 @@ jobs:
           key: indexnow-${{ github.run_id }}
           restore-keys: indexnow-
 
+      # study/ a author/ nejsou v gitu (od 26. 11.), na HW-535 ale lezi
+      # z minuleho buildu. verify_academy.py v deploy.bat bezi PRED
+      # build_pages.py a kontroluje, ze odkazy z Academy na ne existuji.
+      # V cistem checkoutu by tedy spadl. Predbezny build vyrobi stejny
+      # vychozi stav jako na HW-535; deploy_all.bat je pak prepise.
+      - name: Predgenerovat study/ a author/
+        if: steps.check.outputs.run == 'true'
+        working-directory: Oliver biology Cowork
+        run: |
+          py build_pages.py > ..\prebuild.log 2>&1 || (type ..\prebuild.log & exit /b 1)
+          for %%D in (study author) do if not exist %%D\ (echo chybi %%D & exit /b 1)
+          echo study/ a author/ pripraveny
+
       - name: deploy_all.bat
         if: steps.check.outputs.run == 'true'
         working-directory: Oliver biology Cowork
