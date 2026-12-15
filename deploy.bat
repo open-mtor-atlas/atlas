@@ -708,6 +708,34 @@ if not "%LOCAL_BASE_HTML%"=="%REMOTE_NOW_HTML%" (
   exit /b 1
 )
 :skip_html_race_gate
+echo.
+echo === Checking nobody pushed anything at all while this deploy was running ===
+REM  Added 2026-12-15. The index.html gate above only watches index.html. On
+REM  2026-12-15 a deploy started from an Academy push at 15:07, Petr pushed new
+REM  author photos and bios at 15:08, and this run then did `git reset
+REM  origin/main` (index moves to the new commit, working tree stays at the old
+REM  checkout) followed by `git add -u` and `git add atlas_data\author_bios_baked.json`.
+REM  That staged the deletion of six new images and the old bios, and commit
+REM  84d333e silently reverted his commit 97967a9. Any commit on origin/main
+REM  that this build did not start from must therefore stop the deploy. Nothing
+REM  is lost: the push that landed starts its own deploy run, which the
+REM  concurrency group in deploy.yml queues behind this one.
+set "ORIGIN_AHEAD="
+for /f %%A in ('git rev-list --count HEAD..origin/main 2^>nul') do set "ORIGIN_AHEAD=%%A"
+if not defined ORIGIN_AHEAD (
+  echo    WARNING: could not compare HEAD with origin/main - skipping this check.
+  goto :skip_any_race_gate
+)
+if not "%ORIGIN_AHEAD%"=="0" (
+  echo.
+  echo ABORTED: %ORIGIN_AHEAD% new commit^(s^) reached origin/main WHILE this deploy was running.
+  echo Committing now would overwrite them with this build's older copies.
+  echo Nothing was committed or pushed. Re-run deploy.bat; in the cloud the
+  echo deploy queued by that push takes care of it.
+  pause
+  exit /b 1
+)
+:skip_any_race_gate
 
 echo.
 echo === Temporarily renaming colliding untracked files ===
