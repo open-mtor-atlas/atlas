@@ -1935,6 +1935,9 @@ QUIZ_JS = """
         if(v) v.textContent=ok?'Correct':'Not this one';
         if(why){why.hidden=false;}
         answered++; if(ok) right++;
+        try{ if(typeof gtag==='function') gtag('event','quiz_answered',{
+          lesson:location.pathname, q:qz.getAttribute('data-q')||'',
+          where:qz.getAttribute('data-where')||'', correct:ok?'yes':'no'}); }catch(err){}
         if(tally&&answered===total){
           tally.textContent=right+' of '+total+' first time. Nothing here is recorded '+
             '\u2014 the explanations are the point.';
@@ -2407,38 +2410,70 @@ QZ_LEVEL = {"easy": "Warm-up", "medium": "Step up", "hard": "Harder"}
 QZ_LEVEL_REC = {"easy": "beginner", "medium": "student", "hard": "research"}
 
 
-def quiz_block(les):
-    """Tri otazky, lehka -> tezka. Data se validuji uz ve verify_academy.py;
-    tady se jen kresli. Odpoved je v data-answer, protoze fallback <details>
-    ji stejne ukazuje -- tohle neni zkouska, ale kontrola porozumeni."""
+def quiz_question(q, i, where):
+    """Jedna otazka kvizu. `where` (quick|end) jde do data-where kvuli GA4
+    eventu quiz_answered v QUIZ_JS."""
+    out = []
+    lvl = QZ_LEVEL.get(q.get("level"), "Question")
+    rec = QZ_LEVEL_REC.get(q.get("level"), "")
+    rec_badge = ('<span class="ac-qzrec" data-lv="%s">Start here</span>' % rec) if rec else ""
+    out.append('<div class="ac-qz" data-answer="%d" data-q="%d" data-where="%s">'
+               % (q["answer"], i + 1, where))
+    out.append('<p class="ac-qzq"><span class="ac-qzn">Question %d &middot; %s</span>%s%s</p>'
+               % (i + 1, e(lvl), rec_badge, prose(q["prompt"])))
+    out.append('<ul class="ac-qzopts" role="group" aria-label="Answer options">')
+    for j, opt in enumerate(q["options"]):
+        out.append('<li><button type="button" class="ac-qzopt" data-i="%d">'
+                   '<span class="ac-qzkey">%s</span><span>%s</span></button></li>'
+                   % (j, QZ_KEYS[j], prose(opt)))
+    out.append("</ul>")
+    out.append('<p class="ac-qzwhy" hidden><span class="ac-qzverdict"></span>%s</p>'
+               % prose(q["explain"]))
+    # Fallback bez JS: stejna informace, jen na kliknuti do <details>.
+    out.append('<details class="ac-qzfall"><summary>Show the answer</summary>'
+               '<p><strong>%s.</strong> %s</p></details>'
+               % (e("%s \u2014 %s" % (QZ_KEYS[q["answer"]], TAG_RE.sub("", q["options"][q["answer"]]))),
+                  prose(q["explain"])))
+    out.append("</div>")
+    return "".join(out)
+
+
+# Rychla kontrola hned za prvni sekci lekce (15. 12. 2026). GA4 15. 10.-14. 12.:
+# lekce se ctou (mtorc1-vs-mtorc2 ~1,5 min), ale kviz stal az na konci, za
+# Evidence, Work through it a Think, kam skoro nikdo nedocetl. Prvni (lehka)
+# otazka se proto presouva sem; na konci zustavaji zbyle dve. Na strance je
+# kazda otazka dal prave jednou, poradi easy/medium/hard se nemeni.
+def quick_check_block(les):
     qz = les.get("quiz") or []
     if not qz:
         return ""
+    more = len(qz) - 1
+    tail = (' <a href="#quiz">%s more %s at the end of the lesson.</a>'
+            % ("One" if more == 1 else ("Two" if more == 2 else str(more)),
+               "question waits" if more == 1 else "questions wait")) if more > 0 else ""
+    return ('<section class="ac-section ac-quick"><h2 id="quick">Quick check</h2>'
+            '<p>One question on what you have just read. Nothing is recorded.%s</p>'
+            '<div class="ac-quiz">%s</div></section>' % (tail, quiz_question(qz[0], 0, "quick")))
+
+
+def quiz_block(les):
+    """Zbyle otazky (druha a treti), lehci napred. Prvni je v quick_check_block.
+    Data se validuji uz ve verify_academy.py; tady se jen kresli. Odpoved je
+    v data-answer, protoze fallback <details> ji stejne ukazuje -- tohle neni
+    zkouska, ale kontrola porozumeni."""
+    qz = les.get("quiz") or []
+    if not qz:
+        return ""
+    rest = qz[1:]
+    n = len(rest)
+    intro = ("%s more %s, the harder ones. Nothing is recorded and there is no pass mark "
+             "&mdash; the explanation after each answer is the part worth reading."
+             % ("One" if n == 1 else ("Two" if n == 2 else str(n)),
+                "question" if n == 1 else "questions"))
     out = ['<section class="ac-section"><h2 id="quiz">Check yourself</h2>',
-           "<p>Three questions, easiest first. Nothing is recorded and there is no "
-           "pass mark &mdash; the explanation after each answer is the part worth "
-           "reading.</p>", '<div class="ac-quiz">']
-    for i, q in enumerate(qz):
-        lvl = QZ_LEVEL.get(q.get("level"), "Question")
-        rec = QZ_LEVEL_REC.get(q.get("level"), "")
-        rec_badge = ('<span class="ac-qzrec" data-lv="%s">Start here</span>' % rec) if rec else ""
-        out.append('<div class="ac-qz" data-answer="%d">' % q["answer"])
-        out.append('<p class="ac-qzq"><span class="ac-qzn">Question %d &middot; %s</span>%s%s</p>'
-                   % (i + 1, e(lvl), rec_badge, prose(q["prompt"])))
-        out.append('<ul class="ac-qzopts" role="group" aria-label="Answer options">')
-        for j, opt in enumerate(q["options"]):
-            out.append('<li><button type="button" class="ac-qzopt" data-i="%d">'
-                       '<span class="ac-qzkey">%s</span><span>%s</span></button></li>'
-                       % (j, QZ_KEYS[j], prose(opt)))
-        out.append("</ul>")
-        out.append('<p class="ac-qzwhy" hidden><span class="ac-qzverdict"></span>%s</p>'
-                   % prose(q["explain"]))
-        # Fallback bez JS: stejna informace, jen na kliknuti do <details>.
-        out.append('<details class="ac-qzfall"><summary>Show the answer</summary>'
-                   '<p><strong>%s.</strong> %s</p></details>'
-                   % (e("%s \u2014 %s" % (QZ_KEYS[q["answer"]], TAG_RE.sub("", q["options"][q["answer"]]))),
-                      prose(q["explain"])))
-        out.append("</div>")
+           "<p>%s</p>" % intro, '<div class="ac-quiz">']
+    for k, q in enumerate(rest):
+        out.append(quiz_question(q, k + 1, "end"))
     out.append('<p class="ac-qztally" id="acQzTally"></p></div></section>')
     return "".join(out)
 
@@ -2996,6 +3031,9 @@ def lesson_page(les, module, lessons_by_slug, by_sid, ent_url, routes, gaps, pw)
             inner += exercise_card(ex_by_id[s["interactive"]], ctx)
         body.append('<section class="%s"><h2 id="s%d">%s</h2>%s</section>'
                     % (cls, i, e(s["heading"]), inner))
+        if i == 0 and les.get("quiz"):
+            body.append(quick_check_block(les))
+            secs.insert(secs.index(("s0", s["heading"])) + 1, ("quick", "Quick check"))
 
     body.append('<section class="ac-section"><h2 id="evidence">What does the evidence say?</h2>')
     body.append("<p>These are Atlas studies, with the Atlas's own evidence tier. "
