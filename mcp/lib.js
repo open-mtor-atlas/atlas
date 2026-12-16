@@ -390,7 +390,7 @@ export async function searchAuthors(atlas, { query, limit = 20, offset = 0 }) {
     else if (forms.some((f) => f.re.test(x.nc))) scored.push([1, 'corpus_name', x.a]);
   }
   scored.sort((a, b) => b[0] - a[0] || b[2].studies.length - a[2].studies.length);
-  const out = page(scored.map(([, field, a]) => ({ ...a, study_count: a.studies.length, match_field: field })), offset, limit);
+  const out = page(scored.map(([, field, a]) => { const { personal, personal_sources, ...rest } = a; return { ...rest, study_count: a.studies.length, match_field: field }; }), offset, limit);
   const profiled = new Set(au.map((a) => a.corpus_name));
   const loose = [];
   for (const [name, sids] of authorListIndex(await atlas.list('studies'))) {
@@ -479,6 +479,7 @@ export async function getAuthor(atlas, q) {
     else if (r.total_matches > 1 || r.in_author_lists?.length) return authorCandidates(q, r);
   }
   if (!a) return null;
+  a = au.find((x) => x.id === a.id) ?? a; // search results drop the personal paragraph; get_author keeps it
   return { ...a, study_count: a.studies.length, study_cards: await studyCards(atlas, a.studies) };
 }
 
