@@ -45,6 +45,9 @@ MAP = {
     # undoing the Fáze 6 backfill. Keep the two mappings in sync.
     'fldCP8agzjRmiw2Ra': 'pmid',
     'fldKm43Y9TLaMxVld': 'pmcid',
+    # Stazena studie (2026-12-18). Drz synchronne se sync_airtable.py::fetch_studies.
+    'fldMVVNKj1Np2oTQU': 'retracted_on',
+    'fldlmgSHDjMDyekDE': 'retraction_notice',
     'fldDlRPeV8PbKxh7y': 'ai_intervention',
     'fldm6p7U6VWzSTcEY': 'ai_target',
     'fld9TFn1dlFKdEZD0': 'ai_species',

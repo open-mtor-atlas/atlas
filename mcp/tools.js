@@ -21,6 +21,7 @@ export const INSTRUCTIONS = `Oliver's mTOR Atlas is a curated, evidence-labelled
 How to use it well:
 - Every study has an evidence code: S synthesis of human data, H human study, A animal model, M molecular/in vitro, R review, PP preprint, RT registered trial. The code describes the KIND of study, not its quality. Do not present an M finding as if it were shown in people.
 - A relation is a claim (source -> effect -> target) with supporting and conflicting studies, boundary conditions, a consensus flag and a human-relevance grade. Quote the boundary when you use a relation.
+- A study with retracted_on set has been retracted by its journal. It stays in the Atlas so links work, but never use it as evidence; say it was retracted.
 - "Not in the Atlas" means not in this curated corpus, not "not known". Say so.
 - An empty search is not proof that something is missing. Look up a person with search_authors or get_author, and a paper with get_study by PMID or DOI, before saying the Atlas does not have it.
 - Cite the study or relation 'url' fields, and the dataset (doi:10.5281/zenodo.22059963) with the dataset_version, corpus_snapshot and source_commit from atlas_about. A dataset_version ending in "+unreleased" means the live data are newer than the archived Zenodo version; do not cite that version DOI for them.`;

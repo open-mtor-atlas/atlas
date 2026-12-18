@@ -98,6 +98,9 @@ def fetch_studies():
             "extraction_review": g(f, "Extraction_Review"),
             "extraction_reviewed_by": g(f, "Extraction_Reviewed_By"),
             "pmid": g(f, "PMID"), "pmcid": g(f, "PMCID"),
+            # Stazena studie (2026-12-18, WYA2018): zustava v Atlasu, ale se stitkem
+            # Retracted a mimo pocty/dukazy. Drz synchronne s map_studies_dump.py::MAP.
+            "retracted_on": g(f, "Retracted_On"), "retraction_notice": g(f, "Retraction_Notice"),
             "ai_intervention": g(f, "AI_Intervention"), "ai_target": g(f, "AI_Target"),
             "ai_species": g(f, "AI_Species"), "ai_effect": g(f, "AI_Effect"),
             # Fáze 4 deep extraction (dávka/n/effect size/limitations z plného textu,
