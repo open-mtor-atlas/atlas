@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "74f6d71480f2a2e0e9f072132b1264c7752bec8badfe5fdfb778ba48548e9cfd",
+  "corpus_snapshot": "2026-12-19T10:31:08+0000",
+  "source_commit": "ec2483bf1dfea37b69d8a1f0d764e47c38ef2c0c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "CGASSTING-SENESCENCE",
+  "claim": "cGAS-STING pathway activates Cellular senescence",
+  "source": {
+   "name": "cGAS-STING pathway",
+   "entity": "cgas-sting-pathway"
+  },
+  "target": {
+   "name": "Cellular senescence",
+   "entity": "cellular-senescence"
+  },
+  "effect": "activates",
+  "type": "functional-consequence",
+  "directness": "indirect",
+  "timescale": "days",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "mouse"
+  ],
+  "mechanism": "cGAS-STING activation in aged macrophages drives a paracrine inflammatory senescence programme that spreads the phenotype to neighbouring cells, contributing to systemic ageing.",
+  "mechanism_beginner": "In aged immune cells called macrophages, cGAS-STING switches on an inflammatory programme that spreads to neighbouring cells, so the ageing effect does not stay in the cell where it started. This comes from a single mouse study, and whether the same spread happens in human tissue has not been tested.",
+  "context": null,
+  "boundary": "The core link is established by two independent 2017 studies in cells and mice (YANG2017: cGAS is required for senescence and the SASP; GLU2017: cGAS senses cytosolic chromatin and drives the SASP and paracrine senescence via STING, including in vivo). LV2026 adds an ageing-immunity context in mice. The human magnitude, and whether the same paracrine spread occurs in human tissue, are untested.",
+  "boundary_tags": [],
+  "conflict": null,
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "untested",
+   "human_relevance_label": "not tested in people",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Genetic loss-of-function / rescue",
+   "strongest": {
+    "code": "A",
+    "label": "Animal model"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "LV2026",
+    "YANG2017",
+    "GLU2017"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/CGASSTING-SENESCENCE/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/CGASSTING-SENESCENCE.json"
+ }
+}

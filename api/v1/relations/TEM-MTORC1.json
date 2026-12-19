@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "74f6d71480f2a2e0e9f072132b1264c7752bec8badfe5fdfb778ba48548e9cfd",
+  "corpus_snapshot": "2026-12-19T10:31:08+0000",
+  "source_commit": "ec2483bf1dfea37b69d8a1f0d764e47c38ef2c0c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "TEM-MTORC1",
+  "claim": "Temsirolimus inhibits mTORC1",
+  "source": {
+   "name": "Temsirolimus",
+   "entity": "temsirolimus"
+  },
+  "target": {
+   "name": "mTORC1",
+   "entity": "mtorc1"
+  },
+  "effect": "inhibits",
+  "type": "allosteric-inhibition",
+  "directness": "indirect",
+  "timescale": "hours",
+  "compartment": "lyso",
+  "map_band": "lyso",
+  "species": [
+   "human"
+  ],
+  "mechanism": "Temsirolimus is the intravenous rapamycin analogue, and, to our knowledge, the first mTOR inhibitor to show an overall-survival benefit in a randomised trial.",
+  "mechanism_beginner": "Temsirolimus is the IV version of rapamycin and, as far as we know, the first mTOR-blocking drug shown to help patients live longer in a controlled trial (in advanced kidney cancer).",
+  "context": null,
+  "boundary": "DUR2006 measured the step in patients: in 13 paired tumour biopsies taken before and after 2 weeks of weekly temsirolimus 25 mg IV, phosphorylation of ribosomal protein S6, a readout downstream of mTORC1, fell (P = .02). Small single-arm trial in neuroendocrine carcinoma; pS6 is an indirect readout, and the clinical effect of temsirolimus is carried by TEM-RCC, not by this edge.",
+  "boundary_tags": [
+   "single-study"
+  ],
+  "conflict": null,
+  "note": "2026-10-10: beginner text hedged to match the expert text ('to our knowledge'); boundary added that the cited trial is clinical, not pharmacodynamic.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "established",
+   "human_relevance_label": "shown in people",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Pharmacological",
+   "strongest": {
+    "code": "H",
+    "label": "Human study"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "DUR2006"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/TEM-MTORC1/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/TEM-MTORC1.json"
+ }
+}

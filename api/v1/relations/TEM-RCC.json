@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "74f6d71480f2a2e0e9f072132b1264c7752bec8badfe5fdfb778ba48548e9cfd",
+  "corpus_snapshot": "2026-12-19T10:31:08+0000",
+  "source_commit": "ec2483bf1dfea37b69d8a1f0d764e47c38ef2c0c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "TEM-RCC",
+  "claim": "Temsirolimus inhibits Renal cell carcinoma (RCC)",
+  "source": {
+   "name": "Temsirolimus",
+   "entity": "temsirolimus"
+  },
+  "target": {
+   "name": "Renal cell carcinoma (RCC)",
+   "entity": "renal-cell-carcinoma-rcc"
+  },
+  "effect": "inhibits",
+  "type": "clinical-outcome",
+  "directness": "indirect",
+  "timescale": "chronic",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "human"
+  ],
+  "mechanism": "In poor-prognosis renal cancer, temsirolimus improved overall survival against interferon - the hardest endpoint there is.",
+  "mechanism_beginner": "In hard-to-treat kidney cancer, temsirolimus helped patients live longer compared with an older drug.",
+  "context": null,
+  "boundary": "Poor-prognosis patients in the first-line setting, against interferon (HUD2007); the combination arm did not beat temsirolimus alone. ATK2004 is an uncontrolled dose-ranging phase 2 in previously treated patients and supports activity, not survival. In the second-line setting after sunitinib temsirolimus did worse than sorafenib on overall survival (HUT2014), so the edge must not be read as a general benefit in kidney cancer.",
+  "boundary_tags": [],
+  "conflict": {
+   "type": "Different context",
+   "basis": "HUT2014 (INTORSECT, n=512) gave temsirolimus as second-line therapy after sunitinib and compared it with sorafenib: no PFS advantage (4.3 vs 3.9 months, P = .19) and significantly shorter overall survival (12.3 vs 16.6 months, HR 1.31, P = .01). That does not contradict HUD2007 in its own setting (first-line, poor prognosis, against interferon) but shows the benefit does not carry into the second-line setting against an active drug."
+  },
+  "note": "Overall survival, not a surrogate. Worth pointing at.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "established",
+   "human_relevance_label": "shown in people",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Pharmacological",
+   "strongest": {
+    "code": "H",
+    "label": "Human study"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "HUD2007",
+    "ATK2004"
+   ],
+   "conflicting": [
+    "HUT2014"
+   ]
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/TEM-RCC/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/TEM-RCC.json"
+ }
+}

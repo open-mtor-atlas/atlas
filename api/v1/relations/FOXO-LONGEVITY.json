@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "74f6d71480f2a2e0e9f072132b1264c7752bec8badfe5fdfb778ba48548e9cfd",
+  "corpus_snapshot": "2026-12-19T10:31:08+0000",
+  "source_commit": "ec2483bf1dfea37b69d8a1f0d764e47c38ef2c0c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "FOXO-LONGEVITY",
+  "claim": "FOXO1/3 activates Longevity",
+  "source": {
+   "name": "FOXO1/3",
+   "entity": "foxo"
+  },
+  "target": {
+   "name": "Longevity",
+   "entity": "longevity"
+  },
+  "effect": "activates",
+  "type": "functional-consequence",
+  "directness": "indirect",
+  "timescale": "chronic",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "C. elegans"
+  ],
+  "mechanism": "Genetic TORC1 inhibition in C. elegans extends lifespan through BOTH SKN-1/Nrf and DAF-16/FoxO, which activate protective genes and raise stress resistance. Rapamycin does NOT work the same way: it triggers a similar protective response but extends worm lifespan dependent on SKN-1 and NOT on DAF-16, apparently by interfering with TORC2 alongside TORC1 (ROB2012). This FoxO arrow therefore holds for the genetic arm, not for the drug.",
+  "mechanism_beginner": "Part of how this pathway affects lifespan runs through stress-resistance genes switched on by FOXO – so far shown mainly in simple animals like worms, not yet in mammals.",
+  "context": null,
+  "boundary": "An invertebrate result, and the two arms must not be merged. ROB2012's title reads 'TOR signaling and rapamycin influence longevity by regulating SKN-1/Nrf and DAF-16/FoxO', but its own abstract splits them: the DAF-16/FoxO requirement belongs to genetic TORC1 inhibition, while the rapamycin effect is SKN-1-dependent and DAF-16-INDEPENDENT. In mice, FOXO1 overexpression in muscle did not extend lifespan (CHI2009).",
+  "boundary_tags": [
+   "single-study"
+  ],
+  "conflict": {
+   "type": "Different context",
+   "basis": "CHI2009: mice overexpressing FOXO1 in skeletal muscle lived no longer than wild-type littermates. A muscle-only, single-FOXO test in a mammal, set against the worm genetics of ROB2012. Outside the corpus, FOXO3 variants are associated with human longevity (e.g. PMID 26476085), so the mammalian picture is mixed rather than negative."
+  },
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "untested",
+   "human_relevance_label": "not tested in people",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Genetic epistasis",
+   "strongest": {
+    "code": "A",
+    "label": "Animal model"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "ROB2012"
+   ],
+   "conflicting": [
+    "CHI2009"
+   ]
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/FOXO-LONGEVITY/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/FOXO-LONGEVITY.json"
+ }
+}
