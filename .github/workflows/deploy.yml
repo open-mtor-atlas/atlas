@@ -65,9 +65,17 @@ jobs:
       PYTHONIOENCODING: utf-8
       AUTO_DEPLOY: "1"
     steps:
+      # ref: main = vzdy aktualni main, ne commit z okamziku spusteni.
+      # Beh, ktery ceka ve fronte (concurrency) za jinym, by jinak zacal
+      # na starem commitu: predchozi beh mezitim pushne do main "Atlas
+      # update" a reconcile_with_origin.py v deploy.bat pak skonci na
+      # konfliktu u stranek, ktere oba behy vygenerovaly. Stalo se
+      # 2026-12-19 (beh 50544363117, 15 souboru, nic se nenasadilo).
+      # Dusledek: rucni spusteni z jine vetve nasadi take main.
       - name: Checkout V1 (atlas)
         uses: actions/checkout@v4
         with:
+          ref: main
           path: Oliver biology Cowork
           fetch-depth: 20
 
