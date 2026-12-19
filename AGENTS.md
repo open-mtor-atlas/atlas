@@ -284,7 +284,24 @@ asserts; several "passing" builds were visibly broken.
 - External actions (posting on Bluesky, contacting researchers, registering
   accounts) are never done by an agent.
 
-## 12. Useful references in this repo
+## 12. Protein structures (AlphaFold DB and PDB)
+
+- `atlas_data/afdb_baked.json` is written by `bake_afdb.py`, never by hand.
+  For every entity with a UniProt accession it holds the canonical AlphaFold
+  model (`AF-<UniProt>-F1`, mean pLDDT, length) and the number of experimental
+  entries in the Protein Data Bank (through PDBe). The V2 entity page renders
+  it as the "Structure" block and the API returns it as `structure`.
+- Refresh: workflow "AlphaFold structures" (monthly, or run it by hand after
+  adding a protein entity), or `py bake_afdb.py` locally. An API outage keeps
+  the old record; the script never stops a deploy.
+- A predicted structure is context, not evidence. It never changes an
+  evidence code, an edge grade or `Status`. Say "predicted" next to every
+  AlphaFold number; pLDDT is the model's own confidence, not accuracy.
+- AlphaFold Database is CC BY 4.0 and PDB data are CC0. **AlphaFold Kinome
+  scores are CC BY-NC**: they must not enter baked data, the API, the bulk
+  exports or the Zenodo archive, all of which are CC BY.
+
+## 13. Useful references in this repo
 
 `README.md`, `CONTRIBUTING.md`, `docs/TECH_SOLUTION_airtable.md`,
 `atlas_skill/mtor-atlas-pipeline/SKILL.md` (original pipeline design, partly
