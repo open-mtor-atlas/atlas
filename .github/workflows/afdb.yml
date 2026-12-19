@@ -1,0 +1,51 @@
+# ============================================================
+#  afdb.yml - obnova atlas_data/afdb_baked.json
+#
+#  Jednou mesicne (a rucne: Actions -> "AlphaFold structures"
+#  -> Run workflow) spusti bake_afdb.py. Ten se pro kazdou entitu
+#  s UniProt ID zepta AlphaFold Protein Structure Database a PDBe
+#  a soubor prepise jen tehdy, kdyz se obsah zmenil.
+#
+#  Proc ne v deploy.bat: struktury se meni s novym vydanim AFDB
+#  nebo s novou entitou, ne s kazdym nasazenim, a vypadek EBI
+#  nesmi zdrzet web. Push pres GITHUB_TOKEN dalsi Deploy Atlas
+#  nespusti; zmena se dostane na web pri nejblizsim nasazeni.
+#
+#  Cas: 1. den v mesici 02:47 UTC (03:47 Praha v zime), mimo
+#  denni kontrolu (02:07 Praha), fotky (05:15) a deploy (06:00).
+# ============================================================
+name: AlphaFold structures
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 2 1 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Self-test
+        run: python bake_afdb.py --self-test
+      - name: Bake
+        run: python bake_afdb.py
+      - name: Commit, kdyz se neco zmenilo
+        run: |
+          git config user.name "Open mTOR Atlas Bot"
+          git config user.email "atlas-bot@open-mtor-atlas.local"
+          git add atlas_data/afdb_baked.json
+          if git diff --cached --quiet; then
+            echo "Beze zmeny."
+            exit 0
+          fi
+          git commit -m "AlphaFold structures: refresh atlas_data/afdb_baked.json"
+          git pull --rebase origin main
+          git push origin HEAD:main
