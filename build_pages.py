@@ -1108,7 +1108,12 @@ def study_page(s, ent_by_sid, haspage, by_sid):
 
     # 1) What this study shows -- finding + one sentence on why this tier
     # (Ukol 2 item 2).
-    body.append("<h2>What this study shows</h2>")
+    # Stazena prace netvrdi nic, co by Atlas mohl vydavat za zjisteni, takze
+    # nadpis mluvi v minulem case o tom, co bylo PUVODNE hlaseno (externi audit
+    # 2026-12-20). Rozhodnuti 2026-12-18: zaznam zustava, ale nikdy jako dukaz.
+    body.append("<h2>%s</h2>" % ("What the study originally reported"
+                                 if (s.get("retracted_on") or "").strip()
+                                 else "What this study shows"))
     if s.get("finding"):
         body.append(f'<p class="summary">{e(s["finding"])}</p>')
     body.append(f'<p class="tier-why">{tier_reason(s)}</p>')
@@ -2648,6 +2653,14 @@ def frontier_question_page(f, gaps, corpus_sids=None):
                     href, tag = "https://doi.org/%s" % r["doi"], " (not in the Atlas corpus)"
                 elif r.get("registry"):
                     href, tag = "https://clinicaltrials.gov/study/%s" % r["registry"], " (registered trial, not in the Atlas corpus)"
+                elif r.get("relation"):
+                    # Externi audit 2026-12-20: F7 vedla zpetnou vazbu S6K1 -> IRS1
+                    # jako "assumption, no citation", prestoze Atlas tu vazbu ma
+                    # zmapovanou jako hranu se ctyrmi studiemi. Otazka smi citovat
+                    # vlastni hranu, ne jen studii -- jinak si Atlas nevidi do
+                    # vlastnich dat. Zrcadlo ve V2 drzet shodne.
+                    href, tag = ("/relation/%s/" % r["relation"],
+                                 " (relation <code>%s</code> in this Atlas)" % e(r["relation"]))
                 else:
                     href, tag = None, ""
                 name = ('<a href="%s">%s</a>' % (e(href), e(r["label"]))) if href else e(r["label"])

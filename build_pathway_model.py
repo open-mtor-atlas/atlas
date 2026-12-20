@@ -46,6 +46,15 @@ import re
 import sys
 import datetime
 
+# Nekauzalni typy vazeb. Modulova konstanta, protoze je ctou dva skripty:
+# tenhle generator (prepisuje `effect` na `associated-with` a pridava
+# causal=False) a build_evidence_audit.py (nesmi je pocitat mezi kauzalni
+# vazby). Externi audit 2026-12-20: /evidence/audit/ hlasila "144 causal
+# links", prestoze jedna z nich je asociace -- presne ta trida chyby, kdy
+# tentyz seznam zije na dvou mistech. Nekopirovat, importovat.
+NON_CAUSAL_TYPES = {"association", "correlation", "co-occurrence"}
+NON_CAUSAL_EFFECT = "associated-with"
+
 # 7. 11. 2026 (externi audit R3): panel hrany a vedene cesty vypisovaly holé
 # "plausible", i kdyz 107 ze 138 hran je jen molekularni nebo review dukaz.
 # Cteni na jednom miste je src/lib/vocab.ts ve V2; tyhle dve mapy jsou jeho
@@ -2006,8 +2015,6 @@ def main():
     # znaménko z Airtable zustava dohledatelne v `sign_curatorial`.
     # `clinical-outcome` se ZAMERNE nemeni -- tam je smer efektu vysledkem
     # studie ("everolimus inhibits breast cancer"), ne kauzalni domnenkou.
-    NON_CAUSAL_TYPES = {"association", "correlation", "co-occurrence"}
-    NON_CAUSAL_EFFECT = "associated-with"
     for _i in interactions:
         if (_i.get("type") or "") in NON_CAUSAL_TYPES:
             _sign = _i.get("effect")

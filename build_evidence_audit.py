@@ -48,6 +48,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from build_pages import SITE, shell, e  # noqa: E402
+from build_pathway_model import NON_CAUSAL_TYPES  # noqa: E402
 
 # --------------------------------------------------------------------------
 # Konfigurace dráhy. Druhá dráha = druhý dict, nic jiného.
@@ -83,9 +84,22 @@ def _load_studies(path):
 
 def _load_edges(path=None):
     """Publikované hrany z atlas_data/relations_baked.json, v tvaru ATLAS_EDGES.
-    Argument `path` je pozůstatek čtení z index.html a ignoruje se."""
+    Argument `path` je pozůstatek čtení z index.html a ignoruje se.
+
+    Tvar ATLAS_EDGES je ZÁMĚRNĚ tenčí než plný záznam hrany (ATLAS_EDGE_KEYS)
+    a pole `type` v něm není. Tahle stránka ho ale potřebuje, aby neoznačila
+    asociaci za kauzální vazbu, takže se sem `type` dotahuje z plných záznamů.
+    Je to tatáž past, na kterou narazil audit 2026-12-20: když jedna věc žije
+    ve dvou reprezentacích a kontrola čte tu tenčí, chybu nevidí. Nepřidávat
+    `type` do ATLAS_EDGE_KEYS kvůli tomuhle -- index.html by se zbytečně
+    nafoukl o pole, které SPA nepoužívá."""
     import relations_bake
-    return relations_bake.atlas_edges()
+    full = {r.get("id"): r for r in relations_bake.load()}
+    rows = relations_bake.atlas_edges()
+    for row in rows:
+        src = full.get(row.get("id")) or {}
+        row["type"] = src.get("type") or ""
+    return rows
 
 
 def tier_of(rec):
@@ -160,16 +174,27 @@ def human_over_time(studies):
     return {"rows": rows, "undated": undated}
 
 
+def is_causal(edge):
+    """Nese hrana kauzalni tvrzeni? Seznam typu se importuje z
+    build_pathway_model, aby nezil na dvou mistech (externi audit 2026-12-20:
+    stranka hlasila vsech 144 vazeb jako kauzalni, ackoli MTORC1-RCC je
+    typovana jako association a model ji uz od 10. 10. 2026 publikuje s
+    causal=False)."""
+    return (edge.get("type") or "") not in NON_CAUSAL_TYPES
+
+
 def pathway_coverage(edges):
     c = collections.Counter(best_tier(x) or "?" for x in edges)
     n = len(edges)
     human = sum(c.get(t, 0) for t in HUMAN_TIERS)
     mech_only = c.get("D", 0)
     desert = sorted(x["id"] for x in edges if best_tier(x) not in HUMAN_TIERS)
+    noncausal = sorted(x["id"] for x in edges if not is_causal(x))
     return {"n": n, "counts": dict(c), "human": human,
             "human_pct": 100.0 * human / n,
             "mech_only": mech_only, "mech_pct": 100.0 * mech_only / n,
-            "desert": desert}
+            "desert": desert,
+            "causal": n - len(noncausal), "noncausal": noncausal}
 
 
 HUMAN_MATERIAL = os.path.join(HERE, "atlas_data", "human_material.json")
@@ -210,8 +235,26 @@ def human_layers(studies, edges):
                   if x["id"] not in cset and set(x.get("st") or []) & set(hm))
     conf = sorted(x["id"] for x in edges
                   if any(tier.get(s) in HUMAN_TIERS for s in (x.get("cf") or [])))
+    # Externi audit 2026-12-20: radek "Clinical or outcome" pocital kazdou
+    # studii s kodem S/H, jenze kod H nese i observacni a geneticke prace.
+    # RHEB-MTORC1 tak vychazelo jako klinicky podlozene, ackoli jeho lidska
+    # opora jsou kohorty se somatickymi variantami RHEB (BAL2019, LEE2021) --
+    # presne ten rozdil, ktery boundary te hrany sam popisuje. Rozliseni uz
+    # v datech je: pole Pyramid_Level. Nepotrebuje rucne vedeny seznam.
+    pyr = {x.get("sid"): (x.get("pyramid") or "") for x in studies}
+    trial, obs = [], []
+    for x in edges:
+        if x["id"] not in cset:
+            continue
+        kinds = set(pyr.get(s, "") for s in (x.get("st") or [])
+                    if tier.get(s) in HUMAN_TIERS)
+        if any(k.startswith(("1 -", "2 -")) for k in kinds):
+            trial.append(x["id"])
+        else:
+            obs.append(x["id"])
     n = len(edges)
     return {"n": n, "clinical": clinical, "mechanistic": mech, "conflicting": conf,
+            "trial": sorted(trial), "observational": sorted(obs),
             "material_sids": sorted(hm),
             "none": n - len(cset | set(mech))}
 
@@ -346,10 +389,36 @@ def null_results(studies, edges):
             "mapping": entries, "mapping_problems": problems}
 
 
+def retracted(studies):
+    """Studie stazene casopisem. Zustavaji v Atlasu, aby odkazy fungovaly, ale
+    nikdy nesmi vstoupit do dukazni statistiky: cislo "kolik toho stoji na
+    lidskych datech" by jinak zapocitalo praci, kterou obor stahl.
+
+    Rozhodnuti 2026-12-18 (prvni pripad WYA2018) rika "se stitkem Retracted a
+    mimo pocty/dukazy" a sync_airtable.py u toho pole tutez vetu opakuje --
+    jenze to az do auditu 2026-12-20 nikdo neprovedl: pole se synchronizovalo,
+    a vsechny pocty ho dal ignorovaly. Odtud ta funkce."""
+    return [x for x in studies if (x.get("retracted_on") or "").strip()]
+
+
 def compute(cfg):
-    studies = _load_studies(cfg["studies"])
+    all_studies = _load_studies(cfg["studies"])
+    gone = retracted(all_studies)
+    gone_sids = {x.get("sid") for x in gone}
+    studies = [x for x in all_studies if x.get("sid") not in gone_sids]
     edges = _load_edges(cfg["edges_from_index"])
+    # Hrana, ktera cituje stazenou studii, se NEMAZE a build se kvuli ni
+    # nezastavuje: rozhodnuti 2026-12-18 rika, ze zmeny hran citujicich
+    # stazenou praci zustavaji na Petrovi a Oliverovi. Stranka je ale musi
+    # pojmenovat, jinak by podil "s lidskou oporou" tise stal na praci, kterou
+    # obor stahl.
+    hit = sorted(x["id"] for x in edges
+                 if gone_sids & set((x.get("st") or []) + (x.get("cf") or [])))
     return {
+        "retracted": {"n": len(gone),
+                      "sids": sorted(s for s in gone_sids if s),
+                      "corpus_total": len(all_studies),
+                      "edges": hit},
         "mix": corpus_mix(studies),
         "time": human_over_time(studies),
         "cover": pathway_coverage(edges),
@@ -400,6 +469,7 @@ def _fig(n, label):
 def render(cfg, m):
     name = cfg["name"]
     mix, tm, cov = m["mix"], m["time"], m["cover"]
+    _ids = lambda xs: ", ".join('<a href="%s/relation/%s/">%s</a>' % (SITE, i, i) for i in xs)
     sng, bnd, cur, nul = m["single"], m["boundary"], m["curation"], m["nulls"]
     P = []
     A = P.append
@@ -425,6 +495,37 @@ def render(cfg, m):
 
     # --- 1. what the corpus is made of ---
     A('<h2 id="what-the-corpus-is-made-of">What the corpus is made of</h2>')
+    # Externi audit 2026-12-20: stazena studie se dal pocitala do korpusu i do
+    # dukazni statistiky. Od ted se vykazuje zvlast a do zadneho podilu nize
+    # nevstupuje.
+    _ret = m["retracted"]
+    if _ret["n"]:
+        A('<p class="aud-note"><strong>Retracted work is counted separately.</strong> '
+          'The Atlas holds %d records in all. %s of them %s been retracted by the '
+          'journal that published %s (%s), so %s kept for the links and the history '
+          'but %s out of every count and proportion on this page. Every figure below '
+          'is computed over the %d records that stand.</p>'
+          % (_ret["corpus_total"],
+             {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}.get(
+                 _ret["n"], str(_ret["n"])),
+             "has" if _ret["n"] == 1 else "have",
+             "it" if _ret["n"] == 1 else "them",
+             ", ".join('<a href="%s/study/%s/">%s</a>' % (SITE, x, x)
+                       for x in _ret["sids"]),
+             "it is" if _ret["n"] == 1 else "they are",
+             "is" if _ret["n"] == 1 else "are",
+             mix["n"]))
+        if _ret["edges"]:
+            A('<p class="aud-note">%d link%s in the map still cite%s a retracted '
+              'paper among %s supporting or conflicting studies (%s). The citation is '
+              'left in place so the record stays traceable, and the retracted paper is '
+              'not treated as evidence; what each of those links should rest on instead '
+              'is an open curation decision, not something this build decides.</p>'
+              % (len(_ret["edges"]),
+                 "" if len(_ret["edges"]) == 1 else "s",
+                 "s" if len(_ret["edges"]) == 1 else "",
+                 "its" if len(_ret["edges"]) == 1 else "their",
+                 _ids(_ret["edges"])))
     A('<p>Each study carries a code for the <em>kind of claim it can support</em>, '
       'not for how good it is. A mechanistic paper is not worse than a trial; it '
       'answers a different question. The distribution matters because a pathway '
@@ -485,10 +586,21 @@ def render(cfg, m):
 
     # --- 3. pathway coverage ---
     A('<h2 id="pathway-coverage">Which parts of the pathway reach a human</h2>')
-    A('<p>The map holds %d causal links, each of which must cite at least one study '
-      'in the corpus. Grading every link by the strongest evidence behind it shows '
-      'where the pathway is understood in people and where it is understood only in '
-      'cells.</p>' % cov["n"])
+    # Externi audit 2026-12-20: tahle veta hlasila vsech %d vazeb jako kauzalni.
+    # Jedna z nich je typovana jako association (MTORC1-RCC) a model ji od
+    # 10. 10. 2026 publikuje s causal=False -- chyba byla uz jen v agregovanem
+    # cisle a v terminologii teto stranky, ne v datech.
+    _nc = cov["noncausal"]
+    A('<p>The map holds %d links. %d of them state a causal claim; %s, '
+      'which records a statistical association without asserting that one thing '
+      'drives the other. Every link must cite at least one study in the corpus. '
+      'Grading every link by the strongest evidence behind it shows where the '
+      'pathway is understood in people and where it is understood only in '
+      'cells.</p>'
+      % (cov["n"], cov["causal"],
+         ("the remaining one is %s" % _ids(_nc)) if len(_nc) == 1
+         else ("the remaining %d are %s" % (len(_nc), _ids(_nc)))
+         if _nc else "none of the rest is non-causal"))
     A('<table class="aud"><thead><tr><th>Strongest evidence behind the link</th>'
       '<th class="num">Links</th><th class="num">Share</th><th>&nbsp;</th></tr></thead><tbody>')
     for t in TIER_ORDER:
@@ -507,14 +619,18 @@ def render(cfg, m):
     # Externi audit 2026-12-09: "lidska evidence" jako jedno cislo michala tri
     # ruzne veci. Tabulka je rozdeluje; definice jsou v human_layers().
     lay = m["layers"]
-    _ids = lambda xs: ", ".join('<a href="%s/relation/%s/">%s</a>' % (SITE, i, i) for i in xs)
     A('<h3 id="human-evidence-kinds">Three kinds of human evidence</h3>')
     A('<p>&ldquo;Human evidence&rdquo; can mean three different things, and one number '
       'used to hide the difference. The table separates them.</p>')
     A('<table class="aud"><thead><tr><th>Kind of human evidence behind the link</th>'
       '<th class="num">Links</th><th>Which</th></tr></thead><tbody>')
-    A('<tr><td>Clinical or outcome: a human study (S or H) supports the link</td>'
-      '<td class="num">%d</td><td>%s</td></tr>' % (len(lay["clinical"]), _ids(lay["clinical"])))
+    A('<tr><td>Clinical trial or synthesis: a human trial (or a systematic review of '
+      'trials) supports the link</td>'
+      '<td class="num">%d</td><td>%s</td></tr>' % (len(lay["trial"]), _ids(lay["trial"])))
+    A('<tr><td>Human observational or genetic only: the human support is a cohort, '
+      'case series or genetic study, not a trial</td>'
+      '<td class="num">%d</td><td>%s</td></tr>'
+      % (len(lay["observational"]), _ids(lay["observational"])))
     A('<tr><td>Human material only: the support is coded A or M but includes patient '
       'biopsies or tumours from treated patients</td><td class="num">%d</td><td>%s</td></tr>'
       % (len(lay["mechanistic"]), _ids(lay["mechanistic"])))
@@ -522,10 +638,15 @@ def render(cfg, m):
       'exist but do not support the claim</td><td class="num">%d</td><td>%s</td></tr>'
       % (len(lay["conflicting"]), _ids(lay["conflicting"])))
     A('</tbody></table>')
-    A('<p>The first two rows do not overlap: a link with clinical support is counted only '
-      'there. The third row can overlap with either. The middle row rests on a hand-kept '
-      'list of studies with human material (%s), so it is a floor, not a complete count. '
-      '%d of %d links have neither clinical support nor human material behind them.</p>'
+    A('<p>The first three rows do not overlap: a link with human support is counted in '
+      'exactly one of them. The last row can overlap with any. The split between the '
+      'first two rows is read from each study&rsquo;s place on the evidence ladder, so '
+      '&ldquo;supported in people&rdquo; is never allowed to stand in for &ldquo;tested '
+      'in a trial&rdquo;: a genetic cohort showing that the pathway runs hot when a gene '
+      'is altered is human evidence, but it is not a measured clinical effect. The third '
+      'row rests on a hand-kept list of studies with human material (%s), so it is a '
+      'floor, not a complete count. %d of %d links have neither human support nor human '
+      'material behind them.</p>'
       % (", ".join(lay["material_sids"]), lay["none"], lay["n"]))
 
     # --- 4. single-study links ---
@@ -860,13 +981,24 @@ def _report(m):
           % (mix["n"], mix["human"], mix["human_pct"]))
     print("hrany dráhy:       %d, s lidskou oporou %d (%.0f %%), jen mechanistické %d (%.0f %%)"
           % (cov["n"], cov["human"], cov["human_pct"], cov["mech_only"], cov["mech_pct"]))
+    print("z toho kauzálních: %d, nekauzálních %d (%s)"
+          % (cov["causal"], len(cov["noncausal"]),
+             ", ".join(cov["noncausal"]) or "žádná"))
     print("na jediné studii:  %d (%.0f %%)" % (sng["n"], sng["pct"]))
     print("s hranicí platnosti: %d (%.0f %%)" % (bnd["n"], bnd["pct"]))
     print("nerecenzováno:     %d z %d" % (cur["unreviewed"], cur["total"]))
     print("checked by (ext.): %d" % len(cur["checked"]))
     lay = m["layers"]
-    print("lidská evidence:   klinická %d, jen lidský materiál %d, lidská konfliktní %d"
-          % (len(lay["clinical"]), len(lay["mechanistic"]), len(lay["conflicting"])))
+    _r = m["retracted"]
+    print("stažené studie:    %d z %d (%s)%s"
+          % (_r["n"], _r["corpus_total"], ", ".join(_r["sids"]) or "žádná",
+             "; hrany: " + ", ".join(_r["edges"]) if _r["edges"] else ""))
+    print("lidská evidence:   klinická studie %d, observační/genetická %d, "
+          "jen lidský materiál %d, lidská konfliktní %d"
+          % (len(lay["trial"]), len(lay["observational"]),
+             len(lay["mechanistic"]), len(lay["conflicting"])))
+    if lay["observational"]:
+        print("  observační/gen.: %s" % ", ".join(lay["observational"]))
     print("null results:      %d studií, %d hran se znaménkem no-effect"
           % (m["nulls"]["studies"], m["nulls"]["edges"]))
 
