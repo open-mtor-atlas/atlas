@@ -9,10 +9,10 @@ A curated, evidence-graded database of mTOR pathway research in which every clai
 
 ## What's inside
 
-- 400+ hand-curated primary studies on the mTOR signaling pathway (mTORC1/mTORC2, autophagy, rapamycin and related interventions), each labelled by the kind of study behind it and linked back to its DOI/PubMed record.
+- 550+ hand-curated records on the mTOR signaling pathway (mTORC1/mTORC2, autophagy, rapamycin and related interventions): mostly primary studies, plus reviews, preprints and registered trials. Each is labelled by the kind of study behind it and linked back to its DOI, PubMed or trial-registry record. The exact current count is in [`meta.json`](https://mtor-atlas.org/api/v1/meta.json).
 - A knowledge-graph view connecting genes, diseases, and interventions.
 - An "open questions" layer - evidence gaps identified across the corpus, each paired with a proposed testable experiment.
-- A citation-grounded research assistant that answers pathway questions using only the indexed corpus, with links back to source studies.
+- [Common questions](https://mtor-atlas.org/answers/) about the pathway, answered with links back to the source studies.
 
 ## Evidence grading
 
@@ -22,9 +22,11 @@ Studies are hand-selected from PubMed / Europe PMC and labelled by **study desig
 - **H** - human study (clinical trial or observational)
 - **A** - animal model
 - **M** - molecular / in-vitro (mechanistic)
-- **R** - review
+- **R** - review (secondary literature, not a new result)
+- **PP** - preprint, not peer-reviewed
+- **RT** - registered trial, no results yet
 
-These codes ran A-D until September 2026. They were renamed because a lettered ladder reads as a quality grade, which it never was, and because the old bottom tier merged primary mechanistic work with narrative reviews - two different kinds of claim. The change was prompted by an external critique from a researcher in the field; the underlying data was not re-graded, only the labels shown to readers.
+Until September 2026 the codes were the letters A-D. They were renamed because a lettered ladder reads as a quality grade, which it never was, and because the old bottom tier merged primary mechanistic work with narrative reviews - two different kinds of claim. The change was prompted by an external critique from a researcher in the field; the underlying data was not re-graded, only the labels shown to readers.
 
 A mechanistic paper is not "worse" than a trial. The code says what kind of claim a study can support, not how good it is.
 
@@ -37,11 +39,25 @@ Built and maintained independently by Oliver, a high-school student, together wi
 - **JSON API** (read-only, no key): https://mtor-atlas.org/api/ - studies with evidence codes, entities, signed pathway relations with supporting and conflicting studies, open questions. OpenAPI 3.1: https://mtor-atlas.org/api/openapi.json
 - **MCP server** for AI assistants: source and install instructions in [`mcp/`](mcp/).
 
+## Live data and archived releases
+
+| | What it is | Where |
+|---|---|---|
+| **Live data** | Changes with every deploy | [CSV and JSON exports](https://mtor-atlas.org/data/), [JSON API](https://mtor-atlas.org/api/), `data/exports/` in this repo |
+| **Archived release** | Fixed and citable. Latest: v2.1.0 (6 December 2026, 540 studies) | [10.5281/zenodo.24892282](https://doi.org/10.5281/zenodo.24892282) |
+
+[`snapshot.json`](https://mtor-atlas.org/data/exports/snapshot.json) records the export date, the counts and a checksum for every live file. Changes to the grading method are listed at https://mtor-atlas.org/changelog/.
+
+Copies on other sites, such as Hugging Face, are snapshots and can be older than the live data.
+
 ## Citing this dataset
 
-If you use this dataset, please cite it via its Zenodo record: https://doi.org/10.5281/zenodo.22059963
+- **All versions:** https://doi.org/10.5281/zenodo.22059963
+- **A specific release:** use that release's own DOI, for example v2.1.0 above.
+- **Live data:** cite the all-versions DOI and add the export date from `snapshot.json`.
+- **Research Resource Identifier:** RRID:SCR_028924
 
-A single page with all identifiers, registrations (bio.tools, FAIRsharing, GitHub, ORCID) and a ready-to-use citation is at https://mtor-atlas.org/data/.
+A single page with all identifiers, registrations (bio.tools, FAIRsharing, SciCrunch, GitHub, ORCID) and a ready-to-use citation is at https://mtor-atlas.org/data/.
 
 ## License
 

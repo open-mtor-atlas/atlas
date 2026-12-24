@@ -7,7 +7,7 @@ real incidents; most of them looked harmless until they broke the live site.
 ## 1. What this project is
 
 Oliver's mTOR Atlas (https://mtor-atlas.org) is a curated, evidence-labelled
-database of mTOR research: ~400 hand-picked studies, entities (genes, drugs,
+database of mTOR research: 550+ hand-picked studies, entities (genes, drugs,
 diseases), signed pathway relations with supporting and conflicting studies,
 open questions, author profiles, an Academy with lessons and games, a public
 JSON API and an MCP server.
