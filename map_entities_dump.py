@@ -44,14 +44,15 @@ MAP = {
     'fldgo8Ms9RqxTl2sg': 'hgnc',      # HGNC_ID, 31. 10. 2026
     'fld80p2VIHUkzI45K': 'uniprot',   # UniProt_ID, 31. 10. 2026
     'fldounYuapEqO5CrJ': 'id_scope',  # Identifier_Scope, 7. 11. 2026
+    'fldzmqzEmdfRSCBCn': 'ontology',  # Ontology_IDs, 26. 12. 2026
 }
 # The exact key set (and order) ATLAS_ENTITIES rows carry. Asserted on output so
 # a shape drift is a hard failure here, not a silent blank in the browser.
 KEYS = ['id', 'name', 'type', 'desc', 'synonyms', 'studies', 'desc_beginner',
-        'hgnc', 'uniprot', 'id_scope']
+        'hgnc', 'uniprot', 'id_scope', 'ontology']
 # hgnc/uniprot se přenášejí jen u dumpu, který ta pole vůbec neobsahuje (viz
 # níže); s --strict se prázdná hodnota z Airtable bere doslova.
-CARRYABLE = ('desc', 'desc_beginner', 'hgnc', 'uniprot', 'id_scope')
+CARRYABLE = ('desc', 'desc_beginner', 'hgnc', 'uniprot', 'id_scope', 'ontology')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "atlas_data", "entities_baked.json")
