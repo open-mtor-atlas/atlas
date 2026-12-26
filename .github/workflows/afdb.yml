@@ -39,7 +39,7 @@ jobs:
         run: python bake_afdb.py
       - name: Commit, kdyz se neco zmenilo
         run: |
-          git config user.name "Open mTOR Atlas Bot"
+          git config user.name "Oliver's mTOR Atlas Bot"
           git config user.email "atlas-bot@open-mtor-atlas.local"
           git add atlas_data/afdb_baked.json
           if git diff --cached --quiet; then
