@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "alpha-synuclein-snca",
+  "name": "alpha-synuclein (SNCA)",
+  "type": "Gene/Protein",
+  "synonyms": [],
+  "identifiers": {
+   "hgnc": "HGNC:11138",
+   "uniprot": "P37840",
+   "taxon": "NCBITaxon:9606"
+  },
+  "identifiers_status": {
+   "state": "present",
+   "scope": "single",
+   "reason": null
+  },
+  "ontology_refs": [],
+  "description": "Presynaptic protein whose misfolded aggregates form Lewy bodies in Parkinson's disease and related synucleinopathies. Cleared by autophagy and by chaperone-mediated autophagy. No study in this Atlas measures mTOR and alpha-synuclein clearance directly: the mTORC1-inhibition account rests on work outside this corpus, and the linked study ARI2015 shows that chaperone-mediated autophagy, one of the two clearance routes, is regulated by mTORC2/PHLPP1/Akt rather than by mTORC1, so the two routes should not be merged.",
+  "study_count": 1,
+  "relation_count": 0,
+  "page_status": {
+   "state": "data-only",
+   "reason": "By design: fewer than three linked studies and not a node on the pathway map, so no page is generated. The record is still served here and in the bulk exports."
+  },
+  "url": null,
+  "api_url": "https://mtor-atlas.org/api/v1/entities/alpha-synuclein-snca.json",
+  "structure": {
+   "pdb": {
+    "entries": 285,
+    "first_entry": "9euu",
+    "url": "https://www.ebi.ac.uk/pdbe/pdbe-kb/proteins/P37840",
+    "source": "Protein Data Bank through PDBe",
+    "licence": "CC0 1.0"
+   },
+   "alphafold": {
+    "model": "AF-P37840-F1",
+    "database_version": 6,
+    "mean_plddt": 75.19,
+    "residues": 140,
+    "url": "https://alphafold.ebi.ac.uk/entry/P37840",
+    "source": "AlphaFold Protein Structure Database (Google DeepMind and EMBL-EBI)",
+    "licence": "CC BY 4.0"
+   },
+   "read_on": "2026-12-19",
+   "note": "Context, not evidence: structures never change an evidence code or a relation grade. mean_plddt is the AlphaFold model's own confidence (0-100), not accuracy measured against an experiment."
+  },
+  "description_beginner": "A protein found in nerve endings that can misfold and clump together, forming the toxic 'Lewy bodies' seen in Parkinson's disease. The cell's cleanup systems normally clear it. This Atlas holds no study and no graded link about mTOR's role in that clearance, so nothing here should be read as settling it - and the two cleanup routes involved answer to different mTOR complexes.",
+  "reading_levels": null,
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "ARI2015",
+    "title": "Lysosomal mTORC2/PHLPP1/Akt regulate chaperone-mediated autophagy",
+    "authors": "Arias E; Koga H; Diaz A; Mocholi E; Patel B; Cuervo AM",
+    "year": 2015,
+    "journal": "Molecular Cell",
+    "doi": "10.1016/j.molcel.2015.05.030",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "26118642",
+    "pmcid": "PMC4506737",
+    "retracted_on": null,
+    "retraction_notice": null,
+    "evidence": {
+     "code": "M",
+     "label": "Molecular — cells, biochemistry, structure",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Mechanism",
+    "model_system": "Mouse liver, rat liver, cell lines (NIH 3T3)",
+    "peer_reviewed": true,
+    "finding": "Extends the mTOR-autophagy relationship to a third form of autophagy that the Atlas otherwise does not cover, and reverses two of its usual terms. Here it is mTORC2, not mTORC1, that sits on the lysosomal membrane, and it inhibits chaperone-mediated autophagy through Akt, while the phosphatase PHLPP1 counteracts it; the balance controls assembly and disassembly of the translocation complex that pulls single proteins into the lysosome. Boundary: mechanism in cells and rodent liver; the claim that restoring this axis helps in ageing or disease is proposed, not tested here.",
+    "url": "https://mtor-atlas.org/study/ARI2015/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/ARI2015.json"
+   }
+  ],
+  "relations": []
+ }
+}

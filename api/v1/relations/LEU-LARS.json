@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "LEU-LARS",
+  "claim": "Leucine activates LARS (leucyl-tRNA synthetase)",
+  "source": {
+   "name": "Leucine",
+   "entity": "leucine"
+  },
+  "target": {
+   "name": "LARS (leucyl-tRNA synthetase)",
+   "entity": "lars-leucyl-trna-synthetase"
+  },
+  "effect": "activates",
+  "type": "binding",
+  "directness": "unresolved",
+  "timescale": "seconds",
+  "compartment": "cytosol",
+  "map_band": "cytosol",
+  "species": [
+   "human cells"
+  ],
+  "mechanism": "A competing model: the enzyme that loads leucine onto tRNA doubles as the leucine sensor, binding free leucine directly.",
+  "mechanism_beginner": "One competing idea: the enzyme that loads leucine onto its transport molecule for protein-building doubles as the leucine sensor.",
+  "context": null,
+  "boundary": "Proposed before the Sestrin2 model and never cleanly reconciled with it. Supported in human cells (HAN2012) and, independently, in yeast (BON2012), where TORC1 appears to read how well tRNA(Leu) is charged.",
+  "boundary_tags": [
+   "direction-contested"
+  ],
+  "conflict": {
+   "type": "Field dispute",
+   "basis": "A competing model, not an opposing result, and the distinction is the reason the conflicting-studies list here is empty. HAN2012 proposes leucyl-tRNA synthetase as the intracellular leucine sensor for mTORC1. WOL2015 and SAX2015 identify Sestrin2 as a leucine sensor and are carried on their own edge (LEU-SESN2). Neither of those studies tested LARS and found it not to bind leucine, so neither is a conflicting result on this claim; they establish a second candidate sensor that the field has never reconciled with the first head-to-head. No study in this corpus has tested the two models against each other, which is why this edge is marked contested while listing no conflicting study."
+  },
+  "note": "CONTESTED with LEU-SESN2. Two published leucine sensors, both from strong labs, never resolved head-to-head. Prime Contradiction Engine seed.",
+  "consensus_contested": true,
+  "curation_contested": true,
+  "contested": true,
+  "confidence": {
+   "mechanistic": "low",
+   "human_relevance": "untested",
+   "human_relevance_label": "not tested in people",
+   "consensus": "contested",
+   "consensus_label": "disputed: at least one study points the other way"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "HAN2012",
+    "BON2012"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Contested",
+  "url": "https://mtor-atlas.org/relation/LEU-LARS/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/LEU-LARS.json"
+ }
+}

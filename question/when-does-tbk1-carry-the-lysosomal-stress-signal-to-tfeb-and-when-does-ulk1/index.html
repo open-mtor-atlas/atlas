@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TBK1 or ULK1: which signals lysosomal stress to TFEB? | Oliver&#39;s mTOR Atlas</title><meta name="description" content="A 2026 study found a new way the cell switches on TFEB, the master switch for lysosome and cleanup genes."><meta name="robots" content="index, follow"><link rel="canonical" href="https://mtor-atlas.org/question/when-does-tbk1-carry-the-lysosomal-stress-signal-to-tfeb-and-when-does-ulk1/"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:title" content="TBK1 or ULK1: which signals lysosomal stress to TFEB? | Oliver's mTOR Atlas"><meta property="og:description" content="A 2026 study found a new way the cell switches on TFEB, the master switch for lysosome and cleanup genes."><meta property="og:image" content="https://mtor-atlas.org/og-image.png"><link rel="preload" href="/assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><style>/* Vlastni hosting pisem (7. 10. 2026): nahrazuje Google Fonts, ktere blokovaly vykreslení. */
+/* Zdroj: Fontsource (SIL OFL). Latin + latin-ext (ceska diakritika). */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/dm-sans-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/dm-sans-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+</style><script>
+  // FOUC guard — před prvním vykreslením, proto is:inline.
+  try { var t = localStorage.getItem('atlas-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('atlas-level');
+        if (l && l !== 'student') document.documentElement.setAttribute('data-level', l);
+  } catch (e) {}
+</script><style>:root{--t-s:#4951C8; --t-h:#226870; --t-a:#3B6A20; --t-m:#9632A6; --t-pp:#484E57; --t-rt:#6B5413; --t-r:#9632A6;}
+html[data-theme="dark"]{--t-s:#AEB1E0; --t-h:#74C0C9; --t-a:#8AC469; --t-m:#D4A4DC; --t-r:#D4A4DC; --t-pp:#A7AEBA; --t-rt:#D3AD43;}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]){--t-s:#AEB1E0; --t-h:#74C0C9; --t-a:#8AC469; --t-m:#D4A4DC; --t-r:#D4A4DC; --t-pp:#A7AEBA; --t-rt:#D3AD43;}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's the evidence gap?","acceptedAnswer":{"@type":"Answer","text":"A 2026 study found a new way the cell switches on TFEB, the master switch for lysosome and cleanup genes. When the lysosome is stressed (rather than when food runs low), an adaptor protein called TAX1BP1 pulls a kinase to the lysosome, and that kinase tags FNIP1, which releases TFEB to go to the nucleus. Two different kinases can do the tagging, TBK1 and ULK1, and the study shows that each of them really does it: with purified proteins in a tube, either one tags the site. It also shows that they share the job. Take one of them away and the response still happens, only weaker; take both away and it stops. These tests were done in human cells grown in a lab dish, not in a living animal or a person. What the study does not say is what decides how the work is split - the type of cell, the kind of stress, or simply how much of each kinase the adaptor brings along. That is worth knowing, because the two belong to different parts of cell biology. ULK1 is the protein that starts autophagy, and mTORC1 normally keeps it switched off; TBK1 works in immune signalling. So the answer points at different drugs and different side effects."}},{"@type":"Question","name":"What changed since this question was written?","acceptedAnswer":{"@type":"Answer","text":"Posed 2026-11-06 on the strength of ESP2026, so there is nothing yet to record as a change since. The adjacent canonical step was already held: mTORC1 inhibits ULK1 at an inhibitory site (MTORC1-ULK1, on HOS2009, GAN2009, KIM2011, NAZ2013), which is what makes a ULK1-carried stress route a shared-node question rather than a bookkeeping one."}},{"@type":"Question","name":"What is still open?","acceptedAnswer":{"@type":"Answer","text":"What sets the relative contribution of TBK1 and ULK1, now that both are shown to be competent and partly overlapping. ESP2026 reports an intermediate phenotype for single loss and full loss of the response only for double loss, in U2OS and HEK293T cells under ionophores, a v-ATPase assembly inducer and proteasome inhibition. Untested as far as this corpus holds: whether one kinase dominates in other cell types, whether the split tracks kinase abundance or adaptor binding, whether different kinds of lysosomal stress shift it, and how TAX1BP1 itself reaches the lysosome. Also open, and separate: whether this route operates in any tissue in a living animal, and in people outside the lymphoma context where the pump is mutated. The route still rests on one paper."}},{"@type":"Question","name":"What's the testable hypothesis?","acceptedAnswer":{"@type":"Answer","text":"The simple version of this question is already answered: removing one kinase does not leave the response untouched, it weakens it. So the working guess is that the two share the work in proportion to how much of each the adaptor brings to the lysosome, with the kind of stress playing no part. That guess fails if one kind of lysosomal stress turns out to need TBK1 and another to need ULK1 in the same cell."}},{"@type":"Question","name":"How could this be tested?","acceptedAnswer":{"@type":"Answer","text":"Already done in ESP2026: single and double loss in two cell lines (TBK1 knockout with ULK1 knockdown in U2OS, and the ATP6V1B2 R400Q background in HEK293T), kinase-dead versions of lysosome-tethered kinases, and FNIP1 S296A and S296D mutants. Still needed: the same single-loss comparison in unrelated cell types and under membrane damage and cargo load, with the amount of each kinase and its binding to TAX1BP1 measured in every condition. Without those measurements a stress-selective adaptor cannot be told from one that takes what is available. Separating this from autophagy still needs care, because ULK1 loss removes autophagy initiation as well, so a ULK1-dependent result has to be read against the kinase-dead ULK1 and the S296A mutant rather than against ULK1 loss alone. One control is missing in the paper itself: the in vitro GAP assay was not repeated with S296A, and the authors allow that other FNIP1 sites may contribute, so the attribution of the GAP effect to S296 rests on the cellular mutants."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Oliver's mTOR Atlas","item":"https://mtor-atlas.org/"},{"@type":"ListItem","position":2,"name":"Open Questions","item":"https://mtor-atlas.org/questions/"},{"@type":"ListItem","position":3,"name":"H11"}]}</script><script>
+  (function () {
+    var GA_ID = 'G-420TPC8J46';
+    var SUPPRESS_BOTS = true;
+    var BOT_RES = ['1366x1366', '1280x1200', '1280x1280', '800x600'];
+    var STRONG = ['webdriver', 'headless_ua', 'bot_res'];
+
+    var h = window.location.hostname;
+    if (h !== 'mtor-atlas.org' && !/\.mtor-atlas\.org$/.test(h)) return;
+
+    var n = navigator;
+    var ua = n.userAgent || '';
+    var sw = (window.screen && screen.width) || 0;
+    var sh = (window.screen && screen.height) || 0;
+    var signals = [];
+
+    if (n.webdriver === true) signals.push('webdriver');
+    if (/HeadlessChrome|PhantomJS|Puppeteer|Playwright/i.test(ua)) signals.push('headless_ua');
+    if (!n.languages || n.languages.length === 0) signals.push('no_lang');
+    // Desktopová obrazovka čtvercová nebo na výšku bez dotyku: skutečné monitory takhle nevypadají.
+    if (n.maxTouchPoints === 0 && sw >= 1000 && sw <= sh) signals.push('square_screen');
+    if (BOT_RES.indexOf(sw + 'x' + sh) !== -1) signals.push('bot_res');
+
+    var strong = signals.some(function (x) { return STRONG.indexOf(x) !== -1; });
+    if (SUPPRESS_BOTS && strong) return;
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, {
+      user_agent: ua.slice(0, 100),
+      bot_signals: signals.join(',') || 'none',
+      screen_res: sw + 'x' + sh
+    });
+  })();
+</script><script>function atlasFold(s){var M={'ß':'ss','ı':'i','ø':'o','Ø':'o','æ':'ae','Æ':'ae','œ':'oe','Œ':'oe','ł':'l','Ł':'l','đ':'d','Đ':'d','ð':'d','þ':'th'};return String(s||'').replace(/[ßıøØæÆœŒłŁđĐðþ]/g,function(c){return M[c]||c;}).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}function atlasKey(s){s=String(s||'');var b=atlasFold(s),d=atlasFold(s.replace(/[üÜ]/g,'ue').replace(/[öÖ]/g,'oe').replace(/[äÄ]/g,'ae'));return d===b?b:b+' '+d;}</script><link rel="stylesheet" href="/_astro/_prose_.Bu0tnk6h.css"></head> <body>  <a href="#main" class="skip-link">Skip to content</a> <div class="oma-topbar"><div class="oma-topbar-inner"> <a class="oma-wordmark" href="/" title="Oliver's mTOR Atlas — home"> <svg class="oma-emblem" viewBox="0 0 64 64" role="img" aria-label="Oliver's mTOR Atlas emblem"><path d="M40.89 7.57 A26 26 0 1 1 23.11 7.57" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path><circle cx="32" cy="15" r="9" fill="currentColor"></circle></svg> <span class="oma-name">Oliver's mTOR Atlas</span> <span class="oma-tag">Evidence Platform</span> </a> <div class="topbar-controls"> <div class="topbar-switch-group"> <span class="topbar-switch-label">Reading level</span> <span class="lvsw-btns" role="group" aria-label="Reading level"> <button type="button" data-level="beginner" aria-pressed="false">Beginner</button> <button type="button" data-level="student" aria-pressed="true">Student</button> <button type="button" data-level="research" aria-pressed="false">Research</button> </span> </div> <script>
+(function(){
+  var btns = document.querySelectorAll('.lvsw-btns button');
+  if(!btns.length) return;
+  function apply(lv, persist){
+    if(lv === 'student') document.documentElement.removeAttribute('data-level');
+    else document.documentElement.setAttribute('data-level', lv);
+    Array.prototype.forEach.call(btns, function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.level === lv));
+    });
+    if(persist){ try{ localStorage.setItem('atlas-level', lv); }catch(e){} }
+    // Stránky, které na úroveň reagují víc než skrytím sekce, poslouchají tohle.
+    document.dispatchEvent(new CustomEvent('atlas:level', { detail: lv }));
+    // Produkční pathway explorer (pathway/pathway.js) poslouchá tenhle název
+    // a tenhle tvar detailu — nesahat na něj, je to jeho veřejné rozhraní.
+    document.dispatchEvent(new CustomEvent('atlas-level-change', { detail: { level: lv } }));
+  }
+  var saved = 'student';
+  try { saved = localStorage.getItem('atlas-level') || 'student'; } catch(e){}
+  apply(saved, false);
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener('click', function(){ apply(b.dataset.level, true); });
+  });
+})();
+</script> <div class="topbar-switch-group"> <span class="topbar-switch-label">Mode</span> <button class="theme-toggle" id="themeToggle" type="button" title="Switch theme"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg> <span id="themeLabel">Dark</span> </button> </div> <script>
+(function(){
+  var SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+  var MOON='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  function updateBtn(theme){
+    var btn=document.getElementById('themeToggle'),lbl=document.getElementById('themeLabel');
+    if(!btn||!lbl)return;
+    btn.querySelector('svg').innerHTML = theme==='dark'?SUN:MOON;
+    lbl.textContent = theme==='dark'?'Light':'Dark';
+  }
+  function current(){
+    return document.documentElement.getAttribute('data-theme')
+      || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  }
+  var btn=document.getElementById('themeToggle');
+  if(btn) btn.addEventListener('click',function(){
+    var next = current()==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('atlas-theme',next);}catch(e){}
+    updateBtn(next);
+  });
+  updateBtn(current());
+})();
+</script> </div> </div></div> <div class="oma-tabs-row"><div class="oma-tabs-inner"> <nav class="oma-tabs" aria-label="Main"> <a href="/">Welcome</a><a href="/academy/">Academy</a><a href="/ask/">Answers</a><a href="/pathway/">Pathway</a><a href="/browse/">Studies</a><a href="/authors/">Researchers</a><a href="/questions/" class="active" aria-current="page">Open Questions</a><a href="/field/">The Field</a><a href="/events/">Events</a><a href="/about/">About</a> </nav> </div></div> <script>
+/* A16: na uzkem displeji je menu posuvny pas; aktivni polozku posunout do
+   zaberu (jen scrollLeft pasu, stranka se nehne). */
+(function(){try{if(!matchMedia('(max-width:640px)').matches)return;
+  document.querySelectorAll('.oma-tabs,.oma-subnav-inner').forEach(function(bar){
+    var a=bar.querySelector('a.active,a[aria-current]'); if(!a)return;
+    var x=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2; if(x>0)bar.scrollLeft=x;});
+}catch(e){}})();
+</script> <div class="oma-subnav"><nav class="oma-subnav-inner" aria-label="Section"><a href="/questions/" aria-current="page">All questions</a><a href="/questions/frontier/">Frontier questions</a></nav></div> <main class="wrap" id="main"> <nav class="crumb"><a href="https://mtor-atlas.org/">Oliver's mTOR Atlas</a> · <a href="https://mtor-atlas.org/questions/">Open Questions</a> · H11</nav>  <h1>When does TBK1 carry the lysosomal-stress signal to TFEB, and when does ULK1?</h1> <p class="meta">Mechanism-to-outcome gap · <abbr title="The curator's judgement of how likely this hypothesis is to hold, given the studies in the Atlas. Set by hand, not computed from data, and not a calibrated probability.">editorial confidence</abbr> 60% · evidence stands at: Mechanism in cells · Atlas ID <code>H11</code></p> <p class="meta">Editorial confidence is the curator's judgement of how likely the hypothesis is to hold, given the studies in the Atlas. It is set by hand, not computed from data, and it is not a calibrated probability.</p> <h2>The gap</h2> <p class="summary">A 2026 study found a new way the cell switches on TFEB, the master switch for lysosome and cleanup genes. When the lysosome is stressed (rather than when food runs low), an adaptor protein called TAX1BP1 pulls a kinase to the lysosome, and that kinase tags FNIP1, which releases TFEB to go to the nucleus. Two different kinases can do the tagging, TBK1 and ULK1, and the study shows that each of them really does it: with purified proteins in a tube, either one tags the site. It also shows that they share the job. Take one of them away and the response still happens, only weaker; take both away and it stops. These tests were done in human cells grown in a lab dish, not in a living animal or a person. What the study does not say is what decides how the work is split - the type of cell, the kind of stress, or simply how much of each kinase the adaptor brings along. That is worth knowing, because the two belong to different parts of cell biology. ULK1 is the protein that starts autophagy, and mTORC1 normally keeps it switched off; TBK1 works in immune signalling. So the answer points at different drugs and different side effects.</p> <p class="meta lv-hide-beginner"><em>Technical framing:</em> <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a> (Nature 2026) reports a nutrient-independent lysosomal route to TFEB: lysosomal stress acting through the v-ATPase recruits TBK1 or ULK1 to the lysosome via the TAX1BP1 adaptor, either kinase phosphorylates FNIP1 at S296, FLCN:FNIP is inhibited, and TFEB enters the nucleus. The Atlas carries this as four links (VATPASE-TAX1BP1, TAX1BP1-TBK1, TAX1BP1-ULK1, TBK1-FNIP1) alongside the pre-existing ULK1-FNIP1. The gap is in the word &#39;or&#39;. <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a> shows that either kinase phosphorylates FNIP1 S296 directly in vitro with purified components and mass spectrometry, that losing TBK1 or ULK1 alone leaves an intermediate TFEB response, and that only losing both abolishes FNIP1 phosphorylation and TFEB translocation. The authors read this as redundancy. What the study does not establish is what sets each kinase&#39;s share: cell type, the kind or duration of lysosomal stress, or simply how much of each kinase the TAX1BP1 adaptor brings to the lysosome. The loss-of-function comparison comes from two human cell lines and from stressors of similar kind. That matters beyond bookkeeping, because the two kinases are not interchangeable elsewhere: ULK1 is the autophagy-initiating kinase that mTORC1 itself holds off through an inhibitory site (MTORC1-ULK1), while TBK1 sits in innate-immune signalling. If ULK1 carries this route, the stress input and the autophagy machinery share a node and mTORC1 can act on both sides of it; if TBK1 carries it, the lysosomal-stress arm is wired to immune signalling instead. Each reading predicts a different drug target and a different set of off-pathway consequences. All four links rest on this one study, in human cell lines plus ATP6V1B2-mutant follicular lymphoma samples, and none of them is independently reviewed.</p><h2>What changed since this question was written</h2><p>Posed 2026-11-06 on the strength of <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a>, so there is nothing yet to record as a change since. The adjacent canonical step was already held: mTORC1 inhibits ULK1 at an inhibitory site (MTORC1-ULK1, on <a class="study-ref" href="/study/HOS2009/" title="Nutrient-dependent mTORC1 association with the ULK1-Atg13-FIP200 complex required for autophagy (2009)">HOS2009</a>, <a class="study-ref" href="/study/GAN2009/" title="ULK1.ATG13.FIP200 complex mediates mTOR signaling and is essential for autophagy (2009)">GAN2009</a>, <a class="study-ref" href="/study/KIM2011/" title="AMPK and mTOR regulate autophagy through direct phosphorylation of Ulk1 (2011)">KIM2011</a>, <a class="study-ref" href="/study/NAZ2013/" title="mTOR inhibits autophagy by controlling ULK1 ubiquitylation, self-association and function through AMBRA1 and TRAF6 (2013)">NAZ2013</a>), which is what makes a ULK1-carried stress route a shared-node question rather than a bookkeeping one.</p><h2>What is still open</h2><p>What sets the relative contribution of TBK1 and ULK1, now that both are shown to be competent and partly overlapping. <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a> reports an intermediate phenotype for single loss and full loss of the response only for double loss, in U2OS and HEK293T cells under ionophores, a v-ATPase assembly inducer and proteasome inhibition. Untested as far as this corpus holds: whether one kinase dominates in other cell types, whether the split tracks kinase abundance or adaptor binding, whether different kinds of lysosomal stress shift it, and how TAX1BP1 itself reaches the lysosome. Also open, and separate: whether this route operates in any tissue in a living animal, and in people outside the lymphoma context where the pump is mutated. The route still rests on one paper.</p> <h2>The hypothesis</h2> <p>The simple version of this question is already answered: removing one kinase does not leave the response untouched, it weakens it. So the working guess is that the two share the work in proportion to how much of each the adaptor brings to the lysosome, with the kind of stress playing no part. That guess fails if one kind of lysosomal stress turns out to need TBK1 and another to need ULK1 in the same cell.</p> <p class="meta lv-hide-beginner"><em>Technical framing:</em> The strict null, that losing either kinase alone leaves the response intact, is not what <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a> reports: single loss gives an intermediate response. The working hypothesis is therefore abundance-driven sharing: each kinase contributes in proportion to how much of it TAX1BP1 recruits, and neither is selected by the kind of stress. It fails if, in one cell type with both kinases present, one kind of lysosomal stress requires TBK1 and another requires ULK1.</p><h2>How it could be tested</h2><p>Already done in <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a>: single and double loss in two cell lines (TBK1 knockout with ULK1 knockdown in U2OS, and the ATP6V1B2 R400Q background in HEK293T), kinase-dead versions of lysosome-tethered kinases, and FNIP1 S296A and S296D mutants. Still needed: the same single-loss comparison in unrelated cell types and under membrane damage and cargo load, with the amount of each kinase and its binding to TAX1BP1 measured in every condition. Without those measurements a stress-selective adaptor cannot be told from one that takes what is available. Separating this from autophagy still needs care, because ULK1 loss removes autophagy initiation as well, so a ULK1-dependent result has to be read against the kinase-dead ULK1 and the S296A mutant rather than against ULK1 loss alone. One control is missing in the paper itself: the in vitro GAP assay was not repeated with S296A, and the authors allow that other FNIP1 sites may contribute, so the attribution of the GAP effect to S296 rests on the cellular mutants.</p> <h2>Related studies</h2> <div class="scroll"><table class="idx"> <thead><tr><th>Year</th><th>Evidence</th><th>Study</th></tr></thead> <tbody><tr> <td class="c-year">2026</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/ESP2026/">A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. <span class="s-sid">ESP2026</span></a> <span class="s-sub">Identifies a nutrient-independent lysosomal pathway in which v-ATPase recruits TBK1/ULK1 to phosphorylate FNIP1, inhibiting the FLCN:FNIP complex and releasing TFEB for nuclear translocation; recurrent ATP6V1B2 mutations found in follicular lymphoma patients constitutively hyperactivate this axis, driving TFEB-dependent tumor proliferation.
+</span> </td> </tr><tr> <td class="c-year">2020</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/NAP2020/">A substrate-specific mTORC1 pathway underlies Birt-Hogg-Dubé syndrome. <span class="s-sid">NAP2020</span></a> <span class="s-sub">A substrate-specific mTORC1-TFEB pathway (RagC/D-dependent) drives Birt-Hogg-Dube kidney disease.
+</span> </td> </tr><tr> <td class="c-year">2017</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/ABU2017/">Lysosomal metabolomics reveals V-ATPase- and mTOR-dependent regulation of amino acid efflux from lysosomes <span class="s-sid">ABU2017</span></a> <span class="s-sub">Turns the lysosome from a place where mTORC1 is switched on into something mTORC1 also controls: inhibiting mTOR strongly reduces the efflux of most essential amino acids out of the lysosome, so the organelle becomes a store rather than a source. Measured directly by rapidly isolating lysosomes and profiling their contents, which is why the claim is about concentrations inside the organelle and not inferred from signalling readouts. Boundary: quantified in one human cell line (HEK-293T), though mTOR inhibition had similar effects in further cell lines and with several chemically distinct inhibitors (Torin1, AZD8055, WYE-132, rapamycin); acute pharmacological inhibition.
+</span> </td> </tr><tr> <td class="c-year">2011</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/ZON2011/">mTORC1 senses lysosomal amino acids through an inside-out mechanism that requires the vacuolar H(+)-ATPase <span class="s-sid">ZON2011</span></a> <span class="s-sub">Showed amino acid sensing starts INSIDE the lysosome: amino acids accumulate in the lumen and the v-ATPase relays that signal outward (&#39;inside-out&#39;) to Ragulator-Rag. A surprising twist on where the cell measures its nutrient status.
+</span> </td> </tr><tr> <td class="c-year">2009</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/GAN2009/">ULK1.ATG13.FIP200 complex mediates mTOR signaling and is essential for autophagy <span class="s-sid">GAN2009</span></a> <span class="s-sub">The ULK1-ATG13-FIP200 complex transmits mTOR signalling to initiate autophagy.
+</span> </td> </tr><tr> <td class="c-year">2009</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/HOS2009/">Nutrient-dependent mTORC1 association with the ULK1-Atg13-FIP200 complex required for autophagy <span class="s-sid">HOS2009</span></a> <span class="s-sub">Showed the DIRECT brake mTORC1 uses on autophagy: when nutrients are plentiful, mTORC1 physically joins the ULK1-Atg13-FIP200 complex (the autophagy-starter kinase) and phosphorylates ULK1 to keep it off. Starvation or rapamycin releases this brake and autophagy begins.
+</span> </td> </tr><tr> <td class="c-year">2011</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/KIM2011/">AMPK and mTOR regulate autophagy through direct phosphorylation of Ulk1 <span class="s-sid">KIM2011</span></a> <span class="s-sub">Revealed the tug-of-war over ULK1: the energy sensor AMPK phosphorylates ULK1 at activating sites to turn autophagy ON when energy is low, while mTORC1 phosphorylates a different site (Ser757) to keep it OFF and even blocks AMPK from reaching ULK1. Two opposing kinases wired to the same switch.
+</span> </td> </tr><tr> <td class="c-year">2013</td> <td class="c-ev"><span class="tier t-M" title="Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality" aria-label="Evidence type M: Molecular — cells, biochemistry, structure — this describes the kind of study, not its quality">M</span></td> <td> <a class="s-title" href="/study/NAZ2013/">mTOR inhibits autophagy by controlling ULK1 ubiquitylation, self-association and function through AMBRA1 and TRAF6 <span class="s-sid">NAZ2013</span></a> <span class="s-sub">mTOR restrains autophagy by controlling ULK1 ubiquitylation and stability via AMBRA1/TRAF6.
+</span> </td> </tr></tbody> </table></div> <details class="disc" id="revlogBlock"> <summary><h2>Revision history</h2><span class="hint"><span class="h-show">Show</span><span class="h-hide">Hide</span></span></summary> <div class="disc-body"> <ul class="revlog"><li>2026-11-06: Card created. The four <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a> links had been in the pathway model since 2026-10-20 with the TBK1/ULK1 alternative stated in their mechanism text and nowhere recorded as an open question, so the ambiguity was visible to a reader of the links and invisible as a gap.</li><li>2026-12-23: Re-read against the <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a> extended data and the peer review file. The card had said that the study does not separate the two kinases and that no single or double loss-of-function comparison is held here. <a class="study-ref" href="/study/ESP2026/" title="A TBK1/ULK1 signalling axis couples lysosomal stress to TFEB activation. (2026)">ESP2026</a> contains both, and also direct in vitro phosphorylation of S296 by each kinase with purified components. The question is therefore no longer whether the kinases are redundant but what sets each one&#39;s share, and the strict redundancy null has been withdrawn. Gap, still_open, hypothesis and how_to_test narrowed accordingly, in both registers. No prediction block was added: AlphaFold Kinome ranks both kinases low for this site, which disagrees with the measured phosphorylation, so it would mislead rather than inform. Figures 4E, 4F, 4L and 4M are known only from the authors&#39; replies to reviewers; the main text is paywalled.</li></ul> </div> </details><p><a href="/questions/">← All open questions</a> · <a href="/questions/frontier/">Frontier questions</a></p>  <section class="oma-fb" id="oma-fb" aria-label="Page feedback" data-astro-cid-ukalbhrz> <div class="oma-fb-ask" data-astro-cid-ukalbhrz> <span class="oma-fb-q" id="oma-fb-q" data-astro-cid-ukalbhrz>Was this page useful?</span> <span class="oma-fb-btns" role="group" aria-labelledby="oma-fb-q" data-astro-cid-ukalbhrz> <button type="button" data-vote="yes" data-astro-cid-ukalbhrz>Yes</button> <button type="button" data-vote="no" data-astro-cid-ukalbhrz>No</button> </span> </div> <p class="oma-fb-thanks" role="status" hidden data-astro-cid-ukalbhrz>Thank you. Your answer was counted anonymously.</p> </section> <noscript><style>.oma-fb,.oma-fb-fix{display:none}</style></noscript> <script>
+(function () {
+  var seg = (location.pathname.split('/')[1] || 'home')
+    .replace(/[^a-z0-9_-]/gi, '').toLowerCase().slice(0, 40) || 'home';
+  function send(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
+  }
+
+  // Kliky na Follow / Share na Bluesky (patička).
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-cta]') : null;
+    if (a) send('bluesky_cta', { cta: a.getAttribute('data-cta'), page_type: seg });
+  });
+
+  // "Report an error": krátký text → GA4 event correction_report.
+  var fix = document.getElementById('oma-fb-fix');
+  if (fix) {
+    var open = fix.querySelector('.oma-fb-fix-open');
+    var form = fix.querySelector('.oma-fb-fix-form');
+    var input = fix.querySelector('#oma-fb-fix-text');
+    var count = fix.querySelector('.oma-fb-fix-count');
+    var ok = fix.querySelector('.oma-fb-fix-ok');
+    var okKey = 'atlas-ok:' + location.pathname;
+    try { if (localStorage.getItem(okKey)) ok.hidden = true; } catch (e) {}
+    ok.addEventListener('click', function () {
+      send('looks_right', { page_type: seg, page_path: location.pathname });
+      try { localStorage.setItem(okKey, '1'); } catch (e) {}
+      ok.hidden = true;
+      fix.querySelector('.oma-fb-fix-okthanks').hidden = false;
+    });
+    open.addEventListener('click', function () {
+      form.hidden = false;
+      open.hidden = true;
+      open.setAttribute('aria-expanded', 'true');
+      input.focus();
+      send('correction_open', { page_type: seg });
+    });
+    input.addEventListener('input', function () {
+      count.textContent = input.value.length + ' / 100';
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.replace(/\s+/g, ' ').trim().slice(0, 100);
+      if (!text) return;
+      send('correction_report', { report_text: text, page_type: seg, page_path: location.pathname });
+      form.hidden = true;
+      fix.querySelector('.oma-fb-fix-ask').hidden = true;
+      fix.querySelector('.oma-fb-fix-thanks').hidden = false;
+    });
+  }
+
+  var box = document.getElementById('oma-fb');
+  if (!box) return;
+
+  var key = 'atlas-fb:' + location.pathname;
+  try { if (localStorage.getItem(key)) { box.classList.add('is-off'); return; } } catch (e) {}
+
+  var on = false, seconds = 0;
+  function reveal() {
+    if (on) return;
+    on = true;
+    box.classList.add('is-on');
+    window.removeEventListener('scroll', check);
+    clearInterval(timer);
+  }
+  function check() {
+    var h = document.documentElement;
+    var longPage = h.scrollHeight > window.innerHeight * 1.5;
+    var seen = (window.scrollY + window.innerHeight) / Math.max(h.scrollHeight, 1);
+    if (longPage && seen >= 0.6) reveal();
+  }
+  var timer = setInterval(function () {
+    if (!document.hidden && ++seconds >= 25) reveal();
+  }, 1000);
+  window.addEventListener('scroll', check, { passive: true });
+
+  box.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button[data-vote]') : null;
+    if (!b) return;
+    var vote = b.getAttribute('data-vote');
+    send('page_feedback', { vote: vote, page_type: seg });
+    try { localStorage.setItem(key, vote); } catch (err) {}
+    box.querySelector('.oma-fb-ask').hidden = true;
+    box.querySelector('.oma-fb-thanks').hidden = false;
+  });
+})();
+</script>  <script>
+(function () {
+  var seg = (location.pathname.split('/')[1] || 'home')
+    .replace(/[^a-z0-9_-]/gi, '').toLowerCase().slice(0, 40) || 'home';
+  function send(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
+  }
+
+  var interacted = false;
+  ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (t) {
+    window.addEventListener(t, function () { interacted = true; }, { passive: true, once: true });
+  });
+
+  // deep_read: viditelný čas + scroll + skutečná interakce, jednou za stránku.
+  var visibleMs = 0, last = null, doneRead = false;
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') {
+      if (last !== null) visibleMs += now - last;
+      last = now;
+    } else { last = null; }
+    check();
+  }
+  function scrolled() {
+    var de = document.documentElement;
+    var total = Math.max(de.scrollHeight, document.body.scrollHeight);
+    var seen = (window.scrollY || de.scrollTop || 0) + window.innerHeight;
+    if (total <= window.innerHeight * 1.15) return 1;
+    return seen / total;
+  }
+  function check() {
+    if (doneRead || !interacted) return;
+    if (visibleMs >= 45000 && scrolled() >= 0.7) {
+      doneRead = true;
+      send('deep_read', { page_type: seg });
+    }
+  }
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('scroll', check, { passive: true });
+  setInterval(tick, 1000);
+
+  // second_step + source_click.
+  var doneStep = false;
+  var SOURCES = /(^|\.)(pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov|doi\.org|biorxiv\.org|medrxiv\.org|clinicaltrials\.gov|europepmc\.org|figshare\.com|nature\.com|science\.org|cell\.com|zenodo\.org)$/i;
+  var DOWNLOADS = /^\/(data\/exports\/.+\.(csv|json)|papers\/.+\.pdf|CITATION\.cff|api\/openapi\.json|api\/v1\/.+\.json)$/i;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.origin === location.origin) {
+      // data_download (5. 12. 2026): stažení dat nebo práce je nejsilnější
+      // doklad skutečného použití. GA4 enhanced measurement .json nezná a
+      // stránky API nejsou soubory, proto vlastní event. Posílá jen cestu.
+      if (DOWNLOADS.test(u.pathname)) {
+        send('data_download', { page_type: seg, file: u.pathname.slice(0, 100) });
+        return;
+      }
+      if (doneStep || u.pathname === location.pathname) return;
+      doneStep = true;
+      var next = (u.pathname.split('/')[1] || 'home')
+        .replace(/[^a-z0-9_-]/gi, '').toLowerCase().slice(0, 40) || 'home';
+      send('second_step', { page_type: seg, next_type: next });
+    } else if (SOURCES.test(u.hostname)) {
+      send('source_click', { page_type: seg, source_host: u.hostname.replace(/^www\./, '').slice(0, 60) });
+    }
+  });
+})();
+</script> </main> <footer class="oma-footer"> <p><strong>Oliver's mTOR Atlas</strong> — an evidence-graded database of the mTOR
+  pathway. Every entry traces to a primary paper and is labelled by the kind of study
+  behind it. Curated by <a href="/author/oliver-barton/">Oliver Barton</a>, Prague.</p> <p class="oma-footer-follow">Does the Atlas help you?
+<a class="oma-btn" href="https://bsky.app/profile/oliver-barton.bsky.social" target="_blank" rel="noopener noreferrer" data-cta="follow" aria-label="Follow me on Bluesky" title="Follow me on Bluesky">Follow me <svg class="oma-bsky" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"></path></svg></a> <a class="oma-btn" href="https://bsky.app/intent/compose?text=TBK1%20or%20ULK1%3A%20which%20signals%20lysosomal%20stress%20to%20TFEB%3F%0A%0Ahttps%3A%2F%2Fmtor-atlas.org%2Fquestion%2Fwhen-does-tbk1-carry-the-lysosomal-stress-signal-to-tfeb-and-when-does-ulk1%2F%0A%0Avia%20%40oliver-barton.bsky.social" target="_blank" rel="noopener noreferrer" data-cta="share" aria-label="Share on Bluesky" title="Share on Bluesky">Share <svg class="oma-bsky" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"></path></svg></a> </p> <div class="oma-footer-links"> <a href="/">Full interactive Atlas</a><a href="/browse/">Browse the Atlas</a><a href="/authors/">Researchers</a><a href="/questions/">Open Questions</a><a href="/academy/">Academy</a><a href="/answers/">Answers</a><a href="/glossary/">Glossary</a><a href="/about/">About</a><a href="/about/methodology/">Methodology</a><a href="/data/">Data &amp; Citation</a><a href="/api/">API</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a> </div> <div class="oma-footer-meta">
+Page last updated <time datetime="2026-12-26T15:50:41.000Z">26 Dec 2026, 16:50</time> Prague time
+</div> </footer>  <script>
+(function(){
+  var TIER = {S:1, H:2, A:3, M:4, R:5, PP:6, RT:7};
+  var MISS = {};   // chybějící hodnota — patří na konec v obou směrech,
+                   // ne nahoru jen proto, že „—" je v abecedě před číslicí
+  function key(td){
+    if(!td) return '';
+    if(td.dataset && td.dataset.sort !== undefined) return td.dataset.sort;
+    var badge = td.querySelector && td.querySelector('.tier');
+    if(badge) return TIER[badge.textContent.trim()] || 99;
+    var s = (td.textContent || '').trim();
+    var n = s.replace(/[\s,\u00a0]/g, '');
+    if(/^-?\d+(\.\d+)?$/.test(n)) return parseFloat(n);
+    if(!s || s === '\u2014' || s === '\u2013' || s === '-') return MISS;
+    return s.toLowerCase();
+  }
+  function cmp(a, b){
+    if(typeof a === 'number' && typeof b === 'number') return a - b;
+    return String(a).localeCompare(String(b), 'en');
+  }
+  function enhance(table){
+    var head = table.tHead && table.tHead.rows[0];
+    var body = table.tBodies && table.tBodies[0];
+    if(!head || !body || body.rows.length < 3) return;
+    var ths = Array.prototype.slice.call(head.cells);
+    ths.forEach(function(th, i){
+      if(th.dataset && th.dataset.nosort !== undefined) return;
+      th.className += (th.className ? ' ' : '') + 'th-sort';
+      th.tabIndex = 0;
+      th.setAttribute('role', 'button');
+      th.title = 'Sort by ' + (th.textContent || '').trim();
+      var asc = true;
+      function run(){
+        var rows = Array.prototype.slice.call(body.rows);
+        var dec = rows.map(function(r, n){ return {r: r, k: key(r.cells[i]), n: n}; });
+        var dir = asc ? 1 : -1;
+        dec.sort(function(x, y){
+          if((x.k === MISS) !== (y.k === MISS)) return x.k === MISS ? 1 : -1;
+          if(x.k === MISS) return x.n - y.n;
+          var c = cmp(x.k, y.k);
+          return c ? c * dir : x.n - y.n;
+        });
+        var frag = document.createDocumentFragment();
+        dec.forEach(function(d){ frag.appendChild(d.r); });
+        body.appendChild(frag);
+        ths.forEach(function(o){
+          o.removeAttribute('aria-sort');
+          o.className = o.className.replace(/\s*is-(asc|desc)/g, '');
+        });
+        th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+        th.className += ' is-' + (asc ? 'asc' : 'desc');
+      }
+      th.addEventListener('click', function(){ run(); asc = !asc; });
+      th.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); run(); asc = !asc; }
+      });
+    });
+  }
+  function boot(){
+    Array.prototype.forEach.call(document.querySelectorAll('table.idx'), enhance);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script> </body> </html>

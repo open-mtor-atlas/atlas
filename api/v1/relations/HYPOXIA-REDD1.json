@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "HYPOXIA-REDD1",
+  "claim": "Hypoxia activates REDD1 (DDIT4)",
+  "source": {
+   "name": "Hypoxia",
+   "entity": "hypoxia"
+  },
+  "target": {
+   "name": "REDD1 (DDIT4)",
+   "entity": "redd1-ddit4"
+  },
+  "effect": "activates",
+  "type": "transcriptional",
+  "directness": "indirect",
+  "timescale": "hours",
+  "compartment": "nucleus",
+  "map_band": "nucleus",
+  "species": [
+   "mammalian cells"
+  ],
+  "mechanism": "Low oxygen induces REDD1 transcriptionally over hours, slower than AMPK. REDD1 protein is short-lived, so the signal lasts only as long as hypoxia keeps the gene switched on.",
+  "mechanism_beginner": "Low oxygen switches on the gene for REDD1 over hours - slower than AMPK. REDD1 protein is short-lived, so the signal lasts only while low oxygen keeps the gene on.",
+  "context": null,
+  "boundary": "Two independent labs in mammalian cells under acute hypoxia (BRU2004; DEY2008, which also showed the mechanism, REDD1 releasing TSC2 from 14-3-3, and REDD1 loss driving xenograft growth). Human data are expression correlations in tumours only.",
+  "boundary_tags": [],
+  "conflict": null,
+  "note": "Thin - one supporting study.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Genetic epistasis",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "BRU2004",
+    "DEY2008"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/HYPOXIA-REDD1/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/HYPOXIA-REDD1.json"
+ }
+}

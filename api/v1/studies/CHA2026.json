@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "CHA2026",
+  "title": "TFEB maintains pancreatic homeostasis by restraining MTORC1 hyperactivation via the TSC1-TSC2 complex.",
+  "authors": "Chao X; Chen S; Lv R; Tan S; Zhao Y; Wang L; Chen Y; Jin H; Sun X; Liu Z; Wang S",
+  "year": 2026,
+  "journal": "Autophagy",
+  "doi": "10.1080/15548627.2026.2780534",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "43194609",
+  "pmcid": null,
+  "retracted_on": null,
+  "retraction_notice": null,
+  "evidence": {
+   "code": "A",
+   "label": "Animal model",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Mouse + Human (pancreatitis)",
+  "peer_reviewed": true,
+  "finding": "In human pancreatitis specimens and mouse pancreatitis models, mTORC1 hyperactivation occurred together with TFEB deficiency. Deleting Tfeb (alone or with Tfe3) further increased mTORC1 activity; TFEB bound the Tsc1 and Tsc2 promoters and controlled their expression. Acinar-cell-specific Tsc2 knockout caused spontaneous acute pancreatitis with mTORC1 hyperactivity, ER stress and progressive acinar injury. Mouse genetics; the human data are tissue observations.",
+  "url": "https://mtor-atlas.org/study/CHA2026/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/CHA2026.json",
+  "abstract_excerpt": "Defective TFEB (transcription factor EB) activity and dysregulated lysosomal function constitute pathological hallmarks of both clinical and experimental pancreatitis. However, the regulatory mechanisms governing TFEB activity during pancreatitis initiation and progression remain elusive. Canonically, MTOR (mechanistic target of rapamycin kinase) complex 1 (MTORC1) inhibits TFEB nuclear translocation and transcriptional activity through phosphorylation. Here, we demonstrated concomitant MTORC1 hyperactivation and TFEB deficiency in human pancreatitis specimens and murine experimental models.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Tfeb knockout (alone or with Tfe3); pancreatic acinar cell-specific Tsc2 knockout",
+   "target": "TFEB-TSC1/TSC2-mTORC1",
+   "species": "Mouse + Human",
+   "effect": "Loss of TFEB increases mTORC1 activity; acinar Tsc2 loss causes spontaneous acute pancreatitis",
+   "limitations": "Boundary: mouse pancreatitis models and human pancreatitis specimens; the human data are tissue observations, not an intervention. Extracted from the PubMed abstract only (no PMC full text at time of entry); dose, sample size and effect sizes not given in the abstract."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": "Daily check 2026-12-17, from the PubMed abstract (no PMCID)",
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "tsc1-tsc2",
+    "name": "TSC1/TSC2",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "tfeb",
+    "name": "TFEB",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   }
+  ],
+  "relations": {
+   "supports": [
+    "TSC-MTORC1"
+   ],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "BOU2026",
+   "PEN2011",
+   "ZHANG2026",
+   "ATK2026"
+  ]
+ }
+}

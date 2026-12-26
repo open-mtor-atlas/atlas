@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "S6K1-PDCD4",
+  "claim": "S6K1 inhibits PDCD4",
+  "source": {
+   "name": "S6K1",
+   "entity": "s6k1"
+  },
+  "target": {
+   "name": "PDCD4",
+   "entity": "pdcd4"
+  },
+  "effect": "inhibits",
+  "type": "degradation",
+  "directness": "direct",
+  "timescale": "minutes",
+  "compartment": "cytosol",
+  "map_band": "cytosol",
+  "species": [
+   "mammalian cells"
+  ],
+  "mechanism": "S6K1 tags PDCD4 for destruction. PDCD4 is itself a translation inhibitor, so removing it is a second, parallel way mTORC1 lifts a brake on protein synthesis.",
+  "mechanism_beginner": "S6K1 marks PDCD4, itself a brake on protein-building, for destruction – a second way mTORC1 releases the brake.",
+  "context": null,
+  "boundary": "Mammalian cell lines in three labs (DOR2006; BLE2012; MAT2014 in liver cancer cells). MAT2014 found that degradation needs phosphorylation of the beta-TrCP degron sites Ser71/Ser76, while the S6K1 site Ser67 was not essential for TPA-induced suppression, so other kinases can feed the same degradation. Not shown in tissue.",
+  "boundary_tags": [],
+  "conflict": null,
+  "note": "Thin - one supporting study.",
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "high",
+   "human_relevance": "plausible",
+   "human_relevance_label": "plausible in people, not shown directly",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "DOR2006",
+    "BLE2012",
+    "MAT2014"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/S6K1-PDCD4/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/S6K1-PDCD4.json"
+ }
+}

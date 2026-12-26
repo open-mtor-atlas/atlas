@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "phgdh",
+  "name": "PHGDH",
+  "type": "Gene/Protein",
+  "synonyms": [
+   "phosphoglycerate dehydrogenase",
+   "3-phosphoglycerate dehydrogenase"
+  ],
+  "identifiers": null,
+  "identifiers_status": {
+   "state": "pending",
+   "scope": "single",
+   "reason": "One human gene product whose HGNC and UniProt identifiers are not looked up yet. They are filled from UniProt by a script, never from memory."
+  },
+  "ontology_refs": [],
+  "description": "Enzyme that commits glucose-derived carbon to de novo serine synthesis. Beyond that metabolic job it also works in the nucleus as a transcriptional regulator, independently of its enzymatic activity: in astrocytes it promotes transcription of IKKa and HMGB1, which suppress autophagy and, according to earlier work, act through mTOR. Altered PHGDH expression is a biomarker of late-onset Alzheimer's disease, and in human brain organoids and mouse models this transcriptional function is tied to amyloid pathology (CHEN2025). The allosteric inhibitor NCT-503 blocks the promoter binding rather than the enzyme activity. Its relationship to mTOR in the Atlas rests on a single study, in which mTOR activity was measured as a readout and not manipulated.",
+  "study_count": 1,
+  "relation_count": 1,
+  "page_status": {
+   "state": "published",
+   "reason": null
+  },
+  "url": "https://mtor-atlas.org/gene/phgdh/",
+  "api_url": "https://mtor-atlas.org/api/v1/entities/phgdh.json",
+  "structure": null,
+  "description_beginner": "An enzyme that normally helps the cell build the amino acid serine out of sugar. It turns out to have a second job: it can enter the nucleus and switch other genes on, which has nothing to do with its work as an enzyme. In brain support cells called astrocytes, the genes it switches on hold back autophagy, the cell's recycling system, and that lets amyloid build up in Alzheimer's disease. So far this rests on just one study, and in it mTOR was only measured, not switched off, so that part of the chain is not settled.",
+  "reading_levels": {
+   "beginner": "An enzyme with a second job as a gene switch.",
+   "student": "Serine-synthesis enzyme that also binds promoters and drives IKKa and HMGB1 transcription in astrocytes, independently of its enzymatic activity.",
+   "research": "The transcriptional function maps to an HHTH DNA-binding domain and is blocked by NCT-503; the step onward to mTOR is taken from earlier literature rather than tested in the study that supports this node."
+  },
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "CHEN2025",
+    "title": "Transcriptional regulation by PHGDH drives amyloid pathology in Alzheimer's disease",
+    "authors": "Chen J; Hadi F; Wen X; Zhao W; Xu M; Xue S; Lin P; Calandrelli R; Richard JLC; Song Z; Li J; Amani A; Liu Y; Chen X; Zhong S",
+    "year": 2025,
+    "journal": "Cell",
+    "doi": "10.1016/j.cell.2025.03.045",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "40273909",
+    "pmcid": "PMC12204802",
+    "retracted_on": null,
+    "retraction_notice": null,
+    "evidence": {
+     "code": "A",
+     "label": "Animal model",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Mechanism",
+    "model_system": "Human brain organoids (serum-exposed late-onset AD model) with astrocyte-specific AAV knockdown and overexpression of PHGDH; 5XFAD and APP-knockin mice treated with NCT-503; U87MG cells",
+    "peer_reviewed": true,
+    "finding": "PHGDH, known as an enzyme of serine synthesis, also acts in the nucleus as a transcriptional regulator independently of its enzymatic activity: in astrocytes it drives transcription of IKKa and HMGB1, which suppress autophagy and accelerate amyloid pathology. In serum-exposed human brain organoids modelling late-onset Alzheimer's disease, astrocytes showed more phosphorylated mTOR, more nuclear NF-kB and fewer autophagosomes, and astrocyte-specific knockdown of PHGDH reversed all three; overexpression of enzymatically dead PHGDH reproduced the effect, separating it from serine synthesis. Knocking down IKKa and HMGB1 together, though neither alone, mitigated the pathology caused by PHGDH overexpression. The blood-brain-barrier-permeable allosteric inhibitor NCT-503, which blocks PHGDH promoter binding rather than its enzyme activity, lowered amyloid plaque numbers by 44% in cortex, 62% in dentate gyrus and 49% in CA1 of 5XFAD mice (20 mg/kg intraperitoneally three times a week for 8 weeks, 5 mice per group), and in APP-knockin mice reduced anxiety-like behaviour and shortened escape distance in the Barnes maze, in both models without lowering brain L-serine. Boundary: the step from IKKa and HMGB1 to mTOR is taken from earlier literature, not tested here — mTOR activity appears as a readout (p-mTOR in organoids) and no mTOR inhibitor was used, so this study places a new input upstream of the mTOR-autophagy axis rather than testing that axis. Mouse groups are small (5 per group for plaques, 6 to 10 for behaviour), behaviour was assessed with two tests, and the organoid model of late-onset disease is induced by serum exposure.",
+    "url": "https://mtor-atlas.org/study/CHEN2025/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/CHEN2025.json"
+   }
+  ],
+  "relations": [
+   {
+    "id": "PHGDH-AUTOPHAGY",
+    "claim": "PHGDH inhibits Autophagy",
+    "source": {
+     "name": "PHGDH",
+     "entity": "phgdh"
+    },
+    "target": {
+     "name": "Autophagy",
+     "entity": "autophagy"
+    },
+    "effect": "inhibits",
+    "type": "transcriptional",
+    "directness": "indirect",
+    "timescale": "days",
+    "compartment": "nucleus",
+    "map_band": "nucleus",
+    "species": [
+     "Human (brain organoids)",
+     "mouse (5XFAD",
+     "APP-knockin)"
+    ],
+    "mechanism": "In astrocytes, PHGDH acts in the nucleus and promotes transcription of IKKa and HMGB1, which hold autophagy back; earlier work reports that these two act through mTOR, a step measured here but not manipulated.",
+    "mechanism_beginner": "Brain support cells called astrocytes clear worn-out material through autophagy, the cell's recycling system. PHGDH can enter the nucleus and switch on two genes, IKKa and HMGB1, that slow this recycling down, which lets amyloid build up. Older work suggests the two act through mTOR, but this study measured mTOR rather than switching it off, so that part of the chain is not settled here.",
+    "context": "Recorded for astrocytes. The study does not test whether PHGDH does the same in neurons or microglia.",
+    "boundary": "Shown for astrocytes in human brain organoids modelling late-onset Alzheimer's disease and in two amyloid mouse models, using astrocyte-targeted knockdown and overexpression, so the link is specific to that cell type. The step from IKKa and HMGB1 to mTOR is cited from earlier literature rather than tested here, and no mTOR inhibitor was used. Mouse groups are small (3 to 5 for plaque counts, 6 to 10 for behaviour).",
+    "boundary_tags": [
+     "single-study",
+     "tissue-specific"
+    ],
+    "conflict": null,
+    "note": "Recorded as an indirect link. The study reports PHGDH's transcriptional control of IKKa and HMGB1 and fewer autophagosomes in astrocytes; the intervening mTOR step comes from earlier work and appears here as raised phosphorylated mTOR rather than as something that was switched off.",
+    "consensus_contested": false,
+    "curation_contested": false,
+    "contested": false,
+    "confidence": {
+     "mechanistic": "medium",
+     "human_relevance": "plausible",
+     "human_relevance_label": "plausible in people, not shown directly",
+     "consensus": "emerging",
+     "consensus_label": "emerging, few independent studies"
+    },
+    "evidence": {
+     "kind": "Genetic loss-of-function / rescue",
+     "strongest": {
+      "code": "A",
+      "label": "Animal model"
+     },
+     "strongest_scope": "mechanism",
+     "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+     "supporting": [
+      "CHEN2025"
+     ],
+     "conflicting": []
+    },
+    "external_refs": [],
+    "reviewed": null,
+    "updated": null,
+    "checked": null,
+    "review_status": "unreviewed",
+    "reviewer": null,
+    "curation_status": "Proposed",
+    "url": "https://mtor-atlas.org/relation/PHGDH-AUTOPHAGY/",
+    "api_url": "https://mtor-atlas.org/api/v1/relations/PHGDH-AUTOPHAGY.json"
+   }
+  ]
+ }
+}

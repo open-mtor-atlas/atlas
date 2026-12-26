@@ -1,0 +1,51 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "H11",
+  "kind": "open-question",
+  "title": "When does TBK1 carry the lysosomal-stress signal to TFEB, and when does ULK1?",
+  "category": "Mechanism-to-outcome gap",
+  "confidence": 0.6,
+  "evidence_stands_at": "Mechanism in cells",
+  "gap": "ESP2026 (Nature 2026) reports a nutrient-independent lysosomal route to TFEB: lysosomal stress acting through the v-ATPase recruits TBK1 or ULK1 to the lysosome via the TAX1BP1 adaptor, either kinase phosphorylates FNIP1 at S296, FLCN:FNIP is inhibited, and TFEB enters the nucleus. The Atlas carries this as four links (VATPASE-TAX1BP1, TAX1BP1-TBK1, TAX1BP1-ULK1, TBK1-FNIP1) alongside the pre-existing ULK1-FNIP1. The gap is in the word 'or'. ESP2026 shows that either kinase phosphorylates FNIP1 S296 directly in vitro with purified components and mass spectrometry, that losing TBK1 or ULK1 alone leaves an intermediate TFEB response, and that only losing both abolishes FNIP1 phosphorylation and TFEB translocation. The authors read this as redundancy. What the study does not establish is what sets each kinase's share: cell type, the kind or duration of lysosomal stress, or simply how much of each kinase the TAX1BP1 adaptor brings to the lysosome. The loss-of-function comparison comes from two human cell lines and from stressors of similar kind. That matters beyond bookkeeping, because the two kinases are not interchangeable elsewhere: ULK1 is the autophagy-initiating kinase that mTORC1 itself holds off through an inhibitory site (MTORC1-ULK1), while TBK1 sits in innate-immune signalling. If ULK1 carries this route, the stress input and the autophagy machinery share a node and mTORC1 can act on both sides of it; if TBK1 carries it, the lysosomal-stress arm is wired to immune signalling instead. Each reading predicts a different drug target and a different set of off-pathway consequences. All four links rest on this one study, in human cell lines plus ATP6V1B2-mutant follicular lymphoma samples, and none of them is independently reviewed.",
+  "gap_beginner": "A 2026 study found a new way the cell switches on TFEB, the master switch for lysosome and cleanup genes. When the lysosome is stressed (rather than when food runs low), an adaptor protein called TAX1BP1 pulls a kinase to the lysosome, and that kinase tags FNIP1, which releases TFEB to go to the nucleus. Two different kinases can do the tagging, TBK1 and ULK1, and the study shows that each of them really does it: with purified proteins in a tube, either one tags the site. It also shows that they share the job. Take one of them away and the response still happens, only weaker; take both away and it stops. These tests were done in human cells grown in a lab dish, not in a living animal or a person. What the study does not say is what decides how the work is split - the type of cell, the kind of stress, or simply how much of each kinase the adaptor brings along. That is worth knowing, because the two belong to different parts of cell biology. ULK1 is the protein that starts autophagy, and mTORC1 normally keeps it switched off; TBK1 works in immune signalling. So the answer points at different drugs and different side effects.",
+  "changed_since_written": "Posed 2026-11-06 on the strength of ESP2026, so there is nothing yet to record as a change since. The adjacent canonical step was already held: mTORC1 inhibits ULK1 at an inhibitory site (MTORC1-ULK1, on HOS2009, GAN2009, KIM2011, NAZ2013), which is what makes a ULK1-carried stress route a shared-node question rather than a bookkeeping one.",
+  "still_open": "What sets the relative contribution of TBK1 and ULK1, now that both are shown to be competent and partly overlapping. ESP2026 reports an intermediate phenotype for single loss and full loss of the response only for double loss, in U2OS and HEK293T cells under ionophores, a v-ATPase assembly inducer and proteasome inhibition. Untested as far as this corpus holds: whether one kinase dominates in other cell types, whether the split tracks kinase abundance or adaptor binding, whether different kinds of lysosomal stress shift it, and how TAX1BP1 itself reaches the lysosome. Also open, and separate: whether this route operates in any tissue in a living animal, and in people outside the lymphoma context where the pump is mutated. The route still rests on one paper.",
+  "hypothesis": "The strict null, that losing either kinase alone leaves the response intact, is not what ESP2026 reports: single loss gives an intermediate response. The working hypothesis is therefore abundance-driven sharing: each kinase contributes in proportion to how much of it TAX1BP1 recruits, and neither is selected by the kind of stress. It fails if, in one cell type with both kinases present, one kind of lysosomal stress requires TBK1 and another requires ULK1.",
+  "hypothesis_beginner": "The simple version of this question is already answered: removing one kinase does not leave the response untouched, it weakens it. So the working guess is that the two share the work in proportion to how much of each the adaptor brings to the lysosome, with the kind of stress playing no part. That guess fails if one kind of lysosomal stress turns out to need TBK1 and another to need ULK1 in the same cell.",
+  "how_to_test": "Already done in ESP2026: single and double loss in two cell lines (TBK1 knockout with ULK1 knockdown in U2OS, and the ATP6V1B2 R400Q background in HEK293T), kinase-dead versions of lysosome-tethered kinases, and FNIP1 S296A and S296D mutants. Still needed: the same single-loss comparison in unrelated cell types and under membrane damage and cargo load, with the amount of each kinase and its binding to TAX1BP1 measured in every condition. Without those measurements a stress-selective adaptor cannot be told from one that takes what is available. Separating this from autophagy still needs care, because ULK1 loss removes autophagy initiation as well, so a ULK1-dependent result has to be read against the kinase-dead ULK1 and the S296A mutant rather than against ULK1 loss alone. One control is missing in the paper itself: the in vitro GAP assay was not repeated with S296A, and the authors allow that other FNIP1 sites may contribute, so the attribution of the GAP effect to S296 rests on the cellular mutants.",
+  "studies": [
+   "ESP2026",
+   "NAP2020",
+   "ABU2017",
+   "ZON2011",
+   "GAN2009",
+   "HOS2009",
+   "KIM2011",
+   "NAZ2013"
+  ],
+  "external_refs": [],
+  "revision_log": [
+   "2026-11-06: Card created. The four ESP2026 links had been in the pathway model since 2026-10-20 with the TBK1/ULK1 alternative stated in their mechanism text and nowhere recorded as an open question, so the ambiguity was visible to a reader of the links and invisible as a gap.",
+   "2026-12-23: Re-read against the ESP2026 extended data and the peer review file. The card had said that the study does not separate the two kinases and that no single or double loss-of-function comparison is held here. ESP2026 contains both, and also direct in vitro phosphorylation of S296 by each kinase with purified components. The question is therefore no longer whether the kinases are redundant but what sets each one's share, and the strict redundancy null has been withdrawn. Gap, still_open, hypothesis and how_to_test narrowed accordingly, in both registers. No prediction block was added: AlphaFold Kinome ranks both kinases low for this site, which disagrees with the measured phosphorylation, so it would mislead rather than inform. Figures 4E, 4F, 4L and 4M are known only from the authors' replies to reviewers; the main text is paywalled."
+  ],
+  "url": "https://mtor-atlas.org/question/when-does-tbk1-carry-the-lysosomal-stress-signal-to-tfeb-and-when-does-ulk1/",
+  "api_url": "https://mtor-atlas.org/api/v1/questions/H11.json"
+ }
+}

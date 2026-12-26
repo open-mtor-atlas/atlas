@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "MTORC1-MUSCLE",
+  "claim": "mTORC1 required-for Muscle growth",
+  "source": {
+   "name": "mTORC1",
+   "entity": "mtorc1"
+  },
+  "target": {
+   "name": "Muscle growth",
+   "entity": "muscle-growth"
+  },
+  "effect": "required-for",
+  "type": "functional-consequence",
+  "directness": "indirect",
+  "timescale": "chronic",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "mouse"
+  ],
+  "mechanism": "In mouse skeletal muscle, inducible muscle-specific Raptor deletion to inhibit mTORC1 showed that mTORC1 is a critical regulator of the myofibrillogenesis and radial myofibril growth induced by chronic mechanical overload (FLY2026).",
+  "mechanism_beginner": "When a mouse muscle is forced to carry extra load, it builds new myofibrils (the contractile threads inside muscle cells) and makes existing ones wider. Switching off mTORC1 in the muscle by removing its partner protein Raptor showed that mTORC1 is needed for these changes. This is one mouse study; it does not show the same in people.",
+  "context": null,
+  "boundary": "Mouse only: tamoxifen-inducible, muscle-specific Raptor deletion under a model of chronic mechanical overload. Readouts are ultrastructural (myofibrillogenesis and radial myofibril growth), taken from the abstract; whether partial pharmacological mTORC1 inhibition or aged muscle behaves the same was not tested.",
+  "boundary_tags": [
+   "single-study"
+  ],
+  "conflict": null,
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "untested",
+   "human_relevance_label": "not tested in people",
+   "consensus": "emerging",
+   "consensus_label": "emerging, few independent studies"
+  },
+  "evidence": {
+   "kind": "Genetic loss-of-function / rescue",
+   "strongest": {
+    "code": "A",
+    "label": "Animal model"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "FLY2026"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/MTORC1-MUSCLE/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/MTORC1-MUSCLE.json"
+ }
+}

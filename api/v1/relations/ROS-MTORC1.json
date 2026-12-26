@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "ROS-MTORC1",
+  "claim": "Reactive oxygen species activates mTORC1",
+  "source": {
+   "name": "Reactive oxygen species",
+   "entity": "reactive-oxygen-species"
+  },
+  "target": {
+   "name": "mTORC1",
+   "entity": "mtorc1"
+  },
+  "effect": "activates",
+  "type": "signal-relay",
+  "directness": "indirect",
+  "timescale": "minutes",
+  "compartment": "cytosol",
+  "map_band": "cytosol",
+  "species": [
+   "cell line"
+  ],
+  "mechanism": "Oxidative stress activates a redox-sensitive PI3K–Akt–mTORC1–eIF4A cascade that selectively promotes cap-dependent translation of P-glycoprotein.",
+  "mechanism_beginner": "Oxidative damage can itself switch on mTORC1 through a chain of signals, closing a feedback loop that can turn a brief stress into a lasting one.",
+  "context": null,
+  "boundary": "One cell-line study in a multidrug-resistance context; whether the loop runs in normal physiology at these ROS levels is untested. ALE2010, already in the corpus, reports the opposite sign (ROS -> ATM -> TSC2 -> mTORC1 repression), so 'ROS activates mTORC1' holds only in some settings.",
+  "boundary_tags": [
+   "single-study"
+  ],
+  "conflict": {
+   "type": "Opposing result",
+   "basis": "ALE2010 found the opposite sign: raised ROS activated ATM in the cytoplasm, which signalled through LKB1/AMPK to TSC2 and repressed mTORC1 (cell lines and Atm-deficient mice). JIN2026 reports redox-sensitive mTORC1 activation in a multidrug-resistance model. The direction of the ROS effect on mTORC1 therefore depends on source, dose and setting."
+  },
+  "note": null,
+  "consensus_contested": true,
+  "curation_contested": false,
+  "contested": true,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "untested",
+   "human_relevance_label": "not tested in people",
+   "consensus": "contested",
+   "consensus_label": "disputed: at least one study points the other way"
+  },
+  "evidence": {
+   "kind": "Direct biochemical",
+   "strongest": {
+    "code": "M",
+    "label": "Molecular — cells, biochemistry, structure"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "JIN2026"
+   ],
+   "conflicting": [
+    "ALE2010"
+   ]
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/ROS-MTORC1/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/ROS-MTORC1.json"
+ }
+}

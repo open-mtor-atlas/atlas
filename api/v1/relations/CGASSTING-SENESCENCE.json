@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "638b4dee206c2d9ba626111dabedad804f9e31485c6c8a6d355618f87661946d",
+  "corpus_snapshot": "2026-12-26T15:50:41+0000",
+  "source_commit": "f03f5e8d0d8ea89a19335fba804e07c2fb45bb7a",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "CGASSTING-SENESCENCE",
+  "claim": "cGAS-STING pathway activates Cellular senescence",
+  "source": {
+   "name": "cGAS-STING pathway",
+   "entity": "cgas-sting-pathway"
+  },
+  "target": {
+   "name": "Cellular senescence",
+   "entity": "cellular-senescence"
+  },
+  "effect": "activates",
+  "type": "functional-consequence",
+  "directness": "indirect",
+  "timescale": "days",
+  "compartment": null,
+  "map_band": "outcome",
+  "species": [
+   "mouse"
+  ],
+  "mechanism": "cGAS-STING activation in aged macrophages drives a paracrine inflammatory senescence programme that spreads the phenotype to neighbouring cells, contributing to systemic ageing.",
+  "mechanism_beginner": "cGAS-STING is an alarm that goes off when DNA turns up in the wrong part of a cell. Two studies from 2017, in cells and mice, showed that this alarm helps make cells senescent and drives the inflammatory signals they send out. A newer mouse study saw it in aged immune cells called macrophages, where those signals spread to neighbouring cells, so the ageing effect does not stay where it started. Whether the same spread happens in human tissue has not been tested.",
+  "context": null,
+  "boundary": "The core link is established by two independent 2017 studies in cells and mice (YANG2017: cGAS is required for senescence and the SASP; GLU2017: cGAS senses cytosolic chromatin and drives the SASP and paracrine senescence via STING, including in vivo). LV2026 adds an ageing-immunity context in mice. The human magnitude, and whether the same paracrine spread occurs in human tissue, are untested.",
+  "boundary_tags": [],
+  "conflict": null,
+  "note": null,
+  "consensus_contested": false,
+  "curation_contested": false,
+  "contested": false,
+  "confidence": {
+   "mechanistic": "medium",
+   "human_relevance": "untested",
+   "human_relevance_label": "not tested in people",
+   "consensus": "established",
+   "consensus_label": "settled in the literature"
+  },
+  "evidence": {
+   "kind": "Genetic loss-of-function / rescue",
+   "strongest": {
+    "code": "A",
+    "label": "Animal model"
+   },
+   "strongest_scope": "mechanism",
+   "strongest_scope_label": "the strongest linked study tests this step directly or the step is shown in people",
+   "supporting": [
+    "LV2026",
+    "YANG2017",
+    "GLU2017"
+   ],
+   "conflicting": []
+  },
+  "external_refs": [],
+  "reviewed": null,
+  "updated": null,
+  "checked": null,
+  "review_status": "unreviewed",
+  "reviewer": null,
+  "curation_status": "Proposed",
+  "url": "https://mtor-atlas.org/relation/CGASSTING-SENESCENCE/",
+  "api_url": "https://mtor-atlas.org/api/v1/relations/CGASSTING-SENESCENCE.json"
+ }
+}
