@@ -648,6 +648,18 @@ if errorlevel 1 (
 )
 
 echo.
+echo === Boundary claim gate - edge prose vs. what the edge actually holds ===
+py check_boundary_claims.py --strict
+if errorlevel 1 (
+  echo.
+  echo ABORTED: check_boundary_claims.py found edge prose that describes evidence
+  echo the edge does not hold - most often a sentence left unchanged after a study
+  echo was linked. Fix the wording in Airtable ^(or the linked studies^), then
+  echo re-run. NOT deploying.
+  exit /b 1
+)
+
+echo.
 echo === Verifying index.html BEFORE backup - catch corruption early ===
 py verify_index_html.py index.html
 if errorlevel 1 (
@@ -808,6 +820,7 @@ REM  This list is the deploy's contract: a file that is not named here does not
 REM  reach the live site, however freshly it was generated. When you add a new
 REM  build artifact, add it here in the same commit.
 git add index.html
+if exist "check_boundary_claims.py" git add check_boundary_claims.py
 if exist "build_evidence_audit.py" git add build_evidence_audit.py
 if exist "build_timing_page.py" git add build_timing_page.py
 if exist "build_lab_map.py" git add build_lab_map.py
