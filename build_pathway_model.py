@@ -466,6 +466,7 @@ NODES = {
     "SREBP1 / SREBP2": ("nucleus", "protein", "The switch for making fat.",
                         "Transcription factors for lipogenic genes, activated downstream of mTORC1.",
                         "Regulated via S6K1 and Lipin-1 nuclear exclusion; the link is indirect and partly cell-type specific."),
+    "PHGDH": ("nucleus", "protein", "An enzyme with a second job as a gene switch.", "Serine-synthesis enzyme that also binds promoters and drives IKKa and HMGB1 transcription in astrocytes, independently of its enzymatic activity.", "The transcriptional function maps to an HHTH DNA-binding domain and is blocked by NCT-503; the step onward to mTOR is taken from earlier literature rather than tested in the study that supports this node."),
 
     # ---- mitochondria / autophagy ----------------------------------------
     "Mitochondrial biogenesis": ("mito", "process", "Building more power plants.",
