@@ -44,7 +44,15 @@ Projects\
 
 ## 3. Deploy (the only supported path)
 
-Run **`deploy_all.bat`** from this folder on Windows. It runs:
+The normal path is the GitHub Actions workflow **Deploy Atlas**
+(`.github/workflows/deploy.yml`). It starts by itself after every push to
+`main` (commits that touch only `.md` files are skipped) and daily around 6:00
+Prague time if Airtable or `atlas-v2` changed. Agents and collaborators do not
+deploy by hand: push to `main`, then check the run in the Actions tab. **A push
+to `main` publishes to the live site** within minutes, with no further approval.
+
+The workflow runs **`deploy_all.bat`**, which also works by hand from this
+folder on Windows as a fallback. It runs:
 
 1. `deploy.bat` — step 1: reconcile with origin, refresh data from Airtable
    (only if `AIRTABLE_TOKEN` is set), build Academy, pathway model, static
@@ -65,8 +73,8 @@ Facts that matter:
   from `origin/main`. After editing `deploy.bat`, commit and push it
   explicitly before deploying.
 - Network: `api.airtable.com`, `api.indexnow.org` and GitHub must be
-  reachable. Cloud sandboxes usually cannot reach Airtable or IndexNow, so a
-  full deploy runs on a local Windows machine, not in a cloud task.
+  reachable. Agent sandboxes usually cannot reach Airtable or IndexNow, so do
+  not try to run the full deploy there; let the workflow do it.
 - After a deploy, check https://mtor-atlas.org/ returns 200 and look at the
   page you changed. Headless checks do not prove the deployed page works
   (CDN cache, lazy loading and layout bugs have slipped through before).
@@ -271,12 +279,33 @@ asserts; several "passing" builds were visibly broken.
 
 ## 11. Working with others on this repo
 
-- Petr runs a scheduled daily check that adds studies, authors and photos to
-  Airtable and to his local working copy. Profile and photo files reach git
-  only when he runs `deploy_all.bat`, and others may push to `main` at any
-  time. Always `git pull` before starting work, keep commits
-  small and focused, and let `deploy.bat` step 0 (`reconcile_with_origin.py`)
-  merge; it stops on real conflicts instead of overwriting.
+These rules apply to everyone who edits the Atlas, directly or through an agent.
+
+- **Data changes go to Airtable, not to files** (rule 1 in section 4, which
+  also lists the few JSON files that are edited here).
+- **Pull before you start, and again before you push.** Scheduled jobs and
+  other people push to `main` at any time. Keep commits small and focused.
+- **Never force-push** (`--force` or `--force-with-lease`) and never delete
+  `main`. If a push is rejected, run `git pull --rebase` and push again. If the
+  rebase conflicts on the same lines, stop and tell the person you work for;
+  do not pick a side yourself.
+- **Never commit to `gh-pages`.** Only the deploy writes there.
+- **Small fixes** (a typo, a sentence, one profile) can go straight to `main`.
+  **Larger changes** (a new page, a redesign, a change to generators, gates or
+  the deploy workflow) go to a branch and a pull request, which the other
+  curator reviews before merging.
+- **Announce big work first.** Before rebuilding a page, bulk-editing Airtable
+  or touching the deploy workflow, ask the person you work for to let the other
+  curator know.
+- **Everyone works under their own account**, on GitHub and in Airtable, so the
+  history shows who changed what. Never paste a token into a chat or a file.
+- **Undo with `git revert`**, which adds a new commit. Never rewrite history.
+  In Airtable, use the record's revision history.
+- **If a deploy fails**, read the `deploy-log` artifact of the run in Actions;
+  it names the gate that stopped it. Fix the cause, not the gate.
+- Scheduled jobs also write here: a nightly check (Airtable, author profiles,
+  events), an author photo job (`img/people/`, `photo` fields) and a weekly
+  conference check (events).
 - Commit messages: plain, descriptive, no AI attribution trailers.
 - Oliver signs off the science. Edge `Status` in Airtable (Proposed /
   Confirmed / Contested) records his review; agents never set it to
