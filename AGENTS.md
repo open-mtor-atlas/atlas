@@ -231,6 +231,7 @@ step 2, or is never committed:
 
 ```
 py validate_claims.py --strict     # claim calibration, R1–R7, prose too
+py check_boundary_claims.py --strict  # edge prose vs. the studies the edge holds
 py check_tier_palette.py --strict  # evidence-code colours/labels everywhere
 py check_consistency.py            # every study has entity/edge/question
 py build_pathway_model.py && py validate_pathway.py --strict
