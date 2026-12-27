@@ -60,6 +60,27 @@ TOPICS = {
     'Clinic: TSC, LAM & transplantation',
 }
 
+# Vstup pro studenty (27. 12. 2026, zadal Petr): pet poli Student_* v Airtable
+# Events -> objekt "student" u akce. Web ho ukazuje jen u nadchazejicich akci
+# (Atlas_v2/src/components/EventsList.astro). Nadchazejici akce bez Student_Access
+# zastavi bake, jinak by nova akce tise zustala bez poznamky; kdyz poradatel nic
+# nezverejnil, patri tam "Not announced yet".
+STUDENT_FIELDS = {
+    'fldKckSt27QfHrwiL': 'access',
+    'fldv4ewqfzM0lAizH': 'summary',
+    'fldCT0ixzPjRLFK6y': 'detail',
+    'fld13Pphq0cfsNnNQ': 'url',
+    'fldKZhGflL8xx2pNC': 'checked',
+}
+# Stejne hodnoty zna STUDENT_ACCESS v Atlas_v2/src/lib/studentAccess.ts.
+STUDENT_ACCESS = {
+    'Yes, high school included',
+    'Yes',
+    'Graduate level only',
+    'Registration closed',
+    'Not announced yet',
+}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "atlas_data", "events_baked.json")
 
@@ -131,6 +152,10 @@ def main():
         ordered = {k: row[k] for k in
                    ["name", "series", "start", "end", "dates", "city", "country",
                     "venue", "url", "desc", "mtor", "organizers", "speakers", "authors", "topics"]}
+        student = {k: unwrap(cv.get(fid)) for fid, k in STUDENT_FIELDS.items()}
+        student = {k: v for k, v in student.items() if v}
+        if student:
+            ordered["student"] = student
         out.append(ordered)
     # stable, chronological-ish order: by start date (blank dates sort last)
     out.sort(key=lambda e: e["start"] or "9999-99-99")
@@ -160,6 +185,21 @@ def main():
         print("Fix: set Atlas_Topic in Airtable (Events) to one or more of: "
               + "; ".join(sorted(TOPICS)) + ". A new choice also needs an entry in "
               "Atlas_v2/src/lib/eventTopics.ts and in TOPICS here.")
+        sys.exit("events_baked.json NOT written -- do not proceed to bake/deploy")
+
+    today = datetime.date.today().isoformat()
+    bad_student = []
+    for e in out:
+        access = e.get("student", {}).get("access")
+        upcoming = (e.get("end") or e.get("start") or "") >= today
+        if (access or upcoming) and access not in STUDENT_ACCESS:
+            bad_student.append((e["name"], access))
+    if bad_student:
+        for name, access in bad_student:
+            print("ABORT: Student_Access is %r on %s" % (access, name))
+        print("Fix: set Student_Access in Airtable (Events) to one of: "
+              + "; ".join(sorted(STUDENT_ACCESS))
+              + ". Use 'Not announced yet' when the organiser has published nothing.")
         sys.exit("events_baked.json NOT written -- do not proceed to bake/deploy")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

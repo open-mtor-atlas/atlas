@@ -265,6 +265,9 @@ asserts; several "passing" builds were visibly broken.
   `mTOR_Relevance` must start with `TIER 1 — ` / `TIER 2 — ` / `TIER 3 — `.
   Every event needs at least one `Atlas_Topic` (multipleSelects, 5 choices,
   same names as `Atlas_v2/src/lib/eventTopics.ts`); the dump script aborts otherwise.
+  Every upcoming event also needs `Student_Access` (singleSelect, 5 choices, same
+  names as `Atlas_v2/src/lib/studentAccess.ts`); `Student_Summary`, `_Detail`,
+  `_Source` and `_Checked` feed the "Students" line on `/events/`.
 - Two mapping paths into baked data (`sync_airtable.py` via REST and
   `map_*_dump.py` via MCP) must map the same fields. If you change one, change
   the other, or one silently erases the other's fields.

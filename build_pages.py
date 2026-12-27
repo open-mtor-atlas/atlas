@@ -1958,6 +1958,11 @@ def events_page(events):
         if ev.get("authors"):
             auth = (f'<p class="tier-why"><strong>Speakers in the Atlas '
                     f'(authors):</strong> {e(", ".join(ev["authors"]))}</p>')
+        st = ev.get("student") or {}
+        student = ""
+        if st.get("access") and (ev.get("end") or "") >= today:
+            student = (f'<p class="tier-why"><strong>Students:</strong> '
+                       f'{e(st["access"])}. {e(st.get("detail", ""))}</p>')
         return f"""<article class="ev-block">
 <h3>{e(ev.get("name", ""))}</h3>
 <p class="meta">{e(ev.get("dates", ""))} &middot; {e(ev.get("city", ""))}, \
@@ -1966,7 +1971,7 @@ def events_page(events):
 <p class="tier-why"><strong>Why it matters for mTOR:</strong> {e(ev.get("mtor", ""))}</p>
 <p class="tier-why"><strong>Organizers:</strong> {e(ev.get("organizers", ""))}</p>
 <p class="tier-why"><strong>Speakers:</strong> {e(ev.get("speakers", ""))}</p>
-{auth}<p><a href="{e(ev.get("url", ""))}" target="_blank" rel="noopener">Conference site &rarr;</a></p>
+{student}{auth}<p><a href="{e(ev.get("url", ""))}" target="_blank" rel="noopener">Conference site &rarr;</a></p>
 </article>"""
 
     upcoming = sorted([ev for ev in events if (ev.get("end") or "") >= today],
