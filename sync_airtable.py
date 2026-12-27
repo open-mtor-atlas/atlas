@@ -137,6 +137,11 @@ def fetch_studies():
             "dyn_observed": list(f.get("Dynamic_Dimensions_Observed") or []),
             "dyn_level": g(f, "Dynamic_Dimension_Level"),
             "outputs_measured": list(f.get("Outputs_Measured") or []),
+            # Faze 2 (27. 12. 2026): jak jemne studie vzorkuje a jak dlouho
+            # sleduje. Jen z udaje uvedeneho v Methods, nikdy odvozene z
+            # techniky -- "Not stated" je bezna a spravna hodnota.
+            "time_resolution": g(f, "Time_Resolution"),
+            "observation_window": g(f, "Observation_Window"),
             # 9. 10. 2026 (strategie dosahu A11): Oliverova vlastni poznamka ke
             # studii, v prvni osobe. Pise ji jen Oliver; prazdne = nic se neukaze.
             "oliver_note": g(f, "Oliver_Note"), "oliver_note_date": g(f, "Oliver_Note_Date"),
