@@ -61,6 +61,13 @@ def load():
         return json.load(fh)
 
 
+def _stated(v):
+    """Hodnota se pocita jen tehdy, kdyz studie cislo opravdu uvadi.
+    "Not stated" i prazdno znamenaji, ze to v praci nestoji -- a to je
+    presne to, co ma byt videt, ne doplnit odhadem."""
+    return bool(v) and v not in ("Not stated", "Not time-resolved")
+
+
 def card(s):
     return OrderedDict([
         ("sid", s["sid"]),
@@ -90,6 +97,9 @@ def build():
     #    prazdna matice by tvrdila, ze nikdo nic nemeril. Takovy beh se
     #    zastavi.
     missing = [s["sid"] for s in studies if "dyn_controlled" not in s]
+    # time_resolution / observation_window pribyly pozdeji nez zbytek vrstvy.
+    # Kdyz je bake jeste nezna, instrument cast se spocita jako prazdna, coz je
+    # pravda ("nic neni uvedeno"), ne chyba -- proto tu neni dalsi abort.
     if missing and len(missing) == len(studies):
         print("coverage: PRESKOCENO -- zadna studie nema klice coverage, bake "
               "z Airtable zrejme neprobehl. " + ("Stavajici coverage_baked.json "
@@ -172,6 +182,11 @@ def build():
     nearest = sorted((s for s in tagged if score(s) >= 2),
                      key=lambda s: (-score(s), -(s.get("year") or 0), s["sid"]))
 
+    out_instrument_both = [s for s in tagged
+                           if _stated(s.get("time_resolution")) and _stated(s.get("observation_window"))]
+    out_instrument_either = [s for s in tagged
+                             if _stated(s.get("time_resolution")) or _stated(s.get("observation_window"))]
+
     out = OrderedDict([
         ("dimensions", DIMENSIONS),
         ("levels", LEVELS),
@@ -186,6 +201,29 @@ def build():
                                       ("outputs", sorted(s.get("outputs_measured") or []))])
                          for s in nearest[:6]]),
         ])),
+        # Pristroj (27. 12. 2026, faze 2): jak jemne studie vzorkuje a jak
+        # dlouho sleduje. Zamer byl nakreslit z toho rozptyl rozliseni x okno a
+        # ukazat prazdny roh "jemne pres dlouhe okno", kde by F1 experiment
+        # sedel. Data to zatim neunesou: vetsina praci interval snimani nebo
+        # delku zaznamu vubec neuvadi. Proto se tu nedrzi jen dvojice, ale i
+        # pocty toho, co je uvedeno -- ten pomer je sam o sobe nalez a stranka
+        # ho rika vetou misto grafu, dokud dvojic nebude dost.
+        ("instrument", OrderedDict([
+            ("pairs", [OrderedDict([("sid", s["sid"]),
+                                    ("resolution", s.get("time_resolution")),
+                                    ("window", s.get("observation_window"))])
+                       for s in sorted(tagged, key=lambda s: s["sid"])
+                       if _stated(s.get("time_resolution")) and _stated(s.get("observation_window"))]),
+            ("resolution_only", sorted(s["sid"] for s in tagged
+                                       if _stated(s.get("time_resolution"))
+                                       and not _stated(s.get("observation_window")))),
+            ("window_only", sorted(s["sid"] for s in tagged
+                                   if _stated(s.get("observation_window"))
+                                   and not _stated(s.get("time_resolution")))),
+            ("neither", sorted(s["sid"] for s in tagged
+                               if not _stated(s.get("time_resolution"))
+                               and not _stated(s.get("observation_window")))),
+        ])),
         ("counts", OrderedDict([
             ("corpus", len(studies)),
             ("tagged", len(tagged)),
@@ -193,6 +231,8 @@ def build():
             ("reviewed", len([s for s in tagged if card(s)["reviewed"]])),
             ("unreviewed", len([s for s in tagged if not card(s)["reviewed"]])),
             ("empty_controlled_cells", len(empty)),
+            ("instrument_both", len(out_instrument_both)),
+            ("instrument_either", len(out_instrument_either)),
             ("cells_total", len(DIMENSIONS) * len(LEVELS)),
         ])),
         ("without_level", no_level),
