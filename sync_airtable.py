@@ -126,6 +126,17 @@ def fetch_studies():
             # nesynchronizovana data od neklasifikovane studie.
             "readout": list(f.get("Signal_Readout") or []),
             "readout_evidence": g(f, "Signal_Readout_Evidence"),
+            # Dynamic Evidence Coverage (27. 12. 2026): ktera vlastnost
+            # dynamiky je u studie ovladana (experimentator ji nastavil a
+            # porovnal varianty) a ktera jen pozorovana, na jake urovni drahy
+            # to sedi a ktere vystupy studie opravdu zmerila. Z techto ctyr
+            # poli stavi build_coverage.py matici pokryti; klice se zapisuji
+            # vzdy (i prazdne), stejne jako readout, aby build poznal
+            # nesynchronizovana data od neotagovane studie.
+            "dyn_controlled": list(f.get("Dynamic_Dimensions_Controlled") or []),
+            "dyn_observed": list(f.get("Dynamic_Dimensions_Observed") or []),
+            "dyn_level": g(f, "Dynamic_Dimension_Level"),
+            "outputs_measured": list(f.get("Outputs_Measured") or []),
             # 9. 10. 2026 (strategie dosahu A11): Oliverova vlastni poznamka ke
             # studii, v prvni osobe. Pise ji jen Oliver; prazdne = nic se neukaze.
             "oliver_note": g(f, "Oliver_Note"), "oliver_note_date": g(f, "Oliver_Note_Date"),

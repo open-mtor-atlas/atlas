@@ -525,6 +525,22 @@ if errorlevel 1 (
   exit /b 1
 )
 
+echo.
+echo === Dynamic Evidence Coverage ===
+REM  27. 12. 2026: matice "kterou vlastnost dynamiky mTOR kdo OVLADAL a kterou
+REM  jen POZOROVAL". Cte ctyri pole ze studies_baked.json, takze MUSI bezet az
+REM  po sync_airtable.py. Vystup atlas_data\coverage_baked.json cte zalozka
+REM  "Evidence coverage" na /about/research-focus/ a /api/v1/coverage.json ve
+REM  V2. Skript sam spadne, kdyz data jeste ta pole nemaji -- tise prazdna
+REM  matice by tvrdila, ze nikdo nic nemeril.
+py build_coverage.py
+if errorlevel 1 (
+  echo.
+  echo ABORTED: build_coverage.py failed - zalozka Evidence coverage by
+  echo ukazovala stara nebo prazdna data.
+  exit /b 1
+)
+
 if not exist "out\glossary\index.html" (
   echo.
   echo ABORTED: generate.py probehl, ale out\glossary\index.html neexistuje -
@@ -810,6 +826,8 @@ REM  build artifact, add it here in the same commit.
 git add index.html
 if exist "build_evidence_audit.py" git add build_evidence_audit.py
 if exist "build_timing_page.py" git add build_timing_page.py
+if exist "build_coverage.py" git add build_coverage.py
+if exist "atlas_data\coverage_baked.json" git add atlas_data\coverage_baked.json
 if exist "build_lab_map.py" git add build_lab_map.py
 if exist "build_evidence_map.py" git add build_evidence_map.py
 if exist "brand\mtor-atlas-qr.svg" git add brand\mtor-atlas-qr.svg
