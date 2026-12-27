@@ -107,7 +107,7 @@ def main():
         cells = r.get("cellValuesByFieldId", r.get("fields", {}))
         row = {"id": r["id"], "name": "", "type": "", "desc": "",
                "synonyms": "", "studies": [], "desc_beginner": "",
-               "hgnc": "", "uniprot": "", "id_scope": ""}
+               "hgnc": "", "uniprot": "", "id_scope": "", "ontology": ""}
         for fid, key in MAP.items():
             if fid in cells:
                 row[key] = unwrap(cells[fid])
