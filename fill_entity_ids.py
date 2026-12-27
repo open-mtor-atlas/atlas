@@ -98,6 +98,7 @@ NAME_TO_SYMBOL = {
     "Vps34 (PIK3C3)": "PIK3C3",
     "ASCL1": "ASCL1",
     "LARS (leucyl-tRNA synthetase)": "LARS1",
+    "PHGDH": "PHGDH",             # 27. 12. 2026, overeno proti UniProtu
 }
 
 
