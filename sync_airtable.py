@@ -182,6 +182,14 @@ def fetch_entities():
             # 7. 11. 2026 (externi audit R4): single | group | non-human. Rika, jestli
             # prazdne HGNC/UniProt znamena "dohledani ceka" nebo "jedno ID nedava smysl".
             "id_scope": g(f, "Identifier_Scope"),
+            # 26. 12. 2026: ontologicke CURIE (MONDO, GO, ChEBI, chembl.compound)
+            # pro entity, ktere nejsou jeden lidsky gen. Jako u HGNC/UniProt je
+            # Airtable zdroj pravdy a hodnota se NEPRENASI z predchoziho bake.
+            # Tohle mapovani musi zustat shodne s MAP v map_entities_dump.py:
+            # kdyz se obe cesty rozejdou, ta, ktera pobezi druha, data te prvni
+            # tise prepise. Presne to se 27. 12. stalo -- rucne prepecenou
+            # davku s 58 identifikatory smazal hned nasledujici deploy.
+            "ontology": g(f, "Ontology_IDs"),
         }
         old = prev.get(row["id"])
         if old:
