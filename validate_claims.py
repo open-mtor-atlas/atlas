@@ -47,6 +47,12 @@ PRAVIDLA (viz RULES nize)
       zkontroloval
   R18 Category=Negative_result bez kriteria IN4 v Inclusion_Criteria
 
+  Vedome prijaty nalez patri do claims_allow.json (rule, where, volitelne
+  match, reason, added) -- stejny tvar jako consistency_allow.json u
+  check_consistency.py. Vypise se jako [povoleno] a nepocita se mezi nalezy;
+  vyjimka, ktera uz nic nechyta, se vypise jako [stale] (--strict kvuli ni
+  neshazuje, uklid neni vada dat).
+
   POZOR pri pridavani pravidla: cislo se bere z identifikatoru predavaneho
   do add(), ne z tohoto seznamu -- ten byl do 2026-09-07 utnuty u R6, takze
   se R7 omylem obsadilo podruhe. Pred pridanim spust:
@@ -67,6 +73,15 @@ GAPS_BAKED = os.path.join(HERE, "atlas_data", "gaps_baked.json")
 # a check_consistency ma disjunktni slovnik. Cteme proto plnou reprezentaci.
 RELATIONS_BAKED = os.path.join(HERE, "atlas_data", "relations_baked.json")
 FRONTIER = os.path.join(HERE, "atlas_data", "frontier_baked.json")
+# Kurátorské rozhodnutí u každé studie vedené jako Negative_result: ke kterému
+# vztahu patří a proč. Čte to R13 (viz check_edge_direction) a hlídá to
+# build_evidence_audit.py, který deploy zastaví, když záznam chybí.
+NEG_RESULTS = os.path.join(HERE, "atlas_data", "negative_results.json")
+# Vědomě přijaté nálezy s důvodem a datem, stejný tvar jako
+# consistency_allow.json u sousední brány: rule, where, volitelně match,
+# reason, added. Nález, na který vyjímka sedne, se vypíše jako [povoleno]
+# a nepočítá se; vyjímka, která už nic nechytá, se vypíše jako [stale].
+CLAIMS_ALLOW = os.path.join(HERE, "claims_allow.json")
 PW_MODEL = os.path.join(HERE, "pathway", "model.json")
 INDEX = os.path.join(HERE, "index.html")
 
@@ -1085,11 +1100,22 @@ def load_atlas_studies(h):
         return []
 
 
+def load_negative_results():
+    """SID -> kurátorský záznam z negative_results.json, nebo None, když soubor
+    chybí či se nedá přečíst (tehdy se R13 chová jako dřív a hlásí všechno)."""
+    try:
+        d = json.load(open(NEG_RESULTS, encoding="utf-8"))
+    except Exception:
+        return None
+    return {e["sid"]: e for e in d.get("entries", []) if e.get("sid")}
+
+
 def check_edge_direction(findings, h):
     """R13 -- a study on the SUPPORTING side that does not support the direction.
     The match is deliberately narrow (see commit history for R13)."""
     edges = load_atlas_edges(h)
     by_sid = {s.get("sid"): s for s in load_atlas_studies(h) if s.get("sid")}
+    negres = load_negative_results()
     for e in edges:
         sign = e.get("sign")
         if sign not in ("activates", "inhibits"):
@@ -1103,11 +1129,38 @@ def check_edge_direction(findings, h):
                 continue
             where = "edge:%s" % e.get("id")
             if s.get("category") == "Negative_result":
-                add(findings, "WARN", "R13 null-result-as-support", where, sid,
-                    "%s is filed as Negative_result but is cited as SUPPORTING "
-                    "%s (sign: %s)." % (sid, e.get("id"), sign),
-                    "If one arm supports the edge and another contradicts it, add "
-                    "%s to Conflicting_Studies as well." % sid)
+                # 28. 12. 2026: tohle pravidlo hlásilo MIL2011 na RAPA-LONGEVITY
+                # při každém běhu, přestože negative_results.json u té studie
+                # přesně vysvětluje, proč je zápis správný (negativní ramena
+                # jsou resveratrol a simvastatin, které nejsou uzly mapy, a
+                # rapamycinové rameno té samé práce je pro hranu platný důkaz).
+                # Brána ten soubor nečetla. Dva trvalé nálezy v každém běhu učí
+                # výstup bran přeskakovat, takže R13 se teď ptá kurátorského
+                # záznamu. Chybějící záznam hlásí dál -- a hlásí nově i případ,
+                # kdy záznam tvrdí pravý opak toho, co je v datech.
+                entry = (negres or {}).get(sid)
+                if negres is None:
+                    add(findings, "WARN", "R13 null-result-as-support", where, sid,
+                        "%s is filed as Negative_result but is cited as SUPPORTING "
+                        "%s (sign: %s); negative_results.json could not be read."
+                        % (sid, e.get("id"), sign),
+                        "Check atlas_data/negative_results.json.")
+                elif entry is None:
+                    add(findings, "WARN", "R13 null-result-as-support", where, sid,
+                        "%s is filed as Negative_result but is cited as SUPPORTING "
+                        "%s (sign: %s), and negative_results.json has no entry "
+                        "for it." % (sid, e.get("id"), sign),
+                        "Record in atlas_data/negative_results.json which claim "
+                        "the study tested and why it may stand on this edge, or "
+                        "add %s to Conflicting_Studies." % sid)
+                elif (entry.get("relation") == e.get("id")
+                      and entry.get("relation_role") == "conflicting_study"):
+                    add(findings, "WARN", "R13 null-result-as-support", where, sid,
+                        "negative_results.json records %s as a CONFLICTING study "
+                        "on %s, but the edge lists it as supporting."
+                        % (sid, e.get("id")),
+                        "The two disagree. Fix whichever is wrong: the edge's "
+                        "Supporting_Studies, or the entry in negative_results.json.")
             hit = r13_title_contradicts(s.get("title"), sign, e.get("t"))
             if hit:
                 add(findings, "WARN", "R13 title-contradicts-sign", where, sid,
@@ -1275,6 +1328,39 @@ def check_negative_in4(findings):
                 "Doplnit IN4 do Inclusion_Criteria, nebo zmenit Category.")
 
 
+def apply_allow_list(findings):
+    """Vědomě přijaté nálezy (claims_allow.json) vytáhne ze seznamu, aby
+    nehlučely při každém běhu. Stejný tvar a stejná logika jako
+    consistency_allow.json u check_consistency.py, s jediným rozdílem:
+    zastaralá vyjímka se tu jen vypíše a NEshodí --strict. Důvod: --strict
+    u téhle brány shazuje deploy a nová cesta, jak ho shodit, sem nepatří;
+    vyjímka, která už nic nechytá, je úklid, ne vada dat.
+
+    Pole: rule (prefix, např. "R10"), where (přesně), match (volitelně,
+    podřetězec zprávy nebo úryvku), reason, added.
+    """
+    try:
+        allow = json.load(open(CLAIMS_ALLOW, encoding="utf-8"))
+    except Exception:
+        return findings, [], []
+    for a in allow:
+        if not (a.get("rule") and a.get("where") and a.get("reason")):
+            sys.exit("claims_allow.json: kazda vyjimka potrebuje rule, where a reason: %r" % a)
+    used, kept, allowed = set(), [], []
+    for f in findings:
+        hit = next((i for i, a in enumerate(allow)
+                    if f["rule"].split()[0] == a["rule"]
+                    and f["where"] == a["where"]
+                    and a.get("match", "") in (f["message"] + " " + f["excerpt"])), None)
+        if hit is None:
+            kept.append(f)
+        else:
+            used.add(hit)
+            allowed.append((f, allow[hit]["reason"]))
+    stale = [a for i, a in enumerate(allow) if i not in used]
+    return kept, allowed, stale
+
+
 def main():
     findings = []
     n = check_studies(findings)
@@ -1288,6 +1374,8 @@ def main():
     n_les = check_academy(findings)
     n_ch = check_challenges(findings)
 
+    findings, allowed, stale = apply_allow_list(findings)
+
     errs = [f for f in findings if f["severity"] == "ERROR"]
     warns = [f for f in findings if f["severity"] == "WARN"]
 
@@ -1296,6 +1384,12 @@ def main():
           "%d research challenges scanned" % (n, n_les, n_ch))
     print("  %d ERROR   %d WARN" % (len(errs), len(warns)))
     print("=" * 78)
+    for f, why in allowed:
+        print("\n[povoleno] [%s] %s\n  %s\n  -- %s" % (f["rule"], f["where"], f["message"], why))
+    for a in stale:
+        print("\n[stale] vyjimka %s %s uz nic nezachytava -- smaz ji z claims_allow.json"
+              % (a.get("rule"), a.get("where")))
+
     for group, label in ((errs, "ERROR"), (warns, "WARN")):
         if not group:
             continue

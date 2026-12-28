@@ -48,6 +48,9 @@ MAP = {
     # Stazena studie (2026-12-18). Drz synchronne se sync_airtable.py::fetch_studies.
     'fldMVVNKj1Np2oTQU': 'retracted_on',
     'fldlmgSHDjMDyekDE': 'retraction_notice',
+    # Oprava / erratum (28. 12. 2026). Drz synchronne se sync_airtable.py.
+    'fldZMqEbTfR9Khhnc': 'correction_on',
+    'fldgqzEPkcCOEy08R': 'correction_notice',
     'fldDlRPeV8PbKxh7y': 'ai_intervention',
     'fldm6p7U6VWzSTcEY': 'ai_target',
     'fld9TFn1dlFKdEZD0': 'ai_species',
@@ -72,6 +75,20 @@ MAP = {
     'fldAfstpqUFvHj4PN': 'inclusion_criteria',   # multipleSelects -> list
     'fldkvNrfy7ROqD0dx': 'inclusion_rationale',
     'fldQ3nfk5vxCoxny9': 'inclusion_fit',        # singleSelect
+    # Dynamic Evidence Coverage (27. 12. 2026) a jeji faze 2. Tahle sestice
+    # byla v sync_airtable.py::fetch_studies od zacatku, ale TADY chybela --
+    # presne ta chyba, kterou popisuje komentar u ai_dose vyse a trap c. 2
+    # v sekci 10 AGENTS.md: kdyz jedna z obou mapovacich cest pole nezna,
+    # bake pres ni je u vsech studii smaze. Konkretni nasledek: po baku pres
+    # MCP cestu (denni kontrola) by klic dyn_controlled chybel vsem studiim,
+    # build_coverage.py by se preskocil a web by dal servíroval starou matici
+    # pokryti, aniz by to cokoli ohlasilo. Nalezeno pri kontrole 28. 12. 2026.
+    'fldRiTzKriXcagkvU': 'dyn_controlled',       # multipleSelects -> list
+    'fldNrrEZ4YemijGw8': 'dyn_observed',         # multipleSelects -> list
+    'fld354VGDU1PCW8li': 'dyn_level',            # singleSelect
+    'fldO4eycBmXqBX9NY': 'outputs_measured',     # multipleSelects -> list
+    'fld48qCAkVhpecjNQ': 'time_resolution',      # singleSelect
+    'fldfWD9ShxKHql8xV': 'observation_window',   # singleSelect
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -98,7 +115,8 @@ def main():
         for fid, key in MAP.items():
             if key == 'washout':
                 row[key] = bool(cv.get(fid))
-            elif key in ('readout', 'inclusion_criteria'):
+            elif key in ('readout', 'inclusion_criteria', 'dyn_controlled',
+                         'dyn_observed', 'outputs_measured'):
                 row[key] = [x['name'] if isinstance(x, dict) else x for x in (cv.get(fid) or [])]
             else:
                 row[key] = unwrap(cv.get(fid, ""))
