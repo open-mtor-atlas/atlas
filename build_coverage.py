@@ -61,11 +61,22 @@ def load():
         return json.load(fh)
 
 
+# Tri stavy, ne dva (oprava 28. 12. 2026). Prazdno a "Not stated" NEJSOU
+# totez a slit je dohromady bylo nefer: prazdno znamena "kurator tu praci
+# jeste necetl", kdezto "Not stated" znamena "cetl jsem Methods a cislo tam
+# neni". Prvni verze je scitala a vychazelo z toho, ze sedmnact praci neco
+# zamlcelo -- pritom patnact z nich nikdo neotevrel. Tvrzeni o oboru
+# postavene na takovem souctu by bylo nefer vuci jmenovanym autorum.
 def _stated(v):
-    """Hodnota se pocita jen tehdy, kdyz studie cislo opravdu uvadi.
-    "Not stated" i prazdno znamenaji, ze to v praci nestoji -- a to je
-    presne to, co ma byt videt, ne doplnit odhadem."""
+    """Studie to cislo uvadi."""
     return bool(v) and v not in ("Not stated", "Not time-resolved")
+
+
+def _checked(s):
+    """Nekdo uz u teto studie Methods na tohle otevrel: aspon jedno z poli
+    nese hodnotu, treba i prizname "Not stated"."""
+    return bool((s.get("time_resolution") or "").strip()
+                or (s.get("observation_window") or "").strip())
 
 
 def card(s):
@@ -182,10 +193,9 @@ def build():
     nearest = sorted((s for s in tagged if score(s) >= 2),
                      key=lambda s: (-score(s), -(s.get("year") or 0), s["sid"]))
 
-    out_instrument_both = [s for s in tagged
+    checked = [s for s in tagged if _checked(s)]
+    out_instrument_both = [s for s in checked
                            if _stated(s.get("time_resolution")) and _stated(s.get("observation_window"))]
-    out_instrument_either = [s for s in tagged
-                             if _stated(s.get("time_resolution")) or _stated(s.get("observation_window"))]
 
     out = OrderedDict([
         ("dimensions", DIMENSIONS),
@@ -209,20 +219,28 @@ def build():
         # pocty toho, co je uvedeno -- ten pomer je sam o sobe nalez a stranka
         # ho rika vetou misto grafu, dokud dvojic nebude dost.
         ("instrument", OrderedDict([
+            # Jmenovatel je "checked", ne cely korpus: jen u techto praci
+            # nekdo Methods opravdu otevrel, takze jen o nich se da rict,
+            # jestli to cislo uvadeji.
+            ("checked", sorted(s["sid"] for s in checked)),
+            ("unchecked", sorted(s["sid"] for s in tagged if not _checked(s))),
             ("pairs", [OrderedDict([("sid", s["sid"]),
                                     ("resolution", s.get("time_resolution")),
                                     ("window", s.get("observation_window"))])
-                       for s in sorted(tagged, key=lambda s: s["sid"])
+                       for s in sorted(checked, key=lambda s: s["sid"])
                        if _stated(s.get("time_resolution")) and _stated(s.get("observation_window"))]),
-            ("resolution_only", sorted(s["sid"] for s in tagged
-                                       if _stated(s.get("time_resolution"))
-                                       and not _stated(s.get("observation_window")))),
-            ("window_only", sorted(s["sid"] for s in tagged
-                                   if _stated(s.get("observation_window"))
-                                   and not _stated(s.get("time_resolution")))),
-            ("neither", sorted(s["sid"] for s in tagged
-                               if not _stated(s.get("time_resolution"))
-                               and not _stated(s.get("observation_window")))),
+            # Dve osy zvlast. Tohle je ten rozdil, ktery se pri scitani pres
+            # cely korpus ztratil: interval snimani se uvadi obvykle,
+            # celkova delka zaznamu skoro nikdy. Mapu pristroje tedy blokuje
+            # chybejici svisla osa, ne nedbalost autoru.
+            ("resolution_stated", sorted(s["sid"] for s in checked
+                                         if _stated(s.get("time_resolution")))),
+            ("resolution_absent", sorted(s["sid"] for s in checked
+                                         if not _stated(s.get("time_resolution")))),
+            ("window_stated", sorted(s["sid"] for s in checked
+                                     if _stated(s.get("observation_window")))),
+            ("window_absent", sorted(s["sid"] for s in checked
+                                     if not _stated(s.get("observation_window")))),
         ])),
         ("counts", OrderedDict([
             ("corpus", len(studies)),
@@ -231,8 +249,8 @@ def build():
             ("reviewed", len([s for s in tagged if card(s)["reviewed"]])),
             ("unreviewed", len([s for s in tagged if not card(s)["reviewed"]])),
             ("empty_controlled_cells", len(empty)),
+            ("instrument_checked", len(checked)),
             ("instrument_both", len(out_instrument_both)),
-            ("instrument_either", len(out_instrument_either)),
             ("cells_total", len(DIMENSIONS) * len(LEVELS)),
         ])),
         ("without_level", no_level),
