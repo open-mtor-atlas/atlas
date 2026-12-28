@@ -101,6 +101,15 @@ def fetch_studies():
             # Stazena studie (2026-12-18, WYA2018): zustava v Atlasu, ale se stitkem
             # Retracted a mimo pocty/dukazy. Drz synchronne s map_studies_dump.py::MAP.
             "retracted_on": g(f, "Retracted_On"), "retraction_notice": g(f, "Retraction_Notice"),
+            # Oprava / erratum (28. 12. 2026): kontrola korpusu proti PubMedu
+            # nasla 30 praci, u kterych casopis vydal opravu, a Atlas o zadne
+            # z nich nevedel. Na rozdil od retrakce oprava z niceho nevyrazuje:
+            # zaznam zustava ve vsech poctech na /evidence/audit/ a dal smi byt
+            # dukazem, jen se u nej ukaze, ze oprava existuje. Correction_On je
+            # vyplnene jen tam, kde PubMed uvadi den; citace v Correction_Notice
+            # nese datum vzdy. Drz synchronne s map_studies_dump.py::MAP.
+            "correction_on": g(f, "Correction_On"),
+            "correction_notice": g(f, "Correction_Notice"),
             "ai_intervention": g(f, "AI_Intervention"), "ai_target": g(f, "AI_Target"),
             "ai_species": g(f, "AI_Species"), "ai_effect": g(f, "AI_Effect"),
             # Fáze 4 deep extraction (dávka/n/effect size/limitations z plného textu,
