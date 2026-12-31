@@ -1,6 +1,6 @@
 # Oliver's mTOR Atlas
 
-A curated, evidence-graded database of mTOR pathway research in which every claim carries its source, the conditions it was measured under, and the point where it stops holding. Studies are labelled by the kind of study behind them - from synthesis of human data down to mechanistic and in-vitro work - and traced back to their primary source, alongside a knowledge-graph view of genes, diseases, and interventions and a layer of open questions naming what the evidence does not yet resolve.
+The mTOR pathway, mapped by what the evidence can actually carry: 550+ hand-picked studies, each labelled by the kind of study behind it. Every claim carries its source, the conditions it was measured under, and the point where it stops holding. Studies trace back to their primary source and are linked to genes, diseases and interventions, with a layer of open questions naming what the evidence does not yet resolve.
 
 **Live site:** https://mtor-atlas.org
 
@@ -13,6 +13,18 @@ A curated, evidence-graded database of mTOR pathway research in which every clai
 - A knowledge-graph view connecting genes, diseases, and interventions.
 - An "open questions" layer - evidence gaps identified across the corpus, each paired with a proposed testable experiment.
 - [Common questions](https://mtor-atlas.org/answers/) about the pathway, answered with links back to the source studies.
+
+## Findings you can check in the data
+
+Counts are from the export of 31 December 2026 (586 records, 145 pathway links). They describe this hand-picked corpus, not the whole mTOR literature.
+
+- **About one record in ten is human evidence.** 60 human studies and 3 syntheses of human data, 63 of 586. The rest is mostly animal and molecular work. See the [evidence audit](https://mtor-atlas.org/evidence/audit/).
+- **18 of 145 pathway links have a human study among their supporting papers, and 37 rest on a single supporting paper.** The [audit](https://mtor-atlas.org/evidence/audit/) recomputes both numbers on every build.
+- **Rapamycin extends lifespan in mice; a human longevity benefit has not been shown.** In registry data on kidney transplant recipients, at immunosuppressive doses, there was no meaningful survival advantage. See [rapamycin and longevity](https://mtor-atlas.org/relation/RAPA-LONGEVITY/).
+- **In the lung disease LAM, sirolimus held lung function steady while patients took it.** In the 12-month randomised trial the decline resumed after they stopped. See [rapamycin and LAM](https://mtor-atlas.org/relation/RAPA-LAM/).
+- **Studies disagree on what reactive oxygen species do to mTORC1.** One cell-line study reports activation, another reports repression through ATM and TSC2. See [ROS and mTORC1](https://mtor-atlas.org/relation/ROS-MTORC1/).
+
+Most links still await a second reader: 144 of 145 are marked `unreviewed` in `relations.csv`.
 
 ## Evidence grading
 
