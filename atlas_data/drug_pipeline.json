@@ -1,5 +1,5 @@
 {
-  "_readme": "Curated by hand (strategy A9, 2026-10-09). Rendered at /pipeline/ by Atlas_v2 (src/pages/pipeline.astro, synced by scripts/sync_data.py). Rules: no ranking of companies, no investment language, every status line has a source and a checked date; 'atlas_studies' lists only SIDs that exist in studies_baked.json. Two dates, never merged: 'edited' = last editorial change of this file; 'registry_checked' = last time every trial in 'registry' was re-read on ClinicalTrials.gov and every company page in 'sources' was re-read. 'registry' holds one entry per NCT id: status and dates as the registry states them, 'last_update' = the registry's own last-update-posted date (filled by check_pipeline_registry.py), 'checked' = when we read it. Re-check monthly, and weekly for any trial whose planned start has passed while it is still 'Not yet recruiting' (check_pipeline_registry.py flags these). 'watchlist' = named candidates that have not reached clinical or late preclinical development; they are listed, not graded.",
+  "_readme": "Curated by hand (strategy A9, 2026-10-09). Rendered at /pipeline/ by Atlas_v2 (src/pages/pipeline.astro, synced by scripts/sync_data.py). Rules: no ranking of companies, no investment language, every status line has a source and a checked date; 'atlas_studies' lists only SIDs that exist in studies_baked.json. Two dates, never merged: 'edited' = last editorial change of this file; 'registry_checked' = last time every trial in 'registry' was re-read on ClinicalTrials.gov (moved by check_pipeline_registry.py, which does not read company pages); company pages and other sources carry the per-card 'checked' date. 'registry' holds one entry per NCT id: status and dates as the registry states them, 'last_update' = the registry's own last-update-posted date (filled by check_pipeline_registry.py), 'checked' = when we read it. Re-check monthly, and weekly for any trial whose planned start has passed while it is still 'Not yet recruiting' (check_pipeline_registry.py flags these). 'watchlist' = named candidates that have not reached clinical or late preclinical development; they are listed, not graded.",
   "as_of": "2026-11-08",
   "intro": "Drugs that act on mTOR and are in clinical or late preclinical development, with what the Atlas's own evidence says about the reason each one exists. The common thread is one problem: rapamycin and its relatives block mTORC1, but with long exposure they also block mTORC2, and in mice the insulin resistance rapamycin causes is traced to that second hit (LAM2012).",
   "groups": [
@@ -14,7 +14,7 @@
           "logo": "/img/sponsors/aeovian.webp",
           "kind": "Selective mTORC1 inhibitor that reaches the brain",
           "stage": "Phase 2 recruiting",
-          "status": "Phase 1 in healthy adults completed in February 2025 (89 participants); no results are posted in the registry. A placebo-controlled phase 2, RESTOR-1, in tuberous sclerosis complex with drug-resistant epilepsy started on 5 October 2026 and is recruiting at one site (London, Ontario). It plans 42 participants aged 12 and older, randomised 5:1 to AV078 or placebo for 12 weeks on top of their usual anti-seizure drugs; the main readouts are change in seizure frequency and the doctor's overall rating, with primary completion planned for September 2027. The company raised a $55 million Series B in December 2025 to fund this trial.",
+          "status": "Phase 1 in healthy adults completed in February 2025 (89 participants); no results are posted in the registry. A placebo-controlled phase 2, RESTOR-1, in tuberous sclerosis complex with drug-resistant epilepsy started on 5 October 2026 and is recruiting. On 23 November 2026 the company said the first patients had been dosed and several sites were open; on 31 December 2026 the registry still listed one site (London, Ontario). The trial plans 42 participants aged 12 and older, randomised 5:1 to AV078 or placebo for 12 weeks on top of their usual anti-seizure drugs; the main readouts are change in seizure frequency and the doctor's overall rating, with primary completion planned for September 2027. The company raised a $55 million Series B in December 2025 to fund this trial. The FDA has given AV078 orphan drug and rare pediatric disease designations for tuberous sclerosis. These are incentives for developing a drug, not a finding that it works.",
           "trials": [
             "NCT06205381",
             "NCT07680322"
@@ -38,10 +38,14 @@
             {
               "title": "Business Wire, 16 Dec 2025: Aeovian raises $55 million",
               "url": "https://www.businesswire.com/news/home/20251216261885/en/"
+            },
+            {
+              "title": "Aeovian press release via BioSpace, 23 Nov 2026: first patients dosed",
+              "url": "https://www.biospace.com/press-releases/aeovian-pharmaceuticals-doses-first-patients-in-phase-2-trial-evaluating-av078-in-tuberous-sclerosis-complex-refractory-epilepsy"
             }
           ],
-          "checked": "2026-12-02",
-          "watch": "Recruiting since 5 October 2026; watch for added sites and for the primary completion date (September 2027)."
+          "checked": "2026-12-31",
+          "watch": "Recruiting since 5 October 2026; watch for the added sites to appear in the registry and for the primary completion date (September 2027)."
         },
         {
           "name": "RMC-5552",
@@ -84,7 +88,7 @@
           "logo": "/img/sponsors/tornado.webp",
           "kind": "Selective mTORC1 inhibitor from a rapalog portfolio licensed from Novartis",
           "stage": "Before phase 1",
-          "status": "Cambrian Bio lists TOR-101 as \"Phase 1 Prepared\" for healthspan and intrinsic capacity, and says its platform received up to $30.8 million from ARPA-H's PROSPR programme. No TOR-101 trial was found on ClinicalTrials.gov on 8 November 2026.",
+          "status": "Cambrian Bio lists TOR-101 as \"Phase 1 Prepared\" for healthspan and intrinsic capacity, and says its platform received up to $30.8 million from ARPA-H's PROSPR programme. No TOR-101 trial was found on ClinicalTrials.gov on 31 December 2026.",
           "trials": [],
           "atlas_studies": [],
           "atlas_says": "No study on TOR-101 is in the Atlas. The case for an mTORC1-only drug in ageing rests on mouse work: chronic rapamycin also disrupts mTORC2 and causes insulin resistance, while lowering mTORC1 alone extended lifespan in female mice without it (LAM2012).",
@@ -98,15 +102,14 @@
               "url": "https://www.cambrianbio.com/pipeline"
             }
           ],
-          "checked": "2026-11-08"
+          "checked": "2026-12-31"
         },
         {
           "name": "DL001",
-          "sponsor": "Academic (University of Wisconsin-Madison, Buck Institute)",
-          "logo": "/img/sponsors/uw-madison.webp",
+          "sponsor": "Aeonian Pharmaceuticals, with the University of Wisconsin-Madison and the Buck Institute",
           "kind": "Rapamycin analogue about 40 times more selective for mTORC1 than rapamycin",
           "stage": "Preclinical",
-          "status": "Published in mice in 2019: inhibited mTORC1 without impairing glucose homeostasis and with reduced or no effects on lipid metabolism and the immune system. No clinical trial found.",
+          "status": "Published in mice in 2019: inhibited mTORC1 without impairing glucose homeostasis and with reduced or no effects on lipid metabolism and the immune system. The study was funded by Aeonian Pharmaceuticals, a company developing selective mTOR inhibitors, which also employed one of the authors. No clinical trial found.",
           "trials": [],
           "atlas_studies": [],
           "atlas_says": "Not yet in the Atlas.",
@@ -119,7 +122,7 @@
               "url": "https://doi.org/10.1038/s41467-019-11174-0"
             }
           ],
-          "checked": "2026-11-08"
+          "checked": "2026-12-31"
         }
       ]
     },
@@ -134,7 +137,7 @@
           "logo": "/img/sponsors/uw-madison.webp",
           "kind": "Rapalog (inhibits mTORC1; with long exposure also mTORC2)",
           "stage": "Phase 2, completed",
-          "status": "106 participants aged 55 to 80 with insulin resistance, 24 weeks of daily 0.5 mg or weekly 5 mg everolimus against placebo. Primary outcome: insulin sensitivity. Completed July 2026; no results posted yet. Until they are, this trial says nothing either way about whether everolimus helps.",
+          "status": "Adults aged 55 to 80 with insulin resistance or prediabetes took 0.5 mg of everolimus daily, 5 mg weekly or placebo for 24 weeks. The registry counts 106 participants in all, including a young comparison group (18 to 35) that was only tested at the start and got no drug; the published plan was for 72 older participants. Primary outcome: insulin sensitivity. Completed July 2026; no results posted yet. Until they are, this trial says nothing either way about whether everolimus helps.",
           "trials": [
             "NCT05835999"
           ],
@@ -149,9 +152,13 @@
             {
               "title": "ClinicalTrials.gov NCT05835999",
               "url": "https://clinicaltrials.gov/study/NCT05835999"
+            },
+            {
+              "title": "Konopka and Lamming 2023, GeroScience (trial design)",
+              "url": "https://doi.org/10.1007/s11357-023-00935-x"
             }
           ],
-          "checked": "2026-11-08"
+          "checked": "2026-12-31"
         },
         {
           "name": "Sirolimus and everolimus, RAP PAC",
@@ -176,7 +183,7 @@
               "url": "https://clinicaltrials.gov/study/NCT05949658"
             }
           ],
-          "checked": "2026-11-08"
+          "checked": "2026-12-31"
         },
         {
           "name": "VIBRANT (weekly sirolimus, ovarian ageing)",
@@ -297,7 +304,7 @@
               "url": "https://www.biospace.com/restorbio-announces-that-the-phase-3-protector-1-trial-of-rtb101-in-clinically-symptomatic-respiratory-illness-did-not-meet-the-primary-endpoint"
             }
           ],
-          "checked": "2026-10-09"
+          "checked": "2026-12-31"
         },
         {
           "name": "SPN-820 (NV-5138)",
@@ -305,7 +312,7 @@
           "logo": "/img/sponsors/supernus.webp",
           "kind": "The opposite direction: an mTORC1 activator, binding Sestrin2, developed for depression",
           "stage": "Phase 2b failed (2025); a second phase 2b announced",
-          "status": "In about 250 adults with treatment-resistant depression, 4 weeks of SPN-820 did not beat placebo on the MADRS depression scale (change -12.3 versus -11.9). Announced February 2025. The programme did not stop there. Supernus describes a second phase 2b, in about 200 adults with major depressive disorder, testing 2,400 mg twice a week on top of the antidepressant they already take. The company lists it in every quarterly results release of 2026, most recently on 29 October 2026, but does not say whether it is enrolling and gives no date for results. We found no ClinicalTrials.gov record for it on 8 November 2026.",
+          "status": "In about 250 adults with treatment-resistant depression, 4 weeks of SPN-820 did not beat placebo on the MADRS depression scale (change -12.3 versus -11.9). Announced February 2025. The programme did not stop there. Supernus describes a second phase 2b, in about 200 adults with major depressive disorder, testing 2,400 mg twice a week on top of the antidepressant they already take. The company lists it in every quarterly results release of 2026, most recently on 29 October 2026, but does not say whether it is enrolling and gives no date for results. We found no ClinicalTrials.gov record for it on 31 December 2026.",
           "trials": [
             "NCT05066672"
           ],
@@ -328,7 +335,7 @@
               "url": "https://www.sec.gov/Archives/edgar/data/0001356576/000135657626000050/ex991earningsrelease.htm"
             }
           ],
-          "checked": "2026-11-08",
+          "checked": "2026-12-31",
           "state": "active"
         }
       ]
