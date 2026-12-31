@@ -160,6 +160,9 @@ DATASET_REF = {
         "https://doi.org/10.25504/FAIRsharing.691885",
         "https://ngdc.cncb.ac.cn/databasecommons/database/id/10866",
         "https://scicrunch.org/resolver/RRID:SCR_028924",
+        "https://www.wikidata.org/wiki/Q141256074",
+        "https://huggingface.co/datasets/pampalini1/olivers-mtor-atlas",
+        "https://www.kaggle.com/datasets/petrbarton/olivers-mtor-atlas",
     ],
     "creator": {"@type": "Person", "name": "Oliver Barton",
                 "url": "https://orcid.org/0009-0008-2025-2148",
@@ -2380,7 +2383,25 @@ categories.</td></tr>
 <a href="https://scicrunch.org/resolver/RRID:SCR_028924">SciCrunch Registry</a> as RRID:SCR_028924 &mdash; the Research
 Resource Identifier that journals ask authors to cite. Cite it in a methods
 section as: Oliver's mTOR Atlas (RRID:SCR_028924).</td></tr>
+<tr><td>Wikidata</td><td>Oliver's mTOR Atlas is item
+<a href="https://www.wikidata.org/wiki/Q141256074">Q141256074</a>, which holds its identifiers in
+machine-readable form.</td></tr>
+<tr><td>AgingBiotech.info</td><td>Oliver's mTOR Atlas is listed in the
+<a href="https://agingbiotech.info/databases">Aging Databases</a> table kept by Karl Pfleger, an
+overview of databases for ageing research.</td></tr>
 </table>
+
+<h2 id="copies">Copies and source code</h2>
+<table class="kv">
+<tr><td>Hugging Face</td><td><a href="https://huggingface.co/datasets/pampalini1/olivers-mtor-atlas">pampalini1/olivers-mtor-atlas</a>
+&mdash; studies, entities and relations as a dataset with a data card</td></tr>
+<tr><td>Kaggle</td><td><a href="https://www.kaggle.com/datasets/petrbarton/olivers-mtor-atlas">petrbarton/olivers-mtor-atlas</a>
+&mdash; the same files with a description of every column</td></tr>
+<tr><td>GitHub</td><td><a href="https://github.com/open-mtor-atlas/atlas">open-mtor-atlas/atlas</a>
+&mdash; the data, the build scripts and the MCP server</td></tr>
+</table>
+<p>The Hugging Face and Kaggle copies are dated snapshots and can be older
+than the downloads on this page.</p>
 
 <h2>Identifiers</h2>
 <table class="kv">
@@ -2405,8 +2426,8 @@ attribution</td></tr>
 funding. Its preservation does not depend on this website staying online.
 Each release is deposited on Zenodo as a versioned, citable snapshot
 ({_archived_versions}) under a concept DOI that always points to the
-latest version, and the accompanying analysis is deposited as a preprint
-on Figshare. The full corpus is also published as open CSV and JSON files
+latest version, and the accompanying analysis is deposited as a
+<a href="https://doi.org/10.6084/m9.figshare.33772297">preprint on Figshare</a>. The full corpus is also published as open CSV and JSON files
 (see the downloads above) under CC BY 4.0, so anyone can keep a copy or
 build on it. A released version is never edited afterwards: corrections go
 into a new version, and every change to the method is logged with its date
