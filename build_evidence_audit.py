@@ -326,6 +326,7 @@ def curation_state(edges):
     return {"counts": dict(c), "total": len(edges),
             "unreviewed": len(edges) - c.get("Confirmed", 0),
             "proposed": c.get("Proposed", 0), "contested": c.get("Contested", 0),
+            "confirmed": c.get("Confirmed", 0),
             # 2026-10-09: kontrola vedcem mimo projekt, jen se souhlasem
             # (relations_bake.py dava "checked" jen pri Check_Consent).
             "checked": sorted(((x["id"], x["checked"]) for x in edges if x.get("checked")),
@@ -672,11 +673,17 @@ def render(cfg, m):
       'The Atlas records, for each link, the species, tissue, dose, nutrient state or '
       'duration the finding was established under &mdash; the point where it stops '
       'being universal.</p>')
-    A('<p><strong>%d of %d links (%.0f&nbsp;%%) carry a recorded boundary condition.</strong> '
-      'The remainder are not thereby unconditional: they are links where the boundary '
-      'has not yet been written down. Treating a blank as "holds everywhere" is the '
-      'exact error this layer exists to prevent.</p>'
-      % (bnd["n"], bnd["total"], bnd["pct"]))
+    # 2026-12-31: veta o "zbytku" se tiskla i pri 100% pokryti, kde zadny zbytek
+    # neni -- pozustatek z doby, kdy hranici mela mensina hran (41 % v zari).
+    # Na strance o metode cte takova veta, jako by Atlas nevedel, kolik hran
+    # hranici ma. Podmineno poctem, aby se vratila sama, az pribude hrana bez ni.
+    A('<p><strong>%d of %d links (%.0f&nbsp;%%) carry a recorded boundary condition.</strong>%s '
+      'Treating a blank as "holds everywhere" is the exact error this layer exists '
+      'to prevent.</p>'
+      % (bnd["n"], bnd["total"], bnd["pct"],
+         '' if bnd["n"] >= bnd["total"] else
+         ' The remainder are not thereby unconditional: they are links where the '
+         'boundary has not yet been written down.'))
 
     if bnd["by_tag"]:
         A('<h3 id="boundary-kinds">What kind of boundary</h3>')
@@ -790,16 +797,30 @@ def render(cfg, m):
         A('<tr><td>%s</td><td class="num">%d</td><td class="num">%.0f&nbsp;%%</td></tr>'
           % (e(k), cur["counts"][k], 100.0 * cur["counts"][k] / cur["total"]))
     A('</tbody></table>')
+    # 2026-12-31: "There is no second reader on this project" kolidovalo s radkem
+    # Confirmed v tabulce primo nad tim, ktery stranka definuje jako "a reviewer
+    # has checked the claim against the cited papers". Obe vety mohly platit jen
+    # pri cteni "second reader = nekdo mimo projekt", coz tam napsane nebylo.
+    # Veta je ted zuzena na cteni zvenci a podpis kuratora se jmenuje zvlast.
+    conf_n = cur["confirmed"]
+    conf_clause = ''
+    if conf_n:
+        conf_clause = (' The %s marked <em>Confirmed</em> %s the curator&rsquo;s own '
+                       'sign-off against the cited papers, which is not an outside '
+                       'reader&rsquo;s check either.'
+                       % ("link" if conf_n == 1 else "%d links" % conf_n,
+                          "carries" if conf_n == 1 else "carry"))
     A('<div class="aud-caveat"><b>%d of %d links have not been reviewed by a second '
       'reader &mdash; and they are displayed anyway.</b> That count includes the %d '
-      '<em>Contested</em> links as well as the %d <em>Proposed</em> ones. There is no '
-      'second reader on this project, so both states here mean drafted and cited by the '
-      'curator, not independently verified. Both counts in this sentence come from the '
+      '<em>Contested</em> links as well as the %d <em>Proposed</em> ones. No reader '
+      'outside the project reviews these links, so both states here mean drafted and '
+      'cited by the curator, not independently verified.%s Both counts in the first '
+      'sentence come from the '
       'curation field <em>Status</em>, not from the literature-consensus field. The map does not hide those links behind their status, because hiding '
       'most of the pathway would be a worse answer than labelling it. Every link, '
       'reviewed or not, names the studies it stands on, so the claim can be checked '
       'against the papers rather than taken on trust.</div>'
-      % (cur["unreviewed"], cur["total"], cur["contested"], cur["proposed"]))
+      % (cur["unreviewed"], cur["total"], cur["contested"], cur["proposed"], conf_clause))
     chk = cur["checked"]
     A('<p><b>Checked by a researcher outside the project: %d of %d links.</b> '
       'When a scientist whose own work supports a link checks it, their name is '
