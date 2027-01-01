@@ -64,7 +64,7 @@ every file, so a result computed from these files can be tied to one snapshot.
 CC BY 4.0 -- free to use, share and adapt, including commercially, with
 attribution. Cite as:
 
-Barton, O. (2026). *Oliver's mTOR Atlas* [Data set]. Zenodo.
+Barton, O. (2027). *Oliver's mTOR Atlas* [Data set]. Zenodo.
 https://doi.org/10.5281/zenodo.22059963
 
 Full details: https://mtor-atlas.org/data/ and https://mtor-atlas.org/CITATION.cff.
