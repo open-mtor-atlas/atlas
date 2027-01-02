@@ -22,6 +22,17 @@
     "atlas_url": ""
   },
   {
+    "id": "skp1",
+    "name": "SKP1",
+    "type": "Gene/Protein",
+    "description": "Essential adaptor of the SCF (SKP1-CUL1-F-box) E3 ubiquitin ligase complex. LON2021 found SKP1 among the top SEC13-interacting proteins by quantitative interaction proteomics in mouse T cells and showed that it drives SEC13 degradation: deleting Skp1 raises SEC13 abundance without raising that of other GATOR2 components, and co-deleting Skp1 with Sec31a rescues mTORC1 activity, SEC13 levels, proliferation, glycolysis and in vivo T cell expansion. SEC31A limits the SEC13-SKP1 interaction. This places a general degradation adaptor on the nutrient-sensing arm of mTORC1.",
+    "description_beginner": "Part of the cell's labelling machinery that marks proteins for disposal. In immune cells from mice it marks SEC13, a piece of the nutrient-sensing complex GATOR2, which indirectly turns mTORC1 down. Removing SKP1 lets SEC13 accumulate and restores mTORC1 signalling in cells that had lost its guardian SEC31A.",
+    "synonyms": "Skp1; SKP1A; OCP2; TCEB1L; S-phase kinase-associated protein 1; p19skp1",
+    "n_linked_studies": 1,
+    "has_page": "false",
+    "atlas_url": ""
+  },
+  {
     "id": "huntingtons-disease",
     "name": "Huntington's disease",
     "type": "Disease",
@@ -127,7 +138,7 @@
     "description": "Tuberin-hamartin tumor suppressor complex; acts as a GTPase-activating protein for Rheb; integrates growth-factor and energy signals to control mTORC1.",
     "description_beginner": "A two-protein 'off switch' for mTORC1. It works like a brake pedal on the protein Rheb - when a cell lacks nutrients or growth signals, this complex clamps down on Rheb and keeps mTORC1 turned off.",
     "synonyms": "TSC1; TSC2; TSC1-TSC2; TSC complex; hamartin; tuberin",
-    "n_linked_studies": 52,
+    "n_linked_studies": 53,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/tsc1-tsc2/"
   },
@@ -215,7 +226,7 @@
     "description": "Process by which immune T cells commit to effector versus regulatory fates; directly controlled by mTOR complex activity.",
     "description_beginner": "How immune T cells decide what kind of cell to become - an attacking (effector) cell or a peacekeeping (regulatory) cell. mTOR activity is one of the switches that helps make this decision.",
     "synonyms": "",
-    "n_linked_studies": 17,
+    "n_linked_studies": 18,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/process/t-cell-differentiation/"
   },
@@ -325,7 +336,7 @@
     "description": "Lifespan extension; the key outcome tracked across mTOR-targeting interventions.",
     "description_beginner": "How long an organism lives - the single outcome most often measured across every mTOR-targeting intervention in this Atlas.",
     "synonyms": "",
-    "n_linked_studies": 65,
+    "n_linked_studies": 66,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/outcome/longevity/"
   },
@@ -363,6 +374,17 @@
     "atlas_url": "https://mtor-atlas.org/process/muscle-growth/"
   },
   {
+    "id": "rnf167",
+    "name": "RNF167",
+    "type": "Gene/Protein",
+    "description": "RING-type E3 ubiquitin ligase. LI2021 screened E3 ligases implicated in mTORC1 regulation and found RNF167 to be the one that ubiquitinates the arginine sensor CASTOR1, using K29-linked chains on lysines 61, 96 and 213; a K61R/K96R/K213R triple mutant resists it. AKT1 phosphorylation of CASTOR1 at serine-14 strongly increases CASTOR1 binding to RNF167, so growth-factor signalling routes into the amino-acid sensing arm. Overexpressing RNF167 degrades CASTOR1 and activates mTORC1 whether or not arginine is present, making cells insensitive to arginine. In breast cancer, RNF167 is higher in tumours than in adjacent normal tissue, and in TCGA a higher RNF167 level goes with worse survival in several cancer types. Human cell lines and mouse xenografts; the survival data are correlative.",
+    "description_beginner": "An enzyme that attaches disposal tags to other proteins. It tags CASTOR1, the sensor that tells mTORC1 whether the amino acid arginine is around. When RNF167 destroys CASTOR1, mTORC1 switches on even without arginine, which is one way cancer cells keep growing in a place where nutrients are scarce.",
+    "synonyms": "RING105; E3 ubiquitin-protein ligase RNF167; RING finger protein 167",
+    "n_linked_studies": 1,
+    "has_page": "false",
+    "atlas_url": ""
+  },
+  {
     "id": "cognition",
     "name": "Cognition",
     "type": "Outcome",
@@ -372,6 +394,17 @@
     "n_linked_studies": 8,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/outcome/cognition/"
+  },
+  {
+    "id": "swi-snf-complex",
+    "name": "SWI/SNF complex",
+    "type": "Pathway/Complex",
+    "description": "ATP-dependent chromatin-remodelling complex, long known to control Foxp3 expression in regulatory T cells. LON2021 identified it as a module in the mTORC1 regulatory network in mouse T cells: losing Smarcb1, Smarca4, Arid1a or Dpf2 significantly lowered mTORC1-dependent readouts, and Smarcb1-null cells also had reduced amino-acid-induced mTORC1 activation and less lysosome-associated mTOR. The mechanism is repression of the arginine sensor Castor1, whose transcript is raised in Smarcb1-null cells; co-deleting Smarcb1 and Castor1 reverses the defect, and overexpressing Castor1 alone suppresses mTORC1. This is the only route in the corpus by which a chromatin remodeller sets the amount of an amino-acid sensor.",
+    "description_beginner": "A machine that slides and repositions the spools that DNA is wound around, deciding which genes can be read. In immune cells from mice it keeps the gene for CASTOR1 turned down. Since CASTOR1 is a brake on mTORC1, keeping it scarce means mTORC1 can respond to amino acids. Remove this machine and cells make too much CASTOR1, so mTORC1 stays off.",
+    "synonyms": "BAF complex; SWI/SNF chromatin remodelling complex; mSWI/SNF; SMARCB1; SMARCA4; ARID1A; DPF2",
+    "n_linked_studies": 1,
+    "has_page": "false",
+    "atlas_url": ""
   },
   {
     "id": "atg5",
@@ -578,7 +611,7 @@
     "description": "Forkhead box O transcription factors (FOXO1/3/4) that act as key downstream targets of PI3K/Akt and mTOR signalling; they are excluded from the nucleus by Akt, with an mTORC2/SGK contribution, so catalytic or mTORC2-directed inhibition promotes nuclear entry and transcription of stress-response and longevity genes, whereas rapamycin can raise Akt activity through feedback relief and leave them cytoplasmic.",
     "description_beginner": "A family of 'stress-response' gene switches that Akt normally keeps locked out of the nucleus. When Akt activity drops they move into the nucleus and turn on genes linked to stress resistance and longevity. Rapamycin does not reliably do this: by releasing a feedback loop it can even raise Akt activity, leaving these switches outside the nucleus.",
     "synonyms": "",
-    "n_linked_studies": 6,
+    "n_linked_studies": 7,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/foxo/"
   },
@@ -743,7 +776,7 @@
     "description": "Serine/threonine kinase; central regulator of cell growth and metabolism; direct target of rapamycin.",
     "description_beginner": "The central enzyme this whole Atlas is about - short for 'mechanistic target of rapamycin.' It's a master switch that senses nutrients and growth signals and decides whether a cell should grow, build new proteins, and skip its cleanup routines, or hold back and recycle.",
     "synonyms": "MTOR; mechanistic target of rapamycin; mammalian target of rapamycin; FRAP1; TOR; dTOR",
-    "n_linked_studies": 128,
+    "n_linked_studies": 129,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/mtor/"
   },
@@ -798,7 +831,7 @@
     "description": "Conditionally essential amino acid sensed by two separate routes: cytosolic arginine binds CASTOR1, and lysosomal arginine is read by the transporter-like protein SLC38A9.",
     "description_beginner": "A conditionally essential amino acid (the body can make some, but not always enough) that the cell senses through two separate paths - a sensor inside the cell (CASTOR1) reads free-floating arginine, while a transporter-like protein on the lysosome (SLC38A9) reads arginine stored inside the lysosome.",
     "synonyms": "",
-    "n_linked_studies": 7,
+    "n_linked_studies": 8,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/nutrient/arginine/"
   },
@@ -864,7 +897,7 @@
     "description": "Positive arm that inhibits GATOR1; the target through which amino acid sensors (Sestrin2, CASTOR1) relay their signal to mTORC1.",
     "description_beginner": "A relay switch that reactivates mTORC1. Amino-acid sensors like Sestrin2 and CASTOR1 work by inhibiting it (when nutrients are scarce) or releasing it (when nutrients return), and it in turn keeps GATOR1 - mTORC1's main brake - in check.",
     "synonyms": "",
-    "n_linked_studies": 7,
+    "n_linked_studies": 9,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/complex/gator2/"
   },
@@ -919,7 +952,7 @@
     "description": "Pancreatic peptide hormone; the growth-factor input that reaches mTORC1 through the insulin receptor, IRS proteins, PI3K and Akt. Added 2026-10-10 after an audit found the Atlas modelled a single 'Growth hormone / IGF-1 axis' input whose edge text described insulin docking on its receptor, while insulin itself had no node and growth hormone does not use that receptor.",
     "description_beginner": "The hormone the pancreas releases after a meal. It is one of the two main 'go' signals mTORC1 listens to: it lands on its own receptor and the message travels inward through IRS proteins, PI3K and Akt. The other kind of signal is the nutrients themselves.",
     "synonyms": "INS; insulin signalling",
-    "n_linked_studies": 10,
+    "n_linked_studies": 11,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/insulin/"
   },
@@ -1007,7 +1040,7 @@
     "description": "Function of the immune system, especially vaccine response. Low-dose everolimus improved the influenza-vaccine response of older adults (MAN2014), but the phase 3 trial of low-dose TORC1 inhibition with RTB101 did not reduce respiratory illness (MAN2021): the biomarker moved, the clinical outcome did not.",
     "description_beginner": "How well the immune system works, especially how strongly it responds to vaccines. Low-dose everolimus improved older adults' response to a flu vaccine in an early trial, but a large later trial of a related drug did not reduce respiratory illness.",
     "synonyms": "",
-    "n_linked_studies": 21,
+    "n_linked_studies": 22,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/outcome/immune-function/"
   },
@@ -1062,7 +1095,7 @@
     "description": "Hormone-receptor-positive advanced breast cancer becomes resistant to endocrine therapy partly by activating mTOR; adding the rapalog everolimus to exemestane delays progression (BOLERO-2: progression-free survival roughly doubled, without a significant overall-survival benefit).",
     "description_beginner": "Hormone-driven advanced breast cancer can become resistant to standard hormone therapy partly by switching on mTOR signaling as a workaround. Adding the mTOR-blocking drug everolimus to hormone therapy roughly doubled the time before the cancer grew again, although it did not significantly lengthen overall survival.",
     "synonyms": "",
-    "n_linked_studies": 8,
+    "n_linked_studies": 9,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/disease/breast-cancer/"
   },
@@ -1150,7 +1183,7 @@
     "description": "Family of small GTPases that let mTORC1 sense amino acids by controlling its localization near its activator Rheb inside the cell.",
     "description_beginner": "A family of small molecular switches that let mTORC1 sense amino acids by controlling where inside the cell it's allowed to sit - specifically, whether it can get close enough to its activator Rheb.",
     "synonyms": "Rag; Rag GTPase; RagA; RagB; RagC; RagD; RagA/B; RRAGA; RRAGB",
-    "n_linked_studies": 28,
+    "n_linked_studies": 29,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/rag-gtpases/"
   },
@@ -1194,7 +1227,7 @@
     "description": "Reduced caloric intake without malnutrition; associated with lifespan extension across species.",
     "description_beginner": "Eating meaningfully fewer calories without becoming malnourished. It's linked to longer lifespan across many species and is one of the classic ways researchers dial down mTOR signaling through diet.",
     "synonyms": "",
-    "n_linked_studies": 9,
+    "n_linked_studies": 10,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/intervention/caloric-restriction/"
   },
@@ -1205,7 +1238,7 @@
     "description": "Direct cytosolic arginine sensor for the mTORC1 pathway; arginine binding releases its inhibition of GATOR2.",
     "description_beginner": "A sensor inside the cell that directly detects the amino acid arginine. When arginine binds it, it releases its grip on GATOR2, allowing mTORC1 signaling to proceed.",
     "synonyms": "",
-    "n_linked_studies": 6,
+    "n_linked_studies": 8,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/castor1/"
   },
@@ -1227,7 +1260,7 @@
     "description": "Key kinase downstream of PI3K in growth signalling; activated by PDK1 at T308 and further phosphorylated by mTORC2 at S473, which shapes which substrates it hits.",
     "description_beginner": "A key signaling kinase that sits downstream of PI3K. It is switched on by PI3K signaling through PDK1, with mTORC2 adding a second mark that tunes what it does. It's one of the cell's central 'growth is good, keep going' signals.",
     "synonyms": "Akt; AKT; AKT1; PKB; protein kinase B; Akt Ser473; phospho-Akt S473",
-    "n_linked_studies": 46,
+    "n_linked_studies": 47,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/akt-pkb/"
   },
@@ -1337,7 +1370,7 @@
     "description": "mTOR Complex 1; regulates protein synthesis, autophagy, and growth in response to nutrients and growth factors.",
     "description_beginner": "The first of the two mTOR complexes, and the one most people mean when they just say 'mTOR.' It controls protein-building, cellular cleanup, and growth in response to nutrients and growth-factor signals.",
     "synonyms": "TORC1; mTOR complex 1; mTOR complex-1",
-    "n_linked_studies": 239,
+    "n_linked_studies": 241,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/complex/mtorc1/"
   },
@@ -1617,6 +1650,17 @@
     "atlas_url": ""
   },
   {
+    "id": "sec13",
+    "name": "SEC13",
+    "type": "Gene/Protein",
+    "description": "Shared subunit of COPII, the nuclear pore complex and GATOR2. LON2021 showed in mouse T cells that SEC13 abundance is itself regulated: SEC13 carries mainly K48-linked polyubiquitin on lysine-260, SKP1 (the SCF adaptor) binds it and drives its proteasomal degradation, and SEC31A prevents that. A degradation-resistant K260R mutant fully rescues mTORC1 activity in Sec31a-null cells, a gain of function showing the degradation matters. SEC13 and SEC31A depend on each other for expression, and loss of either disrupts the interaction of WDR24 with the rest of GATOR2. Endogenous SEC13-SKP1 binding and SEC13 ubiquitination rise between 48 and 72 h of TCR stimulation, in step with the fall in mTORC1 activity.",
+    "description_beginner": "One of the building blocks of GATOR2, the complex that passes the signal that amino acids are available on to mTORC1. The same protein is also used in two completely different machines in the cell, a cargo carrier and the gate of the nucleus. The cell controls how much SEC13 it has by tagging it for disposal at one specific spot; when that tagging is blocked, mTORC1 stays switched on longer. Shown in immune cells taken from mice.",
+    "synonyms": "Sec13; SEC13L1; SEC13R; GATOR2 complex protein SEC13; Protein SEC13 homolog",
+    "n_linked_studies": 1,
+    "has_page": "false",
+    "atlas_url": ""
+  },
+  {
     "id": "resistance-exercise-mechanical-load",
     "name": "Resistance exercise / mechanical load",
     "type": "Intervention",
@@ -1716,6 +1760,17 @@
     "atlas_url": ""
   },
   {
+    "id": "sgf29",
+    "name": "SGF29",
+    "type": "Gene/Protein",
+    "description": "Component of the chromatin-modifying SAGA complex, named CCDC101 in the mTOR literature. LON2021 identified it in a CRISPR screen in mouse T cells as a negative regulator of mTORC1 acting through a transcriptional route: SGF29 loss lowers SP3 expression, which de-represses the glucose transporter GLUT1 (Slc2a1) and the amino-acid transporters SLC16A10 and SLC43A1. Co-deleting Slc2a1 partly blocks the excess mTORC1 activity, and deleting RagA or Sec13 dampens it, placing SGF29 upstream of GATOR2 and RagA. In mice, T cell-specific deletion causes loss of T cell quiescence; Treg-specific deletion destabilises Foxp3, causes spontaneous multi-organ inflammation and improves antitumour immunity against MC38 tumours.",
+    "description_beginner": "A protein that sits on DNA as part of a machine that decides which genes are read. It acts as a brake on mTORC1 in an unusual way: instead of touching mTORC1 directly, it keeps the cell from making too many nutrient transporters, so fewer nutrients get in. Take it away in mice and their immune cells lose their resting state, regulatory T cells become unstable, the animals develop inflammation, but they also fight tumours better.",
+    "synonyms": "CCDC101; Ccdc101; SAGA-associated factor 29; Coiled-coil domain-containing protein 101",
+    "n_linked_studies": 1,
+    "has_page": "false",
+    "atlas_url": ""
+  },
+  {
     "id": "mtorc2",
     "name": "mTORC2",
     "type": "Pathway/Complex",
@@ -1755,7 +1810,7 @@
     "description": "Small GTPase that directly activates mTORC1 when in its GTP-bound state; held inactive by TSC1/TSC2.",
     "description_beginner": "A small molecular switch that directly turns mTORC1 on when it's in its 'active' state. The TSC1/TSC2 brake keeps it held inactive until nutrient and growth signals say otherwise.",
     "synonyms": "",
-    "n_linked_studies": 19,
+    "n_linked_studies": 20,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/gene/rheb/"
   },
@@ -1870,6 +1925,17 @@
     "atlas_url": ""
   },
   {
+    "id": "sec31a",
+    "name": "SEC31A",
+    "type": "Gene/Protein",
+    "description": "Outer-coat COPII protein that LON2021 identified in a genome-wide CRISPR screen in mouse T cells as a positive regulator of mTORC1 acting through GATOR2. SEC31A interacts with the GATOR2 subunit SEC13 and protects it from SKP1-dependent, K48-linked proteasomal degradation; the half-life of SEC13 falls by about half in Sec31a-null cells and MG132 restores it. Loss of SEC31A blocks amino-acid- and glucose-induced mTORC1 activation, disrupts GATOR2 integrity and impairs antigen-specific T cell expansion in vivo, and co-deletion of Skp1 rescues all of it. Epistasis places SEC31A upstream of GATOR1 and RagA. Evidence is mouse primary T cells; no human tissue.",
+    "description_beginner": "A protein best known for helping build the carriers that ferry cargo around inside the cell. It turns out to have a second job: it guards SEC13, one of the pieces of the GATOR2 complex, from being thrown away by the cell's disposal system. Without SEC31A, SEC13 is destroyed faster, GATOR2 falls apart, and mTORC1 can no longer be switched on by nutrients. Shown in mouse immune cells.",
+    "synonyms": "Sec31a; SEC31L1; KIAA0905; Protein transport protein Sec31A; ABP130",
+    "n_linked_studies": 1,
+    "has_page": "false",
+    "atlas_url": ""
+  },
+  {
     "id": "salvianolic-acid-b",
     "name": "Salvianolic acid B",
     "type": "Drug",
@@ -1909,7 +1975,7 @@
     "description": "The shared endpoint of the pathway's oncogenic lesions, and the outcome every mTOR inhibitor trial in this Atlas was actually measuring.",
     "description_beginner": "How much a tumor grows and spreads - the outcome that every mTOR-inhibitor cancer trial in this Atlas was ultimately trying to measure.",
     "synonyms": "",
-    "n_linked_studies": 15,
+    "n_linked_studies": 16,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/process/tumor-growth/"
   },
@@ -1920,7 +1986,7 @@
     "description": "Negative regulator of the Rag GTPases (a GAP); switches mTORC1 OFF when amino acids are scarce. Tumor suppressor - mutated in some cancers.",
     "description_beginner": "The main 'off switch' for mTORC1 in the amino-acid sensing system - it acts on the Rag GTPases to shut mTORC1 down when nutrients run low. It's a tumor suppressor, and it's found mutated in some cancers.",
     "synonyms": "DEPDC5; NPRL2; NPRL3; DEPDC5-NPRL2-NPRL3; SEACIT; Iml1-Npr2-Npr3",
-    "n_linked_studies": 10,
+    "n_linked_studies": 11,
     "has_page": "true",
     "atlas_url": "https://mtor-atlas.org/complex/gator1/"
   },
