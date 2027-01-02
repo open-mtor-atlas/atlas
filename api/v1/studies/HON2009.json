@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "47c3027375329243b7304c56d5b4b7196eb440eff1ae0e2e0e188c1f598a7386",
+  "corpus_snapshot": "2027-01-02T16:59:04+0000",
+  "source_commit": "c76f08e795d2d9aaca8201e8993a84122043f20c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "HON2009",
+  "title": "Signalling through RHEB-1 mediates intermittent fasting-induced longevity in C. elegans",
+  "authors": "Honjoh S; Yamamoto T; Uno M; Nishida E",
+  "year": 2009,
+  "journal": "Nature",
+  "doi": "10.1038/nature07583",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "19079239",
+  "pmcid": null,
+  "retracted_on": null,
+  "retraction_notice": null,
+  "correction_on": null,
+  "correction_notice": null,
+  "evidence": {
+   "code": "A",
+   "label": "Animal model",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Animal",
+  "model_system": "Caenorhabditis elegans; intermittent fasting regimen, RNAi against rheb-1 and TOR (let-363), daf-16 mutants, transcriptome analysis",
+  "peer_reviewed": true,
+  "finding": "Established an intermittent-fasting regimen that extends lifespan in C. elegans and found that the small GTPase RHEB-1 has two opposite roles in it. RHEB-1 is required for the lifespan extension produced by intermittent fasting, yet inhibiting RHEB-1 by itself mimics the effect of chronic caloric restriction. The fasting effect runs in part through DAF-16, the worm FOXO transcription factor and effector of insulin/IGF-like signalling. Most genes that fasting turns up need RHEB-1 to be induced, and both RHEB-1 and TOR signalling are required for fasting to turn down the insulin-like peptide INS-7. This links an intermittent-fasting longevity programme to the insulin/IGF-like pathway through the same GTPase that activates mTORC1. Boundary: worked from the abstract only; the full text is behind a paywall and is not in PubMed Central, so no effect sizes, lifespan percentages or RNAi efficiencies are recorded here. C. elegans only, with no mammalian or human test. The two regimens, intermittent fasting and chronic caloric restriction, are not interchangeable in this paper: the direction of the RHEB-1 requirement differs between them, so a single arrow from fasting to mTOR does not capture the result.",
+  "url": "https://mtor-atlas.org/study/HON2009/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/HON2009.json",
+  "abstract_excerpt": "Dietary restriction is the most effective and reproducible intervention to extend lifespan in divergent species. In mammals, two regimens of dietary restriction, intermittent fasting (IF) and chronic caloric restriction, have proven to extend lifespan and reduce the incidence of age-related disorders. An important characteristic of IF is that it can increase lifespan even when there is little or no overall decrease in calorie intake. The molecular mechanisms underlying IF-induced longevity, however, remain largely unknown.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "Intermittent fasting regimen; RNAi knockdown of rheb-1 and of TOR (let-363); daf-16 loss of function",
+   "target": "RHEB-1 and TOR signalling; DAF-16 (FOXO); the insulin-like peptide INS-7",
+   "species": "C. elegans",
+   "effect": "Intermittent fasting extends C. elegans lifespan and needs RHEB-1 to do it, while inhibiting RHEB-1 on its own mimics caloric restriction. RHEB-1 acts partly through DAF-16, and RHEB-1 with TOR is required for the fasting-induced fall in INS-7.",
+   "limitations": "Recorded from the abstract only, no full text available; no numbers. C. elegans, a single invertebrate species. The dual role of RHEB-1 means the result does not generalise into a simple claim that fasting inhibits mTOR."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "longevity",
+    "name": "Longevity",
+    "type": "Outcome"
+   },
+   {
+    "id": "foxo",
+    "name": "FoxO",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "mtor",
+    "name": "mTOR",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "insulin",
+    "name": "Insulin",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "caloric-restriction",
+    "name": "Caloric restriction",
+    "type": "Intervention"
+   },
+   {
+    "id": "rheb",
+    "name": "Rheb",
+    "type": "Gene/Protein"
+   }
+  ],
+  "relations": {
+   "supports": [],
+   "conflicts_with": [
+    "MTORC1-LONGEVITY"
+   ]
+  },
+  "questions": [],
+  "related_studies": [
+   "HAN2007",
+   "HAN2008",
+   "YIL2012",
+   "BRU1999"
+  ]
+ }
+}

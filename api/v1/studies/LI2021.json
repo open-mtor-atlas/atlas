@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "47c3027375329243b7304c56d5b4b7196eb440eff1ae0e2e0e188c1f598a7386",
+  "corpus_snapshot": "2027-01-02T16:59:04+0000",
+  "source_commit": "c76f08e795d2d9aaca8201e8993a84122043f20c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "LI2021",
+  "title": "RNF167 activates mTORC1 and promotes tumorigenesis by targeting CASTOR1 for ubiquitination and degradation",
+  "authors": "Li T; Wang X; Ju E; da Silva SR; Chen L; Zhang X; Wei S; Gao SJ",
+  "year": 2021,
+  "journal": "Nature Communications",
+  "doi": "10.1038/s41467-021-21206-3",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "33594058",
+  "pmcid": "PMC7887217",
+  "retracted_on": null,
+  "retraction_notice": null,
+  "correction_on": null,
+  "correction_notice": null,
+  "evidence": {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Human cell lines (293T, HeLa, MCF7, T47D, HCC1569, HCC202, HSAEC, HLBEC); rat MM and KSHV-transformed KMM cells; MCF7 and T47D xenografts in nude mice; TCGA survival analysis",
+  "peer_reviewed": true,
+  "finding": "Identifies a second, TSC2-independent route by which AKT switches mTORC1 on. AKT1 phosphorylates the arginine sensor CASTOR1 at serine-14, in a motif (R-V-R-V-L-S14) conserved across vertebrates; recombinant GST-AKT1 phosphorylates purified CASTOR1 directly in vitro, and the AKT inhibitor MK2206 abolishes it. Phosphorylated CASTOR1 binds the RING-type E3 ligase RNF167 much more strongly, which marks it with K29-linked polyubiquitin on lysines 61, 96 and 213; a triple K61R/K96R/K213R mutant resists both ubiquitination and RNF167-driven loss. The same phosphorylation weakens CASTOR1 binding to MIOS, so GATOR2 is released twice over. The decisive control: after TSC2 knockdown, removing serum still inactivates mTORC1 through the rise in CASTOR1, showing the two AKT routes are independent. Cells differ accordingly: HeLa cells, with almost no CASTOR1, keep mTORC1 on and do not respond to arginine at all, whereas airway epithelial cells and T47D, with high CASTOR1, do not respond to arginine either, in the opposite direction. In breast cancer cells, wild-type and non-phosphorylatable S14A CASTOR1 suppress colony formation and xenograft growth and extend mouse survival, while the phospho-mimetic S14D does so much less; silencing CASTOR1 in T47D accelerates tumour growth. Boundary: human cell lines and mouse xenografts; no patient treatment data. The prognostic part (lower CASTOR1 and higher RNF167 with worse survival in several cancer types) is a correlation in TCGA, not a measurement of the pathway in patients. The S14D and S14A constructs are mimics, not the endogenous modification.",
+  "url": "https://mtor-atlas.org/study/LI2021/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/LI2021.json",
+  "abstract_excerpt": "mTORC1, a central controller of cell proliferation in response to growth factors and nutrients, is dysregulated in cancer. Whereas arginine activates mTORC1, it is overridden by high expression of cytosolic arginine sensor for mTORC1 subunit 1 (CASTOR1). Because cancer cells often encounter low levels of nutrients, an alternative mechanism might exist to regulate CASTOR1 expression. Here we show K29-linked polyubiquitination and degradation of CASTOR1 by E3 ubiquitin ligase RNF167.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "FBS and arginine deprivation and re-stimulation; AKT inhibitor MK2206; constitutively active myr-AKT1 and kinase-dead K179M; RNF167 overexpression and knockdown; CASTOR1 S14A, S14D and 3KR mutants; TSC2 knockdown; cycloheximide and MG132",
+   "target": "CASTOR1 (S14 phosphorylation, K29-linked ubiquitination) -> GATOR2 -> mTORC1",
+   "species": "Human cells and mouse xenograft",
+   "effect": "AKT1 phosphorylation of CASTOR1 at S14 enhances RNF167 binding and K29-linked ubiquitination, degrading CASTOR1 and releasing GATOR2, so mTORC1 activates independently of arginine and independently of TSC2. Loss of CASTOR1 promotes breast cancer proliferation, colony formation and xenograft growth.",
+   "limitations": "Cell lines and xenografts, no patient data. Prognostic associations are correlative TCGA analyses. Phospho-mimetic and phospho-dead mutants stand in for the endogenous modification. Whether CASTOR1 is tumour-suppressive outside breast cancer is not tested."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "tsc1-tsc2",
+    "name": "TSC1/TSC2",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "rnf167",
+    "name": "RNF167",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "arginine",
+    "name": "Arginine",
+    "type": "Nutrient/Metabolite"
+   },
+   {
+    "id": "gator2",
+    "name": "GATOR2",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "breast-cancer",
+    "name": "Breast cancer",
+    "type": "Disease"
+   },
+   {
+    "id": "castor1",
+    "name": "CASTOR1",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "akt-pkb",
+    "name": "Akt/PKB",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "tumor-growth",
+    "name": "Tumor growth",
+    "type": "Biological process"
+   }
+  ],
+  "relations": {
+   "supports": [],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "CHA2016",
+   "JAN2025",
+   "LON2021",
+   "VAL2022"
+  ]
+ }
+}

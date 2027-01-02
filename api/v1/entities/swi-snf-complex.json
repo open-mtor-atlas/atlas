@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "47c3027375329243b7304c56d5b4b7196eb440eff1ae0e2e0e188c1f598a7386",
+  "corpus_snapshot": "2027-01-02T16:59:04+0000",
+  "source_commit": "c76f08e795d2d9aaca8201e8993a84122043f20c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "swi-snf-complex",
+  "name": "SWI/SNF complex",
+  "type": "Pathway/Complex",
+  "synonyms": [
+   "BAF complex",
+   "SWI/SNF chromatin remodelling complex",
+   "mSWI/SNF",
+   "SMARCB1",
+   "SMARCA4",
+   "ARID1A",
+   "DPF2"
+  ],
+  "identifiers": null,
+  "identifiers_status": {
+   "state": "not-applicable",
+   "scope": null,
+   "reason": "Gene and protein identifiers do not apply to the type \"Pathway/Complex\"."
+  },
+  "ontology_refs": [
+   {
+    "curie": "GO:0016514",
+    "prefix": "GO",
+    "accession": "0016514",
+    "url": "https://identifiers.org/GO:0016514"
+   }
+  ],
+  "description": "ATP-dependent chromatin-remodelling complex, long known to control Foxp3 expression in regulatory T cells. LON2021 identified it as a module in the mTORC1 regulatory network in mouse T cells: losing Smarcb1, Smarca4, Arid1a or Dpf2 significantly lowered mTORC1-dependent readouts, and Smarcb1-null cells also had reduced amino-acid-induced mTORC1 activation and less lysosome-associated mTOR. The mechanism is repression of the arginine sensor Castor1, whose transcript is raised in Smarcb1-null cells; co-deleting Smarcb1 and Castor1 reverses the defect, and overexpressing Castor1 alone suppresses mTORC1. This is the only route in the corpus by which a chromatin remodeller sets the amount of an amino-acid sensor.",
+  "study_count": 1,
+  "relation_count": 0,
+  "page_status": {
+   "state": "data-only",
+   "reason": "By design: fewer than three linked studies and not a node on the pathway map, so no page is generated. The record is still served here and in the bulk exports."
+  },
+  "url": null,
+  "api_url": "https://mtor-atlas.org/api/v1/entities/swi-snf-complex.json",
+  "structure": null,
+  "description_beginner": "A machine that slides and repositions the spools that DNA is wound around, deciding which genes can be read. In immune cells from mice it keeps the gene for CASTOR1 turned down. Since CASTOR1 is a brake on mTORC1, keeping it scarce means mTORC1 can respond to amino acids. Remove this machine and cells make too much CASTOR1, so mTORC1 stays off.",
+  "reading_levels": null,
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "LON2021",
+    "title": "CRISPR screens unveil signal hubs for nutrient licensing of T cell immunity",
+    "authors": "Long L; Wei J; Lim SA; Raynor JL; Shi H; Connelly JP; Wang H; Guy C; Xie B; Chapman NM; Fu G; Wang Y; Huang H; Su W; Saravia J; Risch I; Wang YD; Li Y; Niu M; Dhungana Y; Kc A; Zhou P; Vogel P; Yu J; Pruett-Miller SM; Peng J; Chi H",
+    "year": 2021,
+    "journal": "Nature",
+    "doi": "10.1038/s41586-021-04109-7",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "34795452",
+    "pmcid": "PMC8887674",
+    "retracted_on": null,
+    "retraction_notice": null,
+    "correction_on": null,
+    "correction_notice": null,
+    "evidence": {
+     "code": "M",
+     "label": "Molecular — cells, biochemistry, structure",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Mechanism",
+    "model_system": "Mouse primary CD4 T cells (genome-wide and focused CRISPR screens in Cas9 mice); Cd4-Cre and Foxp3-Cre conditional knockout mice; LCMV infection; MC38 tumour model",
+    "peer_reviewed": true,
+    "finding": "A genome-wide CRISPR screen reading out phospho-S6 in mouse T cells identified 292 positive and 125 negative regulators of mTORC1; a second focused screen reproduced 83% of them, and a co-culture assay with control 'spike' cells validated 63 positive and 21 negative regulators as cell-intrinsic. Three routes were then dissected. (1) SEC31A, an outer-coat COPII protein, protects the GATOR2 subunit SEC13 from degradation: in Sec31a-null cells the half-life of SEC13 is halved and MG132 restores it, SEC13 carries K48-linked polyubiquitin on lysine-260, and the SCF adaptor SKP1 drives its removal. A degradation-resistant SEC13 K260R mutant fully rescues mTORC1 activity in Sec31a-null cells, and co-deleting Skp1 rescues mTORC1 activity, SEC13 abundance, proliferation, glycolysis and antigen-specific T cell expansion after LCMV infection. Epistasis with constitutively active RagA or Nprl2 deletion places SEC31A upstream of GATOR1 and RagA. (2) The SWI/SNF complex represses the arginine sensor Castor1: Smarcb1-null cells have more CASTOR1 and less amino-acid-induced mTORC1 activation and lysosomal mTOR, and co-deleting Castor1 reverses the defect. (3) CCDC101 (SGF29), part of the SAGA complex, restrains mTORC1 by limiting nutrient transporters: its loss lowers SP3 and raises GLUT1, and co-deleting Slc2a1 partly blocks the excess mTORC1 activity. T cell-specific Ccdc101 deletion causes loss of quiescence; Treg-specific deletion destabilises Foxp3, produces spontaneous inflammation in liver, lung and colon, and strongly inhibits MC38 tumour growth with more effector CD8 T cells in the tumour. Boundary: mouse primary T cells and mouse models throughout; no human tissue and no human cells. The paper states that sample sizes were not predetermined statistically, experiments were not randomised, and investigators were not blinded. The degradation mechanism is shown in T cells only, so whether SEC31A sets GATOR2 abundance in other cell types is untested here.",
+    "url": "https://mtor-atlas.org/study/LON2021/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/LON2021.json"
+   }
+  ],
+  "relations": []
+ }
+}

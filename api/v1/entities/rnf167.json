@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "47c3027375329243b7304c56d5b4b7196eb440eff1ae0e2e0e188c1f598a7386",
+  "corpus_snapshot": "2027-01-02T16:59:04+0000",
+  "source_commit": "c76f08e795d2d9aaca8201e8993a84122043f20c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "id": "rnf167",
+  "name": "RNF167",
+  "type": "Gene/Protein",
+  "synonyms": [
+   "RING105",
+   "E3 ubiquitin-protein ligase RNF167",
+   "RING finger protein 167"
+  ],
+  "identifiers": {
+   "hgnc": "HGNC:24544",
+   "uniprot": "Q9H6Y7",
+   "taxon": "NCBITaxon:9606"
+  },
+  "identifiers_status": {
+   "state": "present",
+   "scope": "single",
+   "reason": null
+  },
+  "ontology_refs": [],
+  "description": "RING-type E3 ubiquitin ligase. LI2021 screened E3 ligases implicated in mTORC1 regulation and found RNF167 to be the one that ubiquitinates the arginine sensor CASTOR1, using K29-linked chains on lysines 61, 96 and 213; a K61R/K96R/K213R triple mutant resists it. AKT1 phosphorylation of CASTOR1 at serine-14 strongly increases CASTOR1 binding to RNF167, so growth-factor signalling routes into the amino-acid sensing arm. Overexpressing RNF167 degrades CASTOR1 and activates mTORC1 whether or not arginine is present, making cells insensitive to arginine. In breast cancer, RNF167 is higher in tumours than in adjacent normal tissue, and in TCGA a higher RNF167 level goes with worse survival in several cancer types. Human cell lines and mouse xenografts; the survival data are correlative.",
+  "study_count": 1,
+  "relation_count": 0,
+  "page_status": {
+   "state": "data-only",
+   "reason": "By design: fewer than three linked studies and not a node on the pathway map, so no page is generated. The record is still served here and in the bulk exports."
+  },
+  "url": null,
+  "api_url": "https://mtor-atlas.org/api/v1/entities/rnf167.json",
+  "structure": null,
+  "description_beginner": "An enzyme that attaches disposal tags to other proteins. It tags CASTOR1, the sensor that tells mTORC1 whether the amino acid arginine is around. When RNF167 destroys CASTOR1, mTORC1 switches on even without arginine, which is one way cancer cells keep growing in a place where nutrients are scarce.",
+  "reading_levels": null,
+  "external_refs": [],
+  "studies": [
+   {
+    "sid": "LI2021",
+    "title": "RNF167 activates mTORC1 and promotes tumorigenesis by targeting CASTOR1 for ubiquitination and degradation",
+    "authors": "Li T; Wang X; Ju E; da Silva SR; Chen L; Zhang X; Wei S; Gao SJ",
+    "year": 2021,
+    "journal": "Nature Communications",
+    "doi": "10.1038/s41467-021-21206-3",
+    "registry_id": null,
+    "registry_url": null,
+    "pmid": "33594058",
+    "pmcid": "PMC7887217",
+    "retracted_on": null,
+    "retraction_notice": null,
+    "correction_on": null,
+    "correction_notice": null,
+    "evidence": {
+     "code": "M",
+     "label": "Molecular — cells, biochemistry, structure",
+     "note": "this describes the kind of study, not its quality"
+    },
+    "category": "Mechanism",
+    "model_system": "Human cell lines (293T, HeLa, MCF7, T47D, HCC1569, HCC202, HSAEC, HLBEC); rat MM and KSHV-transformed KMM cells; MCF7 and T47D xenografts in nude mice; TCGA survival analysis",
+    "peer_reviewed": true,
+    "finding": "Identifies a second, TSC2-independent route by which AKT switches mTORC1 on. AKT1 phosphorylates the arginine sensor CASTOR1 at serine-14, in a motif (R-V-R-V-L-S14) conserved across vertebrates; recombinant GST-AKT1 phosphorylates purified CASTOR1 directly in vitro, and the AKT inhibitor MK2206 abolishes it. Phosphorylated CASTOR1 binds the RING-type E3 ligase RNF167 much more strongly, which marks it with K29-linked polyubiquitin on lysines 61, 96 and 213; a triple K61R/K96R/K213R mutant resists both ubiquitination and RNF167-driven loss. The same phosphorylation weakens CASTOR1 binding to MIOS, so GATOR2 is released twice over. The decisive control: after TSC2 knockdown, removing serum still inactivates mTORC1 through the rise in CASTOR1, showing the two AKT routes are independent. Cells differ accordingly: HeLa cells, with almost no CASTOR1, keep mTORC1 on and do not respond to arginine at all, whereas airway epithelial cells and T47D, with high CASTOR1, do not respond to arginine either, in the opposite direction. In breast cancer cells, wild-type and non-phosphorylatable S14A CASTOR1 suppress colony formation and xenograft growth and extend mouse survival, while the phospho-mimetic S14D does so much less; silencing CASTOR1 in T47D accelerates tumour growth. Boundary: human cell lines and mouse xenografts; no patient treatment data. The prognostic part (lower CASTOR1 and higher RNF167 with worse survival in several cancer types) is a correlation in TCGA, not a measurement of the pathway in patients. The S14D and S14A constructs are mimics, not the endogenous modification.",
+    "url": "https://mtor-atlas.org/study/LI2021/",
+    "api_url": "https://mtor-atlas.org/api/v1/studies/LI2021.json"
+   }
+  ],
+  "relations": []
+ }
+}

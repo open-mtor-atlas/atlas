@@ -1,0 +1,133 @@
+{
+ "meta": {
+  "api_version": "1.0.0",
+  "dataset_version": "2.1.0+unreleased",
+  "live_matches_release": false,
+  "archived_release": {
+   "version": "2.1.0",
+   "version_doi": "10.5281/zenodo.24892282",
+   "date": "2026-12-06",
+   "studies": 540
+  },
+  "data_fingerprint": "47c3027375329243b7304c56d5b4b7196eb440eff1ae0e2e0e188c1f598a7386",
+  "corpus_snapshot": "2027-01-02T16:59:04+0000",
+  "source_commit": "c76f08e795d2d9aaca8201e8993a84122043f20c",
+  "license": "CC-BY-4.0",
+  "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+  "docs": "https://mtor-atlas.org/api/"
+ },
+ "data": {
+  "sid": "LON2021",
+  "title": "CRISPR screens unveil signal hubs for nutrient licensing of T cell immunity",
+  "authors": "Long L; Wei J; Lim SA; Raynor JL; Shi H; Connelly JP; Wang H; Guy C; Xie B; Chapman NM; Fu G; Wang Y; Huang H; Su W; Saravia J; Risch I; Wang YD; Li Y; Niu M; Dhungana Y; Kc A; Zhou P; Vogel P; Yu J; Pruett-Miller SM; Peng J; Chi H",
+  "year": 2021,
+  "journal": "Nature",
+  "doi": "10.1038/s41586-021-04109-7",
+  "registry_id": null,
+  "registry_url": null,
+  "pmid": "34795452",
+  "pmcid": "PMC8887674",
+  "retracted_on": null,
+  "retraction_notice": null,
+  "correction_on": null,
+  "correction_notice": null,
+  "evidence": {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure",
+   "note": "this describes the kind of study, not its quality"
+  },
+  "category": "Mechanism",
+  "model_system": "Mouse primary CD4 T cells (genome-wide and focused CRISPR screens in Cas9 mice); Cd4-Cre and Foxp3-Cre conditional knockout mice; LCMV infection; MC38 tumour model",
+  "peer_reviewed": true,
+  "finding": "A genome-wide CRISPR screen reading out phospho-S6 in mouse T cells identified 292 positive and 125 negative regulators of mTORC1; a second focused screen reproduced 83% of them, and a co-culture assay with control 'spike' cells validated 63 positive and 21 negative regulators as cell-intrinsic. Three routes were then dissected. (1) SEC31A, an outer-coat COPII protein, protects the GATOR2 subunit SEC13 from degradation: in Sec31a-null cells the half-life of SEC13 is halved and MG132 restores it, SEC13 carries K48-linked polyubiquitin on lysine-260, and the SCF adaptor SKP1 drives its removal. A degradation-resistant SEC13 K260R mutant fully rescues mTORC1 activity in Sec31a-null cells, and co-deleting Skp1 rescues mTORC1 activity, SEC13 abundance, proliferation, glycolysis and antigen-specific T cell expansion after LCMV infection. Epistasis with constitutively active RagA or Nprl2 deletion places SEC31A upstream of GATOR1 and RagA. (2) The SWI/SNF complex represses the arginine sensor Castor1: Smarcb1-null cells have more CASTOR1 and less amino-acid-induced mTORC1 activation and lysosomal mTOR, and co-deleting Castor1 reverses the defect. (3) CCDC101 (SGF29), part of the SAGA complex, restrains mTORC1 by limiting nutrient transporters: its loss lowers SP3 and raises GLUT1, and co-deleting Slc2a1 partly blocks the excess mTORC1 activity. T cell-specific Ccdc101 deletion causes loss of quiescence; Treg-specific deletion destabilises Foxp3, produces spontaneous inflammation in liver, lung and colon, and strongly inhibits MC38 tumour growth with more effector CD8 T cells in the tumour. Boundary: mouse primary T cells and mouse models throughout; no human tissue and no human cells. The paper states that sample sizes were not predetermined statistically, experiments were not randomised, and investigators were not blinded. The degradation mechanism is shown in T cells only, so whether SEC31A sets GATOR2 abundance in other cell types is untested here.",
+  "url": "https://mtor-atlas.org/study/LON2021/",
+  "api_url": "https://mtor-atlas.org/api/v1/studies/LON2021.json",
+  "abstract_excerpt": "Nutrients are emerging regulators of adaptive immunity. Selective nutrients interplay with immunological signals to activate mechanistic target of rapamycin complex 1 (mTORC1), a key driver of cell metabolism, but how these environmental signals are integrated for immune regulation remains unclear. Here we use genome-wide CRISPR screening combined with protein-protein interaction networks to identify regulatory modules that mediate immune receptor- and nutrient-dependent signalling to mTORC1 in mouse regulatory T (Treg) cells.",
+  "abstract_truncated": true,
+  "extracted_findings": {
+   "intervention": "CRISPR deletion of candidate genes (Sec31a, Sec13, Skp1, Smarcb1, Castor1, Ccdc101, Slc2a1, RagA, Nprl2) in mouse T cells; conditional knockout mice; MG132 proteasome inhibition; amino-acid and glucose stimulation",
+   "target": "mTORC1 via GATOR2 (SEC31A-SEC13-SKP1), via CASTOR1 (SWI/SNF) and via nutrient transporters (CCDC101/SGF29-SP3-GLUT1)",
+   "species": "Mouse (primary T cells in vitro, with conditional-knockout and adoptive-transfer experiments in vivo)",
+   "effect": "Three tiers of regulation converge on mTORC1 in T cells: nutrient transport (CCDC101 represses GLUT1), nutrient sensing (SWI/SNF represses CASTOR1) and signal transduction (SEC31A protects SEC13 from SKP1-driven degradation, keeping GATOR2 intact). Loss of SEC31A impairs T cell priming and Treg suppressive function; loss of CCDC101 in Treg cells causes inflammation but improves antitumour immunity.",
+   "limitations": "Mouse only, no human cells or tissue. Sample size not predetermined, no randomisation, no blinding (stated by the authors). Mechanistic work is in cultured primary T cells; the in vivo experiments validate phenotype rather than mechanism."
+  },
+  "extracted_findings_review": {
+   "status": "unreviewed",
+   "reviewed_by": null,
+   "note": "AI-assisted extraction from the paper. The curated finding takes precedence where the two disagree."
+  },
+  "entities": [
+   {
+    "id": "skp1",
+    "name": "SKP1",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "t-cell-differentiation",
+    "name": "T cell differentiation",
+    "type": "Biological process"
+   },
+   {
+    "id": "swi-snf-complex",
+    "name": "SWI/SNF complex",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "gator2",
+    "name": "GATOR2",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "immune-function",
+    "name": "Immune function",
+    "type": "Outcome"
+   },
+   {
+    "id": "rag-gtpases",
+    "name": "Rag GTPases",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "castor1",
+    "name": "CASTOR1",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "mtorc1",
+    "name": "mTORC1",
+    "type": "Pathway/Complex"
+   },
+   {
+    "id": "sec13",
+    "name": "SEC13",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "sgf29",
+    "name": "SGF29",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "sec31a",
+    "name": "SEC31A",
+    "type": "Gene/Protein"
+   },
+   {
+    "id": "gator1",
+    "name": "GATOR1",
+    "type": "Pathway/Complex"
+   }
+  ],
+  "relations": {
+   "supports": [],
+   "conflicts_with": []
+  },
+  "questions": [],
+  "related_studies": [
+   "BAR2013",
+   "CHA2016",
+   "JAN2025",
+   "LI2021"
+  ]
+ }
+}

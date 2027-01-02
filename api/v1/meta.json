@@ -1,0 +1,112 @@
+{
+ "name": "Oliver's mTOR Atlas API",
+ "description": "Read-only, static JSON access to the curated corpus of Oliver's mTOR Atlas: studies labelled by the kind of study behind them, entities, evidence-linked pathway relations and open questions. The same data that builds the website.",
+ "api_version": "1.0.0",
+ "dataset_version": "2.1.0+unreleased",
+ "live_matches_release": false,
+ "archived_release": {
+  "version": "2.1.0",
+  "version_doi": "10.5281/zenodo.24892282",
+  "date": "2026-12-06",
+  "studies": 540
+ },
+ "data_fingerprint": "47c3027375329243b7304c56d5b4b7196eb440eff1ae0e2e0e188c1f598a7386",
+ "corpus_snapshot": "2027-01-02T16:59:04+0000",
+ "source_commit": "c76f08e795d2d9aaca8201e8993a84122043f20c",
+ "license": "CC-BY-4.0",
+ "cite": "Barton O. Oliver's mTOR Atlas (live data, not an archived version; give corpus_snapshot and source_commit). doi:10.5281/zenodo.22059963",
+ "docs": "https://mtor-atlas.org/api/",
+ "counts": {
+  "studies": 590,
+  "entities": 186,
+  "relations": 145,
+  "interaction_types": 18,
+  "consensus_contested_relations": 10,
+  "curation_contested_relations": 7,
+  "contested_or_conflicting_relations": 22,
+  "contradiction_layer_relations": 22,
+  "contested_relations": 10,
+  "contested_relations_note": "Deprecated alias of consensus_contested_relations. consensus_contested = the field is divided (Consensus = contested); curation_contested = the curator marked the record Contested; contested_or_conflicting = consensus-contested or at least one conflicting study (a separate count from the curation flag); contradiction_layer = consensus-contested OR curation-contested OR at least one conflicting study, the set the MCP find_contradictions tool returns.",
+  "questions": 18,
+  "authors": 1111
+ },
+ "evidence_codes": [
+  {
+   "code": "S",
+   "label": "Synthesis of human data"
+  },
+  {
+   "code": "H",
+   "label": "Human study"
+  },
+  {
+   "code": "A",
+   "label": "Animal model"
+  },
+  {
+   "code": "M",
+   "label": "Molecular — cells, biochemistry, structure"
+  },
+  {
+   "code": "PP",
+   "label": "Preprint, not peer-reviewed"
+  },
+  {
+   "code": "RT",
+   "label": "Registered trial, no results yet"
+  },
+  {
+   "code": "R",
+   "label": "Review — secondary literature, not a new result"
+  }
+ ],
+ "evidence_note": "this describes the kind of study, not its quality",
+ "confidence_axes": [
+  {
+   "axis": "mechanistic",
+   "label": "How well the mechanism of the step is resolved"
+  },
+  {
+   "axis": "human_relevance",
+   "label": "How far the step is shown to hold in people (derived, capped by the cited evidence)"
+  },
+  {
+   "axis": "consensus",
+   "label": "How settled the step is in the literature"
+  }
+ ],
+ "confidence_note": "Confidence is never a single score. Each relation carries all three axes, and human_relevance is derived from the cited studies, not asserted.",
+ "ontology_coverage": {
+  "entities_total": 186,
+  "with_any_identifier": 127,
+  "share_with_any_identifier": 0.683,
+  "with_gene_identifier": 68,
+  "with_ontology_curie": 59,
+  "vocabularies": [
+   "HGNC",
+   "UniProt",
+   "CHEBI",
+   "GO",
+   "MONDO",
+   "chembl.compound"
+  ],
+  "resolver": "https://identifiers.org/{curie}",
+  "note": "Share of entity records carrying at least one identifier from a controlled vocabulary. HGNC and UniProt cover single human gene products; MONDO, GO, ChEBI and ChEMBL cover diseases, biological processes, metabolites and drugs. Every value is verified against the source vocabulary, never written from memory. A record without one is not silently blank: identifiers_status on each entity says whether an identifier does not apply (a complex, a protein family, a non-human gene, or a type gene identifiers do not describe) or is still pending."
+ },
+ "endpoints": {
+  "meta": "https://mtor-atlas.org/api/v1/meta.json",
+  "studies": "https://mtor-atlas.org/api/v1/studies.json",
+  "study": "https://mtor-atlas.org/api/v1/studies/{sid}.json",
+  "entities": "https://mtor-atlas.org/api/v1/entities.json",
+  "entity": "https://mtor-atlas.org/api/v1/entities/{id}.json",
+  "relations": "https://mtor-atlas.org/api/v1/relations.json",
+  "relation": "https://mtor-atlas.org/api/v1/relations/{id}.json",
+  "questions": "https://mtor-atlas.org/api/v1/questions.json",
+  "question": "https://mtor-atlas.org/api/v1/questions/{id}.json",
+  "authors": "https://mtor-atlas.org/api/v1/authors.json",
+  "search_index": "https://mtor-atlas.org/api/v1/search-index.json",
+  "openapi": "https://mtor-atlas.org/api/openapi.json",
+  "bulk_exports": "https://mtor-atlas.org/data/"
+ },
+ "limits": "Static files: no query parameters, no authentication, no rate limit. Download a list endpoint and filter locally. Responses carry ETag/Last-Modified from the host."
+}
